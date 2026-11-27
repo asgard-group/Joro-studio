@@ -4,6 +4,12 @@ export interface RealisationProject {
   description: string;
   tagLeft: string;
   tagRight: string;
+  /** Arrondissement (à compléter quand il est confirmé). */
+  location?: string;
+  /** Surface (à compléter quand elle est confirmée). */
+  surface?: string;
+  /** Mission Jöro Studio sur le projet (à compléter). */
+  mission?: string;
   accentColor: string;
   image: string;
 }
@@ -16,6 +22,7 @@ export const realisationsProjects: RealisationProject[] = [
       "Situé dans le 9e à Paris, à deux pas de l'iconique Opéra Garnier, quatre nouveaux appartements design ont vu le jour rue Taitbout. Cet ancien plateau de bureaux a été métamorphosé en logements élégants et fonctionnels, alliant design contemporain et prestations haut de gamme.",
     tagLeft: "Tiers-Lieux",
     tagRight: "Bureaux, Events & Coffee-Shop",
+    location: "Paris 9",
     accentColor: "#96461F",
     image: "/images/joro-house.webp",
   },
@@ -36,6 +43,8 @@ export const realisationsProjects: RealisationProject[] = [
       "La surface, initialement aménagée en plateau de bureaux, a été transformée en quatre appartements : trois studios de 35 m² et un trois-pièces de 68 m². Des agencements sur-mesure optimisent chaque espace pour offrir des lieux de vie fonctionnels et confortables. Le mobilier, soigneusement sélectionné, reflète une démarche responsable et répond aux attentes d'une clientèle attentive à la qualité.",
     tagLeft: "Habitat",
     tagRight: "Appartements Meublés",
+    location: "Paris 9",
+    surface: "174 m²",
     accentColor: "#7A7D54",
     image: "/images/taitbout.webp",
   },

@@ -107,42 +107,54 @@
    calc(100vw/390) en dessous. Au-delà de 1920px : aucun scaling, les
    valeurs du palier 1920 restent figées (media query min-width:1920px sans
    borne haute). */
-/* Hero : titre + paragraphe rempli au scroll (cf. Hero.tsx). */
+/* Hero : titre (cf. Hero.tsx). Mobile / tablette : « Concevoir l'expérience » (≈ 9,32 em) tient sur une ligne,
+   la taille suit donc la largeur disponible (plafonnée à 4rem) ; desktop : 5rem (80px, comme la maquette). */
+/* Le @font-face généré par next/font ne déclare pas de plage de graisses : toutes les graisses s'affichent
+   comme la 400. Pour que « 473 » soit réellement appliqué sur le titre du hero, on déclare la police
+   variable avec sa plage (200–700), uniquement pour le hero. */
+@font-face {
+  font-family: "GeneralSansHero";
+  src: url("/fonts/GeneralSans-Variable.ttf") format("truetype");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GeneralSansHero";
+  src: url("/fonts/GeneralSans-VariableItalic.ttf") format("truetype");
+  font-weight: 200 700;
+  font-style: italic;
+  font-display: swap;
+}
+/* Mot mis en valeur (« demain. ») : light italic. */
+.hero-heading em {
+  font-style: italic;
+  font-weight: 300;
+}
 .hero-heading {
+  font-family: "GeneralSansHero", var(--font-general-sans), system-ui, sans-serif;
   margin: 0;
   max-width: 14em;
-  font-size: clamp(48px, calc(32px + 6.1vw), 150px);
-  font-weight: 500;
+  font-size: min(4rem, calc((100vw - 32px) / 9.6));
+  font-weight: 473;
   letter-spacing: -0.055em;
-  line-height: 0.92;
+  line-height: 0.95;
+}
+@media (min-width: 1200px) {
+  .hero-heading { font-size: 5rem; }
 }
 /* Chaque ligne est un masque : son contenu remonte depuis le bas (2e ligne légèrement décalée). */
 .hero-line {
   display: block;
   overflow: hidden;
   padding-bottom: 0.14em;
+  /* Le crénage négatif (-0,055em) raccourcit la boîte de la dernière lettre : sans cette marge, le masque
+     rogne le bord droit du dernier « e ». */
+  padding-right: 0.1em;
+  margin-right: -0.1em;
 }
-/* Espace réduit sous « Concevoir les espaces » : la marge négative annule la moitié du padding bas de la
-   1re ligne (conservé pour que le jambage du « p » ne soit pas rogné par le masque). */
 .hero-line:first-child {
   margin-bottom: -0.07em;
-}
-.hero-line + .hero-line {
-  margin-top: calc(10px - 0.08em);
-}
-/* Quand le titre passe à la ligne (sous ~750px : « Concevoir les espaces » ne tient plus sur une ligne,
-   mesuré en em), chaque « ligne » du titre fait plusieurs lignes : l'écart entre les deux groupes doit
-   être le même que l'interligne, sans l'espace supplémentaire prévu pour deux lignes uniques en
-   desktop (annule le padding bas du masque, aucune marge en plus).
-   « hybrides de demain » (8,05em) tient encore sur une ligne quand « Concevoir les espaces » (9,23em)
-   est déjà coupé : on lui impose une largeur max de 7,9em pour qu'il se coupe en même temps
-   (« hybrides » / « de demain »). */
-@media (max-width: 749px) {
-  /* interligne plus aéré quand le titre se répartit sur 3-4 lignes (0,92 serrait trop) */
-  .hero-heading { line-height: 1.03; }
-  .hero-line:first-child { margin-bottom: -0.14em; }
-  .hero-line + .hero-line { margin-top: 0; }
-  .hero-line:nth-child(2) .hero-line-inner { max-width: 7.9em; }
 }
 .hero-line-inner {
   display: block;
@@ -193,26 +205,6 @@
   .hero-mouse svg { animation: none; }
 }
 
-/* Paragraphe rempli lettre par lettre (opacité pilotée en JS) */
-.hero-fill {
-  margin: 0;
-  font-size: clamp(20px, 1.9vw, 26px);
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  /* Saut (retrait) de la 1re ligne, comme le paragraphe de la section À propos (~16 % de la largeur). */
-  text-indent: 16%;
-}
-.hero-word {
-  /* text-indent est hérité : sans remise à 0, chaque mot (inline-block) se décalerait lui-même. */
-  text-indent: 0;
-  display: inline-block;
-  white-space: nowrap;
-}
-.hero-char {
-  opacity: 0.22;
-}
-
 /* Apparition du texte (cf. components/ui/RevealText.tsx) : même animation que le titre du hero.
    Chaque mot est un masque ; son contenu remonte quand le bloc entre dans l'écran. */
 .reveal-word {
@@ -247,17 +239,11 @@
   padding-bottom: calc(32 * var(--u));
 }
 @media (min-width: 835px) {
+  /* Marges du hero : 32px partout (côtés et bas), y compris au-delà de 1280px. */
   .hero-container {
     padding-left: calc(32 * var(--u));
     padding-right: calc(32 * var(--u));
-    padding-bottom: calc(40 * var(--u));
-  }
-}
-@media (min-width: 1280px) {
-  /* Marges desktop de 40px (4 éléments périphériques sur le même axe : cf. Header.tsx) */
-  .hero-container {
-    padding-left: calc(40 * var(--u));
-    padding-right: calc(40 * var(--u));
+    padding-bottom: calc(32 * var(--u));
   }
 }
 @media (min-width: 1920px) {
@@ -509,6 +495,199 @@
   .studio__dot {
     width: calc(6 * var(--s));
     height: calc(6 * var(--s));
+  }
+}
+
+/* Chiffres clés + lien « Découvrir l'équipe », alignés sur la photo. */
+.studio__more {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(32 * var(--s));
+}
+@media (min-width: 834px) {
+  .studio__more { margin-left: calc(168 * var(--s)); width: calc(480 * var(--s)); }
+}
+@media (min-width: 1280px) {
+  .studio__more { margin-top: calc(48 * var(--s)); margin-left: calc(468 * var(--s)); width: calc(806 * var(--s)); }
+}
+.studio__figures {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: calc(20 * var(--s)) calc(16 * var(--s));
+  margin: 0;
+}
+@media (min-width: 834px) {
+  .studio__figures { grid-template-columns: repeat(4, 1fr); gap: calc(16 * var(--s)); }
+}
+.studio__figures dt {
+  font-size: max(22px, calc(26 * var(--s)));
+  font-weight: 500;
+  line-height: 1;
+}
+.studio__figures dd {
+  margin: calc(8 * var(--s)) 0 0;
+  font-size: max(12px, calc(13 * var(--s)));
+  line-height: 1.3;
+  opacity: 0.7;
+}
+@media (min-width: 1280px) {
+  .studio__figures dt { font-size: max(26px, calc(40 * var(--s))); }
+  .studio__figures dd { font-size: max(13px, calc(18 * var(--s))); }
+}
+.studio__link {
+  display: inline-block;
+  margin-top: calc(28 * var(--s));
+  padding-bottom: 4px;
+  border-bottom: 1px solid currentColor;
+  font-size: max(13px, calc(14 * var(--s)));
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 1;
+}
+@media (min-width: 1280px) {
+  .studio__link { margin-top: calc(40 * var(--s)); font-size: max(14px, calc(18 * var(--s))); }
+}
+
+/* Section « À propos » + chiffres clés (cf. IntroMetrics.tsx) — maquette Figma 1920 × 1138.
+   Toutes les valeurs de la maquette sont écrites calc(N * var(--s)) : 1 unité = 1px à 1920px, mises à l'échelle
+   proportionnellement de 1280 à 1920px ; au-delà, --s reste à 1px et le contenu est centré dans 1920px.
+   Sous 1280px : mise en page empilée (la maquette n'est pas responsive). */
+.intro {
+  --s: calc(100vw / 1920);
+  position: relative;
+  overflow: hidden;
+  background-color: #F3F2ED;
+  color: #1C2626;
+  font-family: "GeneralSansHero", var(--font-general-sans), system-ui, sans-serif;
+}
+@media (min-width: 1921px) {
+  .intro { --s: 1px; }
+}
+.intro__inner {
+  position: relative;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 100px 16px 80px;
+}
+.intro__label {
+  display: flex;
+  align-items: center;
+  gap: 8.5px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  text-transform: uppercase;
+}
+.intro__dot {
+  width: 10.18px;
+  height: 10.18px;
+  border-radius: 9999px;
+  background: #D9D9D9;
+  flex-shrink: 0;
+}
+.intro__text {
+  margin: 32px 0 0;
+  font-size: clamp(30px, 6.6vw, 56px);
+  font-weight: 400;
+  line-height: 1.21;
+}
+.intro__text strong { font-weight: 500; }
+.intro__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px 24px;
+  margin: 64px 0 0;
+}
+.intro__metric { position: relative; display: flex; flex-direction: column; gap: 12px; }
+.intro__num {
+  display: flex;
+  align-items: flex-start;
+  font-size: clamp(40px, 9vw, 72px);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.intro__num-sm { font-size: 0.842em; text-transform: none; letter-spacing: -0.03em; margin-left: 0.2em; }
+.intro__cap { margin: 0; font-size: 16px; font-weight: 400; line-height: 22px; order: 1; }
+.intro__num--planet { gap: 0; }
+.intro__planet {
+  display: block;
+  margin-left: 6px;
+  font-size: 0.44em;
+  line-height: 0.91;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  align-self: flex-start;
+}
+
+@media (min-width: 1280px) {
+  .intro { height: calc(1138 * var(--s)); }
+  .intro__inner { height: 100%; padding: 0; }
+  .intro__label {
+    position: absolute;
+    left: calc(88 * var(--s));
+    top: calc(142 * var(--s));
+    gap: calc(8.5 * var(--s));
+    font-size: calc(20 * var(--s));
+    line-height: calc(22 * var(--s));
+  }
+  .intro__dot { width: calc(10.18 * var(--s)); height: calc(10.18 * var(--s)); }
+  .intro__text {
+    position: absolute;
+    left: calc(88 * var(--s));
+    top: calc(110 * var(--s));
+    width: calc(1721 * var(--s));
+    margin: 0;
+    font-size: calc(71.86 * var(--s));
+    line-height: calc(87.065 * var(--s));
+    text-indent: calc(494 * var(--s));
+  }
+  .intro__metrics {
+    position: absolute;
+    left: calc(426 * var(--s));
+    top: calc(892 * var(--s));
+    width: calc(1383 * var(--s));
+    height: calc(133 * var(--s));
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: calc(114 * var(--s));
+  }
+  .intro__metric { display: block; height: calc(133 * var(--s)); flex: none; }
+  .intro__metric--1 { width: calc(158 * var(--s)); }
+  .intro__metric--2 { width: calc(268 * var(--s)); }
+  .intro__metric--3 { width: calc(335 * var(--s)); }
+  .intro__metric--4 { width: calc(280 * var(--s)); }
+  .intro__num {
+    display: block;
+    height: calc(99 * var(--s));
+    font-size: calc(94.92 * var(--s));
+    line-height: calc(98.1 * var(--s));
+    letter-spacing: calc(-2.848 * var(--s));
+  }
+  .intro__num-sm { margin-left: 0; font-size: calc(79.92 * var(--s)); letter-spacing: calc(-2.398 * var(--s)); }
+  .intro__num-sm--b { font-size: calc(80.92 * var(--s)); letter-spacing: calc(-2.428 * var(--s)); }
+  .intro__num--planet { display: flex; align-items: flex-start; }
+  .intro__planet {
+    width: calc(133 * var(--s));
+    height: calc(86.109 * var(--s));
+    margin-left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    font-size: calc(41.793 * var(--s));
+    line-height: calc(38.038 * var(--s));
+    letter-spacing: calc(0.418 * var(--s));
+  }
+  .intro__cap {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    font-size: calc(20 * var(--s));
+    line-height: calc(22 * var(--s));
+    white-space: nowrap;
   }
 }
 
@@ -815,3 +994,70 @@ html.loader-active #mini-navbar {
 /* Bandeau cookies : masqué pendant le loader, fondu à son arrivée. */
 [role="dialog"][aria-label="Cookies"] { transition: opacity 0.5s ease; }
 html.loader-running [role="dialog"][aria-label="Cookies"] { opacity: 0; pointer-events: none; }
+
+/* ── Bande « mission » (maquette Figma 1920 px) ───────────────────────────── */
+.mission-band {
+  --s: calc(100vw / 390);
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(20 * var(--s));
+  padding: calc(24 * var(--s)) calc(16 * var(--s)) calc(32 * var(--s));
+  border-top: 1px solid rgba(243, 242, 237, 0.5);
+  color: #faf6ed;
+  font-family: "GeneralSansHero", var(--font-general-sans), system-ui, sans-serif;
+}
+.mission-band__title {
+  margin: 0;
+  font-size: calc(40 * var(--s));
+  font-weight: 450;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.mission-band__tags {
+  margin-top: calc(12 * var(--s));
+  font-size: calc(13 * var(--s));
+  font-weight: 450;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.mission-band__text {
+  max-width: calc(560 * var(--s));
+  font-size: calc(15 * var(--s));
+  font-weight: 300;
+  line-height: 1.4;
+}
+@media (min-width: 835px) {
+  .mission-band { --s: calc(100vw / 834); padding-inline: 32px; }
+  .mission-band__title { font-size: calc(56 * var(--s)); }
+  .mission-band__tags { font-size: calc(14 * var(--s)); }
+  .mission-band__text { font-size: calc(18 * var(--s)); }
+}
+@media (min-width: 1280px) {
+  .mission-band {
+    --s: calc(100vw / 1920);
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: calc(60 * var(--s));
+    height: calc(208 * var(--s));
+    padding: calc(38 * var(--s)) calc(80 * var(--s)) 0 calc(56 * var(--s));
+  }
+  .mission-band__title { font-size: calc(80 * var(--s)); line-height: 1; }
+  .mission-band__tags { margin-top: calc(29 * var(--s)); font-size: calc(16 * var(--s)); line-height: 1; }
+  .mission-band__text { width: calc(580 * var(--s)); max-width: none; flex: none; margin-top: calc(8 * var(--s)); font-size: calc(20 * var(--s)); line-height: calc(28 * var(--s)); }
+}
+@media (min-width: 1921px) {
+  .mission-band { --s: 1px; max-width: 1920px; margin-inline: auto; }
+}
+
+/* Variante sans chiffres (section Réalisations de l'accueil) : même mise en page, hauteur réduite. */
+@media (min-width: 1280px) {
+  .intro--compact { height: calc(560 * var(--s)); }
+}
+@media (max-width: 1279px) {
+  .intro--compact .intro__inner { padding-bottom: 32px; }
+}

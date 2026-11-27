@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { headerStrings } from "@/lib/strings";
+import { useContactPanel } from "@/components/providers/ContactPanelProvider";
 
 // Inverse un SVG foncé (charcoal) en cream — même filtre que Header/FullscreenMenu.
 const ICON_FILTER = "brightness(0) invert(1) sepia(1) saturate(0) brightness(0.953)";
@@ -18,6 +19,7 @@ interface Props {
 
 export default function MiniNavbar({ visible, dark, onOpenMenu }: Props) {
   const pathname = usePathname();
+  const { open: openContact } = useContactPanel();
   // Traits du menu : cream sur section sombre, charcoal sur section claire.
   const lineColor = dark ? "#F3F2ED" : "#1C2626";
 
@@ -49,9 +51,11 @@ export default function MiniNavbar({ visible, dark, onOpenMenu }: Props) {
           390-834/1280) : cette navbar peut réapparaître au scroll même en
           desktop (≥1280px, cf. Header.tsx scrolledPastHeader), elle reprend
           alors les valeurs du palier 1280/1920 sur tous les axes. */}
+      {/* Marges — 16/32 latérales (paliers 390/834), 16/24 haute (paliers 390-834/1280) : cette navbar peut
+          réapparaître au scroll même en desktop (≥1280px, cf. Header.tsx scrolledPastHeader), elle reprend
+          alors les valeurs du palier 1280/1920 sur tous les axes. */}
       <div className="flex items-center justify-between px-[calc(16*var(--u))] min-[834px]:px-[calc(32*var(--u))] min-[1280px]:px-[calc(40*var(--u))] py-[calc(16*var(--u))] min-[1280px]:py-[calc(24*var(--u))]">
-        {/* Gauche — monogramme cliquable (retour à l'accueil), largeur 44 (50 à partir de 1280px) (contrairement
-            au logo complet de Header.tsx, ne suit pas la largeur 1280/1920). */}
+        {/* Gauche — monogramme cliquable (retour à l'accueil), largeur 44 (50 à partir de 1280px). */}
         <Link
           href="/"
           aria-label={headerStrings.logoAriaLabel}
@@ -76,12 +80,22 @@ export default function MiniNavbar({ visible, dark, onOpenMenu }: Props) {
           />
         </Link>
 
-        {/* Droite — icône menu (3 traits) uniquement, plus de lien Contact ici. */}
-        <div className="flex items-center gap-[calc(16*var(--u))]">
+        {/* Droite — bouton « Prendre rendez-vous » à gauche de l'icône menu (3 traits). */}
+        <div className="flex items-center gap-[calc(16*var(--u))] min-[834px]:gap-[calc(24*var(--u))]">
+          <button
+            type="button"
+            onClick={() => openContact()}
+            tabIndex={visible ? 0 : -1}
+            className="cursor-pointer whitespace-nowrap border-0 bg-transparent p-0 py-[4px] text-[11px] min-[834px]:text-[12px] font-medium uppercase leading-[12px] tracking-[0.04em] shadow-[inset_0_-1px_0_transparent] transition-shadow duration-300 hover:shadow-[inset_0_-1px_0_currentColor]"
+            style={{ color: lineColor }}
+          >
+            {headerStrings.contactCta}
+          </button>
           <button
             type="button"
             onClick={onOpenMenu}
             aria-label={headerStrings.menu}
+            tabIndex={visible ? 0 : -1}
             className="inline-flex flex-col justify-center gap-[calc(6*var(--u))] cursor-pointer bg-transparent border-0 p-0"
             style={{ width: "calc(24 * var(--u))" }}
           >

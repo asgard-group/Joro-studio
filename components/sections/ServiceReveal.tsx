@@ -8,10 +8,9 @@ import { motion, type MotionValue } from "framer-motion";
 
 
 interface Props {
-  activeId: string;
   title: string;
+  tags: string;
   description: string;
-  ctaLabel?: string;
   image?: string;
   video?: string;
   /** Frame fixe affichée à la place de la vidéo tant qu'elle n'a pas fini de charger. */
@@ -31,7 +30,7 @@ interface Props {
   zoomed?: boolean;
 }
 
-export default function ServiceReveal({ activeId, title, description, ctaLabel = "Découvrir l'offre", image, video, poster, flipX, overlayClass, gradientOverlayStyle, gradientOverlayClass, bgY, zoomed, play = true }: Props) {
+export default function ServiceReveal({ title, tags, description, image, video, poster, flipX, overlayClass, gradientOverlayStyle, gradientOverlayClass, bgY, zoomed, play = true }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = videoRef.current;
@@ -78,7 +77,7 @@ export default function ServiceReveal({ activeId, title, description, ctaLabel =
       {gradientOverlayStyle && <div className={`absolute inset-0 pointer-events-none ${gradientOverlayClass ?? ""}`} style={gradientOverlayStyle} />}
 
       {/* Contenu — affiché d'emblée (pas de fondu à l'entrée dans le viewport) */}
-      <ServiceBottom activeId={activeId} title={title} description={description} ctaLabel={ctaLabel} />
+      <ServiceBottom title={title} tags={tags} description={description} />
     </div>
   );
 }

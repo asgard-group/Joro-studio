@@ -2,11 +2,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useRef, useState } from "react";
 import ComingSoonLink from "@/components/ui/ComingSoonLink";
 import { useContactPanel } from "@/components/providers/ContactPanelProvider";
-import { groupMention } from "@/lib/strings";
 
 interface MenuLink {
   label: string;
@@ -16,9 +14,10 @@ interface MenuLink {
 
 const menuLinks: MenuLink[] = [
   { label: "ACCUEIL",         href: "/",                    image: "/images/accueil.webp" },
-  { label: "À PROPOS",         href: "/#notre-studio",       image: "/images/a-propos.webp" },
-  { label: "NOS MISSIONS",   href: "/#nos-offres",         image: "/images/taitbout.webp" },
-  { label: "RÉALISATIONS",    href: "/#nos-realisations",   image: "/images/realisations.webp" },
+  { label: "NOS MISSIONS",    href: "/#nos-missions",       image: "/images/taitbout.webp" },
+  { label: "RÉALISATIONS",    href: "/realisations",        image: "/images/realisations.webp" },
+  { label: "NOTRE APPROCHE",  href: "/notre-approche",      image: "/images/rougemont.webp" },
+  { label: "À PROPOS",        href: "/a-propos",            image: "/images/a-propos.webp" },
   { label: "CONTACT",         href: "/contact",             image: "/images/contact.webp" },
 ];
 
@@ -35,7 +34,6 @@ interface Props {
 }
 
 export default function FullscreenMenu({ isOpen, onClose }: Props) {
-  const pathname = usePathname();
   const { open: openContact } = useContactPanel();
   // Enchaînement des photos (d'après « menu-split-animation.html ») : chaque survol crée une NOUVELLE
   // couche qui balaie de bas en haut (rognage 100 % → 0 en 1 s) avec un dézoom 1,1 → 1 (1,1 s). Un
@@ -59,22 +57,6 @@ export default function FullscreenMenu({ isOpen, onClose }: Props) {
       const i = l.findIndex((x) => x.key === key);
       return i > 0 ? l.slice(i) : l;
     });
-  }
-
-  // Scroll direct jusqu'à la 1ère réalisation déjà révélée (au lieu de tomber au début
-  // de l'enchaînement sticky des offres, à cause du -mt-[250vh] qui décale l'ancre #nos-realisations)
-  function handleRealisationsClick(e: ReactMouseEvent) {
-    if (pathname !== "/") return; // page différente : laisser la navigation par défaut vers /#nos-realisations
-
-    e.preventDefault();
-    onClose();
-
-    const target = document.getElementById("nos-realisations");
-    if (!target) return;
-
-    const targetY = target.getBoundingClientRect().top + window.scrollY + window.innerHeight;
-    window.history.pushState(null, "", "/#nos-realisations");
-    window.scrollTo({ top: targetY, behavior: "smooth" });
   }
 
   return (
@@ -162,10 +144,6 @@ export default function FullscreenMenu({ isOpen, onClose }: Props) {
                       >
                         {link.label}
                       </button>
-                    ) : link.href === "/#nos-realisations" ? (
-                      <Link href={link.href} onClick={handleRealisationsClick} className="joro-menu__nav-link">
-                        {link.label}
-                      </Link>
                     ) : (
                       <Link href={link.href} onClick={onClose} className="joro-menu__nav-link">
                         {link.label}
@@ -177,7 +155,8 @@ export default function FullscreenMenu({ isOpen, onClose }: Props) {
             </nav>
 
             {/* Réseaux sociaux — mêmes liens que le footer */}
-            <ul className="flex flex-col gap-[10px] pb-[16px]">
+            <div className="pb-[16px] text-[12px] font-medium uppercase tracking-[0.14em] text-cream/70">Une société d&rsquo;Asgard Group</div>
+            <ul className="flex flex-col gap-[10px] pb-[40px]">
               {socialLinks.map((social) => (
                 <li key={social.href}>
                   <a
@@ -191,8 +170,6 @@ export default function FullscreenMenu({ isOpen, onClose }: Props) {
                 </li>
               ))}
             </ul>
-            {/* div et non p : la règle globale `p { font-size: 14px !important }` sous 768px. */}
-            <div className="pb-[40px] text-[12px] font-medium uppercase tracking-[0.14em] text-cream/70">{groupMention}</div>
           </div>
         </div>
 

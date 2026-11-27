@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, type MouseEvent as ReactMouseEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { groupMention } from "@/lib/strings";
 
 // Style commun à tous les libellés du footer (cf. maquette Figma)
 const LABEL = "text-[14px] font-normal uppercase tracking-[1.4px] text-[#FAF6ED]";
@@ -24,7 +23,7 @@ type FooterItem = {
 const contactLinks: FooterItem[] = [
   { label: "hello@joro-studio.fr", href: "mailto:hello@joro-studio.fr", external: true },
   { label: "+33 (0)1 45 00 00 09", href: "tel:+33145000009" },
-  { label: "15 bis rue Jean-Baptiste Pigalle, 75009 Paris", text: true },
+  { label: "15bis rue Jean-Baptiste Pigalle, Paris 9", text: true },
 ];
 
 const socialLinks: FooterItem[] = [
@@ -83,31 +82,25 @@ function ItemLabel({ item }: { item: FooterItem }) {
 }
 
 export default function Footer() {
-  const pathname = usePathname();
-
-  // Scroll direct jusqu'à la 1ère réalisation déjà révélée (au lieu de tomber au début
-  // de l'enchaînement sticky des offres, à cause du -mt-[250vh] qui décale l'ancre
-  // #nos-realisations) — même logique que FullscreenMenu.tsx.
-  function handleRealisationsClick(e: ReactMouseEvent) {
-    if (pathname !== "/") return; // page différente : laisser la navigation par défaut
-
-    e.preventDefault();
-    const target = document.getElementById("nos-realisations");
-    if (!target) return;
-
-    const targetY = target.getBoundingClientRect().top + window.scrollY + window.innerHeight;
-    window.history.pushState(null, "", "/#nos-realisations");
-    window.scrollTo({ top: targetY, behavior: "smooth" });
-  }
-
   const quickLinks: FooterItem[] = [
-    { label: "Notre studio", href: "/#notre-studio" },
-    { label: "Nos réalisations", href: "/#nos-realisations", onClick: handleRealisationsClick },
-    { label: "Nos missions", href: "/#nos-offres" },
+    { label: "Notre studio", href: "/a-propos" },
+    { label: "Nos réalisations", href: "/realisations" },
+    { label: "Nos missions", href: "/#nos-missions" },
   ];
 
   return (
-    <footer className="relative bg-[#1C2626] text-[#FAF6ED] -mt-px">
+    <footer className="relative overflow-hidden bg-[#1C2626] text-[#FAF6ED] -mt-px">
+      {/* Symbole en arrière-plan : le monogramme JS de Jöro Studio. */}
+      <Image
+        src="/images/logos/monograme.svg"
+        alt=""
+        aria-hidden="true"
+        width={44}
+        height={28}
+        unoptimized
+        className="pointer-events-none absolute -bottom-[10%] -right-[4%] h-auto w-[min(44vw,620px)] opacity-[0.07]"
+        style={{ filter: "brightness(0) invert(1)" }}
+      />
       {/* Ligne de séparation CTA / footer — même ligne que sous la navbar du hero (crème à 50 %, 1px). */}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px" style={{ backgroundColor: "rgba(243, 242, 237, 0.5)" }} />
 
@@ -121,14 +114,11 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-row items-end justify-between">
-          <FooterLogo className="h-[140px]" />
-          <div className="flex flex-col items-end gap-[18px]">
-            <div className="flex flex-row items-start gap-8">
-              {legalLinks.map((link) => (
-                <ItemLabel key={link.label} item={link} />
-              ))}
-            </div>
-            <span className={LABEL}>{groupMention}</span>
+          <FooterLogo className="h-[101px]" />
+          <div className="flex flex-row items-start gap-8">
+            {legalLinks.map((link) => (
+              <ItemLabel key={link.label} item={link} />
+            ))}
           </div>
         </div>
       </div>
@@ -141,10 +131,7 @@ export default function Footer() {
           <FooterAccordion title="Contactez-nous" items={contactLinks} />
           <FooterAccordion title="Infos légales" items={legalLinks} />
         </div>
-        <div className="flex flex-col gap-[24px]">
-          <FooterLogo className="h-[96px]" />
-          <span className={LABEL}>{groupMention}</span>
-        </div>
+        <FooterLogo className="w-full" />
       </div>
 
     </footer>
@@ -211,17 +198,23 @@ function FooterAccordion({
   );
 }
 
-// ── Monogramme « JS » (crème sur fond sombre via filtre d'inversion) ──
+// ── Logo (crème sur fond sombre via filtre d'inversion) ──────
 function FooterLogo({ className = "" }: { className?: string }) {
   return (
-    <Link href="/" className={`block w-fit ${className}`} aria-label="JÖRO Studio — retour à l'accueil">
-      {/* eslint-disable-next-line @next/next/no-img-element -- SVG : next/image n'apporte rien ici */}
-      <img
-        src="/images/logos/monograme.svg"
-        alt="JÖRO Studio"
-        width={177}
-        height={113}
-        className="h-full w-auto"
+    // Ratio complet (1395 × 330) : la baseline (« conseil · architecture · travaux »)
+    // reste visible, aucun rognage.
+    <Link
+      href="/"
+      className={`block overflow-hidden aspect-[1395/330] ${className}`}
+      aria-label="JÖRO Studio — retour à l'accueil"
+    >
+      <Image
+        src="/images/logos/joro-studio-conseil-architecture-travaux.webp"
+        alt="JÖRO Studio — conseil · architecture · travaux"
+        width={1395}
+        height={330}
+        unoptimized
+        className="h-auto w-full"
         style={{ filter: "brightness(0) invert(1) sepia(1) saturate(0) brightness(0.98)" }}
       />
     </Link>

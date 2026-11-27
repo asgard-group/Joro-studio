@@ -72,9 +72,9 @@ export default function ServiceStage({ children }: { children: ReactNode }) {
   return (
     <div ref={ref} className="relative h-[500vh] -mt-[200vh]">
       {/* Ancres (les menus des services y font défiler) : au moment où le service est entièrement dévoilé. */}
-      <div id="travaux" style={{ position: "absolute", top: "100vh" }} />
-      <div id="marketing-suite" style={{ position: "absolute", top: "200vh" }} />
-      <div id="conseil-workplace" style={{ position: "absolute", top: "300vh" }} />
+      <div id="execution" style={{ position: "absolute", top: "100vh" }} />
+      <div id="pilotage" style={{ position: "absolute", top: "200vh" }} />
+      <div id="conseil" style={{ position: "absolute", top: "300vh" }} />
 
       <div className="sticky top-0 h-screen overflow-hidden" style={{ zIndex: 40 }}>
         {items.map((child, i) => (

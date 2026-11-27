@@ -17,69 +17,61 @@ const iconFilter = (dark: boolean) =>
 
 interface NavContentProps {
   dark: boolean;
-  onOpenMenu: () => void;
 }
 
-function NavContent({ dark, onOpenMenu }: NavContentProps) {
+// Liens de la navbar du hero (d'après la maquette « nouvelle mise en page du header »).
+const navLinks = [
+  { label: "Accueil", href: "/" },
+  { label: "Approche", href: "/notre-approche" },
+  { label: "Studio", href: "/a-propos" },
+  { label: "Réalisation", href: "/realisations" },
+];
+
+// Style des libellés : majuscules, graisse légère, trait fin sous le texte au survol uniquement.
+const linkClass =
+  "relative mb-[-4px] cursor-pointer whitespace-nowrap border-0 bg-transparent p-0 py-[4px] text-[13px] min-[1280px]:text-[15px] font-[350] uppercase leading-none tracking-[0.02em] shadow-[inset_0_-1px_0_transparent] transition-shadow duration-300 hover:shadow-[inset_0_-1px_0_currentColor]";
+const linkFont = '"GeneralSansHero", var(--font-general-sans), system-ui, sans-serif';
+
+function NavContent({ dark }: NavContentProps) {
+  const { open: openContact } = useContactPanel();
+  const color = dark ? "#F3F2ED" : "#1C2626";
+  // 3 zones : logo à gauche, liens répartis au centre, « Nous contacter ↗ » à droite ; alignés sur le bas du logo.
   return (
-    <div className="px-[calc(40*var(--u))]">
-      {/* 3 colonnes : inscription à gauche, logo centré, menu à droite. */}
-      <div className="grid grid-cols-[1fr_auto_1fr] items-start pt-[calc(24*var(--u))] pb-[calc(35*var(--u))]">
-        {/* Gauche — inscription (à la place du logo). Les 3 éléments sont alignés sur
-            la ligne typographique "JÖRO STUDIO" (mot-logo : lignes 98→227 sur les
-            227 de la boîte, centre à 71,6 % de la hauteur = 30,1px pour 42px), pas
-            sur le centre de la boîte entière, que la virgule/macron au-dessus du O
-            tire vers le haut : marge haute = 30,1 − (hauteur de l'élément / 2). */}
-        <span
-          className="justify-self-start text-[length:calc(11*var(--u))] font-medium leading-none uppercase tracking-[0.08em]"
-          style={{ color: dark ? "#F3F2ED" : "#1C2626", marginTop: "calc(24.6 * var(--u))" }}
-        >
-          {headerStrings.tagline}
-        </span>
-
-        {/* Centre — logo complet (recadré : masque le sous-titre "conseil ·
-            architecture · travaux" intégré à l'image, en n'affichant que le
-            haut du mot-logo). Hauteur 42 — la largeur suit l'aspect-ratio. */}
-        <Link href="/" aria-label={headerStrings.logoAriaLabel} className="justify-self-center">
-          {/* Recadrage vertical du logo (fichier 1395×330) : la virgule/accent
-              au-dessus du O (y=5-70) et le mot-logo "JOROSTUDIO" (y=98-227)
-              doivent rester visibles (mesuré sur le fichier source), seul le
-              sous-titre "conseil · architecture · travaux" en dessous (y=280-325)
-              est exclu. Ratio 1390/227 + object-top (crop à partir de y=0,
-              donc aucun rognage en haut — la virgule est entièrement dans le
-              cadre) : le crop bas à y=227 coupe juste avant le sous-titre. */}
-          <div
-            className="relative overflow-hidden aspect-[1395/227]"
-            style={{ height: "calc(42 * var(--u))" }}
-          >
-            <Image
-              src="/images/logos/joro-studio-conseil-architecture-travaux.webp"
-              alt={headerStrings.logoAlt}
-              fill
-              priority
-              sizes="260px"
-              className="object-cover object-top"
-              style={{ filter: iconFilter(dark) }}
-            />
-          </div>
-        </Link>
-
-        {/* Droite — menu seul (navbar complète, affichée uniquement à partir de
-            835px, cf. MiniNavbar pour mobile/tablette). */}
-        <div className="justify-self-end inline-flex items-center" style={{ marginTop: "calc(21.1 * var(--u))" }}>
-          <button
-            type="button"
-            onClick={onOpenMenu}
-            aria-label={headerStrings.menu}
-            className="inline-flex flex-col justify-center gap-[calc(6*var(--u))] cursor-pointer bg-transparent border-0 p-0"
-            style={{ width: "calc(24 * var(--u))" }}
-          >
-            <span className="block h-[calc(2*var(--u))] w-full" style={{ backgroundColor: dark ? "#F3F2ED" : "#1C2626" }} />
-            <span className="block h-[calc(2*var(--u))] w-full" style={{ backgroundColor: dark ? "#F3F2ED" : "#1C2626" }} />
-            <span className="block h-[calc(2*var(--u))] w-full" style={{ backgroundColor: dark ? "#F3F2ED" : "#1C2626" }} />
-          </button>
+    <div className="grid grid-cols-[1fr_auto_1fr] items-end pt-[24px] pb-[24px] px-[16px] min-[835px]:px-[32px]" style={{ color }}>
+      <Link href="/" aria-label={headerStrings.logoAriaLabel} className="justify-self-start">
+        {/* Logo recadré : la baseline « conseil · architecture · travaux » (sous y=227 sur 330) est masquée. */}
+        <div className="relative aspect-[1395/227] w-[150px] overflow-hidden min-[835px]:w-[185px]">
+          <Image
+            src="/images/logos/joro-studio-conseil-architecture-travaux.webp"
+            alt={headerStrings.logoAlt}
+            fill
+            priority
+            sizes="260px"
+            className="object-cover object-top"
+            style={{ filter: iconFilter(dark) }}
+          />
         </div>
-      </div>
+      </Link>
+
+      <nav aria-label="Navigation principale" className="flex items-end gap-[clamp(16px,calc((100vw-1000px)*0.32+16px),190px)]">
+        {navLinks.map((link) => (
+          <Link key={link.href} href={link.href} className={linkClass} style={{ color, fontFamily: linkFont }}>
+            {link.label}
+          </Link>
+        ))}
+      </nav>
+
+      <button
+        type="button"
+        onClick={() => openContact()}
+        className={`${linkClass} flex items-center gap-[8px] justify-self-end`}
+        style={{ color, fontFamily: linkFont }}
+      >
+        {headerStrings.contactNav}
+        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.4">
+          <path d="M3 11 11 3M4 3h7v7" />
+        </svg>
+      </button>
     </div>
   );
 }
@@ -150,10 +142,7 @@ export default function Header() {
       {/* Navbar principale — ancrée en haut de la section du header, défile normalement avec la page.
           Masquée en dessous de 835px : la MiniNavbar en tient lieu (voir ci-dessous). */}
       <header ref={headerRef} className="hidden min-[835px]:block absolute inset-x-0 top-0 z-navbar">
-        <NavContent
-          dark={isDark}
-          onOpenMenu={() => setMenuOpen(true)}
-        />
+        <NavContent dark={isDark} />
       </header>
 
       {/* Navbar compacte — prend le relais une fois la navbar principale sortie de l'écran

@@ -8,7 +8,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     // Au rechargement, on repart toujours du haut de la page (hero) et non de la position précédente.
-    // Sans ancre dans l'URL uniquement : /#nos-offres garde son comportement.
+    // Sans ancre dans l'URL uniquement : /#nos-missions garde son comportement.
     history.scrollRestoration = "manual";
     if (!window.location.hash) {
       window.scrollTo(0, 0);
