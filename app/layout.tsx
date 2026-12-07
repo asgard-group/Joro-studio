@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./rf.css";
 import { buildMetadata } from "@/lib/metadata";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import CTA from "@/components/sections/CTA";
 import Loader from "@/components/layout/Loader";
 import ConsentProvider from "@/components/providers/ConsentProvider";
 import ContactPanelProvider from "@/components/providers/ContactPanelProvider";
@@ -32,7 +34,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={generalSans.variable}>
+    <html lang="fr" className={generalSans.variable} suppressHydrationWarning>
+      <head>
+        {/* `js` sur <html> : active les états de départ des animations (sans JS, tout reste visible). */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="flex min-h-screen flex-col">
         <ConsentProvider>
           <GoogleAnalytics />
@@ -40,7 +46,14 @@ export default function RootLayout({
             <SmoothScroll>
               <Loader />
               <Header />
-              <main className="flex-1">{children}</main>
+              {/* Footer reveal : le contenu (au-dessus, fond opaque) remonte et découvre le footer figé en bas (cf. .ft). */}
+              <main className="site-main flex-1">
+                {children}
+                {/* Bandeau de fin (menus sur photo), présent sur toutes les pages, juste avant le footer. */}
+                <div id="contact">
+                  <CTA />
+                </div>
+              </main>
               <Footer />
               <CookieBanner />
             </SmoothScroll>

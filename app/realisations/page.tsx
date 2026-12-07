@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/metadata";
-import RealisationsGrid from "@/components/sections/RealisationsGrid";
+import { realisationsProjects, usages } from "@/data/realisationsProjects";
+import { Filters, Ph, ProjectLayouts, ScrollDown, slug } from "@/components/rf/Rf";
+import RfEffects from "@/components/rf/RfEffects";
 
 export const metadata: Metadata = buildMetadata({
   title: "Nos réalisations",
@@ -8,13 +10,42 @@ export const metadata: Metadata = buildMetadata({
   alternates: { canonical: "/realisations" },
 });
 
+// Page Réalisations — mise en page « portfolio » de la référence : en-tête image, filtre par typologie d'actif, compositions.
 export default function RealisationsPage() {
+  const counts = new Map<string, number>();
+  realisationsProjects.forEach((p) => p.tagLeft && counts.set(p.tagLeft, (counts.get(p.tagLeft) ?? 0) + 1));
+  // Filtres renommés comme sur l'accueil (déc. 2026), même ordre ; avant : libellés des fiches (Tiers-Lieux, Lieu
+  // Événementiel, Habitat, Espaces de Travail). Clés inchangées (liens /realisations?filtre=…). Usage sans projet
+  // (Hôtellerie) non affiché ici.
+  const filters = usages
+    .filter((u) => u.tag && counts.has(u.tag))
+    .map((u) => ({ key: slug(u.tag!), label: u.label, count: counts.get(u.tag!) }));
+
   return (
-    <main data-navbar-theme="light" className="bg-cream pb-[100px] pt-[140px] min-[1280px]:pb-[160px] min-[1280px]:pt-[200px]">
-      <div className="mx-auto max-w-[1920px] px-[16px] min-[835px]:px-[32px] min-[1280px]:px-[40px]">
-        <h1 className="m-0 mb-[40px] text-[length:clamp(40px,5vw,96px)] font-medium leading-[1.05] tracking-[-0.02em]">Nos réalisations</h1>
-      </div>
-      <RealisationsGrid />
+    <main className="rf">
+      <RfEffects />
+      <header className="headerPortfolio g" data-header data-navbar-theme="dark">
+        <div className="headerPortfolio__image">
+          <Ph src="/images/realisations.webp" priority />
+        </div>
+        <div className="headerPortfolio__content">
+          <span className="headerPortfolio__left font-S">Nos réalisations</span>
+          <span className="headerPortfolio__right font-S">Vue d’ensemble</span>
+          <div className="headerPortfolio__title">
+            <h1 className="font-3XL">Portfolio</h1>
+          </div>
+          <div className="headerPortfolio__button">
+            <ScrollDown />
+          </div>
+        </div>
+      </header>
+      {/* collection--static : projets sans animation d'apparition (déc. 2026), voir rf.css et RfEffects. */}
+      <section className="collection collection--static g" data-filter-scope data-navbar-theme="light" style={{ paddingBottom: 100 }}>
+        <div className="filterApi">
+          <Filters items={filters} />
+        </div>
+        <ProjectLayouts projects={realisationsProjects} />
+      </section>
     </main>
   );
 }

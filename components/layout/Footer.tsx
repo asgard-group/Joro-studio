@@ -1,222 +1,254 @@
 "use client";
 
-import { useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { missions } from "@/data/missions";
+import { gsap } from "@/lib/gsap";
+import { scrollToY } from "@/lib/smooth";
 
-// Style commun à tous les libellés du footer (cf. maquette Figma)
-const LABEL = "text-[14px] font-normal uppercase tracking-[1.4px] text-[#FAF6ED]";
+// Pied de page d'après la référence « site 2 » (sans le bandeau photo) : bloc sombre avec le menu « Nos missions + »
+// qui se déploie, le logo, les coordonnées, les réseaux et les mentions. Le monogramme JS reste
+// en fond du bloc sombre. Styles : classes .ft* dans globals.css.
 
-// Sans `href` : rendu en bouton (ex. "Contact", qui ouvre le panneau plutôt que
-// de naviguer). Avec `href` : rendu en lien ; `onClick` reste utilisable pour
-// intercepter la navigation par défaut (ex. le scroll ajusté vers #nos-realisations).
-type FooterItem = {
-  label: string;
-  href?: string;
-  external?: boolean;
-  /** Texte simple (ni lien ni bouton), ex. l'adresse. */
-  text?: boolean;
-  onClick?: (e: ReactMouseEvent) => void;
-};
-
-// Coordonnées affichées dans la colonne « Contactez-nous ».
-const contactLinks: FooterItem[] = [
-  { label: "hello@joro-studio.fr", href: "mailto:hello@joro-studio.fr", external: true },
-  { label: "+33 (0)1 45 00 00 09", href: "tel:+33145000009" },
-  { label: "15bis rue Jean-Baptiste Pigalle, Paris 9", text: true },
+const socials = [
+  { label: "Instagram", href: "https://www.instagram.com/joro_studio/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/joro-studio" },
+  { label: "Pinterest", href: "https://fr.pinterest.com/joro_studio/" },
 ];
 
-const socialLinks: FooterItem[] = [
-  { label: "Instagram", href: "https://www.instagram.com/joro_studio/", external: true },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/joro-studio", external: true },
-  { label: "Pinterest", href: "https://fr.pinterest.com/joro_studio/", external: true },
+const pages = [
+  { label: "Réalisations", href: "/realisations" },
+  { label: "Actualités", href: "/actualites" },
+  { label: "À propos", href: "/a-propos" },
+  { label: "Engagement", href: "/engagement" },
+  { label: "Contact", href: "/contact" },
 ];
 
-const legalLinks: FooterItem[] = [
+const legal = [
   { label: "Mentions légales", href: "/mentions-legales" },
   { label: "Cookies", href: "/privacy#cookies" },
   { label: "Politique de confidentialité", href: "/privacy" },
 ];
 
-// Rendu d'un libellé — externe = nouvel onglet, interne = Link Next.js,
-// sans href = bouton (action, ex. ouvrir le panneau de contact).
-function ItemLabel({ item }: { item: FooterItem }) {
-  if (item.text) {
-    return <span className={`${LABEL} block`}>{item.label}</span>;
-  }
-  if (!item.href) {
-    return (
-      <button
-        type="button"
-        onClick={item.onClick}
-        className={`${LABEL} block text-left transition-opacity hover:opacity-60`}
-      >
-        {item.label}
-      </button>
-    );
-  }
-  if (item.href.startsWith("tel:") || item.href.startsWith("mailto:")) {
-    return (
-      <a href={item.href} className={`${LABEL} transition-opacity hover:opacity-60`}>
-        {item.label}
-      </a>
-    );
-  }
-  if (item.external) {
-    return (
-      <a
-        href={item.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${LABEL} transition-opacity hover:opacity-60`}
-      >
-        {item.label}
-      </a>
-    );
-  }
-  return (
-    <Link href={item.href} onClick={item.onClick} className={`${LABEL} block transition-opacity hover:opacity-60`}>
-      {item.label}
+const Arrow = () => (
+  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">
+    <path d="M1 6h10M7 2l4 4-4 4" />
+  </svg>
+);
+
+function LineLink({ href, children, external }: { href: string; children: React.ReactNode; external?: boolean }) {
+  const inner = (
+    <>
+      {children}
+      <span className="l" />
+    </>
+  );
+  return external || href.startsWith("mailto:") || href.startsWith("tel:") ? (
+    <a className="ft__line" href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      {inner}
+    </a>
+  ) : (
+    <Link className="ft__line" href={href}>
+      {inner}
     </Link>
   );
 }
 
 export default function Footer() {
-  const quickLinks: FooterItem[] = [
-    { label: "Notre studio", href: "/a-propos" },
-    { label: "Nos réalisations", href: "/realisations" },
-    { label: "Nos missions", href: "/#nos-missions" },
-  ];
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const footer = ref.current;
+    if (!footer) return;
+    const fm = footer.querySelector<HTMLElement>("[data-footer-menu]");
+    const plus = fm?.querySelector("svg");
+    const items = Array.from(footer.querySelectorAll<HTMLElement>(".ft__domItem"));
+    let tl: gsap.core.Timeline | null = null;
+
+
+    // « Nos missions + » : le plus pivote au survol, un clic déploie les liens des missions (≥ 768 px).
+    const setup = () => {
+      if (!fm || !plus) return;
+      tl?.kill();
+      gsap.set(plus, { clearProps: "rotate" });
+      fm.dataset.footerMenu = "close";
+      if (window.innerWidth < 768) {
+        gsap.set(items, { clearProps: "all" });
+        tl = null;
+        return;
+      }
+      gsap.set(items, { width: 0, opacity: 0, marginLeft: "-20px" });
+      tl = gsap
+        .timeline({ paused: true })
+        .to(items, { marginLeft: "0px", duration: 0.3 })
+        .to(items, { width: "auto", opacity: 1, stagger: 0.1, duration: 0.3 }, "-=0.3");
+    };
+    const enter = () => tl && fm?.dataset.footerMenu !== "open" && gsap.to(plus!, { rotate: 90, duration: 0.3, ease: "power1.inOut" });
+    const leave = () => tl && fm?.dataset.footerMenu !== "open" && gsap.to(plus!, { rotate: 0, duration: 0.3, ease: "power1.inOut" });
+    const toggle = () => {
+      if (!tl || !fm || !plus) return;
+      if (fm.dataset.footerMenu === "open") {
+        fm.dataset.footerMenu = "close";
+        fm.setAttribute("aria-expanded", "false");
+        gsap.to(plus, { rotate: 90, duration: 0.1, ease: "power1.inOut", onComplete: () => { gsap.set(plus, { clearProps: "rotate" }); } });
+        tl.timeScale(1.5).reverse();
+      } else {
+        fm.dataset.footerMenu = "open";
+        fm.setAttribute("aria-expanded", "true");
+        gsap.to(plus, { rotate: 135, duration: 0.2, ease: "power1.inOut" });
+        tl.timeScale(1).play();
+      }
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggle();
+      }
+    };
+    setup();
+    window.addEventListener("resize", setup);
+    fm?.addEventListener("mouseenter", enter);
+    fm?.addEventListener("mouseleave", leave);
+    fm?.addEventListener("click", toggle);
+    fm?.addEventListener("keydown", key);
+
+    return () => {
+      window.removeEventListener("resize", setup);
+      fm?.removeEventListener("mouseenter", enter);
+      fm?.removeEventListener("mouseleave", leave);
+      fm?.removeEventListener("click", toggle);
+      fm?.removeEventListener("keydown", key);
+      tl?.kill();
+    };
+  }, []);
 
   return (
-    <footer className="relative overflow-hidden bg-[#1C2626] text-[#FAF6ED] -mt-px">
-      {/* Symbole en arrière-plan : le monogramme JS de Jöro Studio. */}
-      <Image
-        src="/images/logos/monograme.svg"
-        alt=""
-        aria-hidden="true"
-        width={44}
-        height={28}
-        unoptimized
-        className="pointer-events-none absolute -bottom-[10%] -right-[4%] h-auto w-[min(44vw,620px)] opacity-[0.07]"
-        style={{ filter: "brightness(0) invert(1)" }}
-      />
-      {/* Ligne de séparation CTA / footer — même ligne que sous la navbar du hero (crème à 50 %, 1px). */}
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px" style={{ backgroundColor: "rgba(243, 242, 237, 0.5)" }} />
-
-      {/* ── Desktop ─────────────────────────────────────────────── */}
-      <div className="hidden flex-col gap-[100px] pb-6 pt-[32px] px-[32px] md:flex">
-        <div className="flex items-start gap-[32px]">
-          <FooterColumn title="Liens rapides" items={quickLinks} />
-          <FooterColumn title="Suivez-nous" items={socialLinks} />
-          <FooterColumn title="Contactez-nous" items={contactLinks} />
-          <LanguageSwitch />
+    <footer ref={ref} className="ft" data-navbar-theme="dark">
+      {/* Bloc sombre. */}
+      <div className="ft__bottom ft__g">
+        {/* Monogramme JS en fond. */}
+        <Image
+          src="/images/logos/monograme.svg"
+          alt=""
+          aria-hidden="true"
+          width={44}
+          height={28}
+          unoptimized
+          className="ft__mono"
+          style={{ filter: "brightness(0) invert(1)" }}
+        />
+        <div className="ft__b1">
+          <ul className="ft__menu">
+            <li className="first" data-footer-menu="close" role="button" tabIndex={0} aria-expanded="false">
+              Nos missions
+              <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">
+                <path d="M13 0v26M0 13h26" />
+              </svg>
+            </li>
+            {missions.map((m) => (
+              <li key={m.slug} className="ft__domItem">
+                <Link href={`/nos-missions/${m.slug}`}>{m.homeTitle}</Link>
+              </li>
+            ))}
+            {pages.map((p) => (
+              <li key={p.href} className="ft__page">
+                <Link href={p.href}>{p.label}</Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/" className="ft__logo" aria-label="JÖRO Studio — retour à l'accueil">
+            {/* Logo recadré (comme dans la navbar) : la baseline « conseil · architecture · travaux » (sous y=227 sur 330) est masquée. */}
+            <span className="relative block aspect-[1395/227] w-full overflow-hidden">
+              <Image
+                src="/images/logos/joro-studio-conseil-architecture-travaux.webp"
+                alt="JÖRO Studio"
+                fill
+                unoptimized
+                className="object-cover object-top"
+                style={{ filter: "brightness(0) invert(1) sepia(1) saturate(0) brightness(0.98)" }}
+              />
+            </span>
+          </Link>
         </div>
-
-        <div className="flex flex-row items-end justify-between">
-          <FooterLogo className="h-[101px]" />
-          <div className="flex flex-row items-start gap-8">
-            {legalLinks.map((link) => (
-              <ItemLabel key={link.label} item={link} />
+        <div className="ft__b2">
+          <div className="ft__contact">
+            <span className="ft__label">Localisation</span>
+            <span>
+              {/* Rue sur une seule ligne (pas de retour avant « Pigalle ») quand la place le permet ; retour autorisé sur
+                  petit écran, sinon le texte passe sous la colonne Contact (déc. 2026, avant : nowrap partout). */}
+              <span className="ft__street">15bis rue Jean-Baptiste Pigalle</span>
+              <br />
+              75009 Paris
+            </span>
+            <a href="tel:+33145000009">+33 (0)1 45 00 00 09</a>
+            {/* Mobile : libellé « E-mail » comme pour le contact direct (l'adresse passait sur deux lignes) ; adresse
+                complète dès 768 px (déc. 2026). */}
+            <LineLink href="mailto:hello@joro-studio.fr">
+              <span className="md:hidden">E-mail</span>
+              <span className="hidden md:inline">hello@joro-studio.fr</span>
+            </LineLink>
+          </div>
+          {/* Contact direct (plaquette V5, p. 28). */}
+          <div className="ft__contact ft__contact--two">
+            <span className="ft__label">Contact</span>
+            {/* Le nom, qui servait d'intitulé, passe sur la ligne de la fonction. */}
+            <span>Clotilde Canon, directrice générale</span>
+            <a href="tel:+33652169730">+33 6 52 16 97 30</a>
+            <LineLink href="mailto:clotilde.canon@joro-studio.fr">E-mail</LineLink>
+          </div>
+          <div className="ft__social">
+            {socials.map((s) => (
+              <LineLink key={s.href} href={s.href} external>
+                {s.label}
+              </LineLink>
             ))}
           </div>
+          {/* Mobile : monogramme à droite des réseaux, posé sur la ligne de séparation (déc. 2026) ; le monogramme de
+              fond (.ft__mono) est masqué sous 768 px. */}
+          <Image
+            src="/images/logos/monograme.svg"
+            alt=""
+            aria-hidden="true"
+            width={44}
+            height={28}
+            unoptimized
+            className="ft__monoMobile"
+            style={{ filter: "brightness(0) invert(1)" }}
+          />
+          {/* Mobile : « Retour en haut » sous les coordonnées, comme la référence. */}
+          <a
+            className="ft__toTop ft__toTop--mobile"
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToY(0);
+            }}
+          >
+            Retour en haut <Arrow />
+          </a>
+        </div>
+        <div className="ft__b3">
+          <span className="muted">© {new Date().getFullYear()} JÖRO Studio. Tous droits réservés.</span>
+          <a
+            className="ft__toTop ft__toTop--desk"
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToY(0);
+            }}
+          >
+            Retour en haut <Arrow />
+          </a>
+          <span className="ft__legal">
+            {legal.map((l) => (
+              <Link key={l.href} href={l.href} className="muted">
+                {l.label}
+              </Link>
+            ))}
+          </span>
         </div>
       </div>
-
-      {/* ── Mobile (< 768px) : accordéons, sans sélecteur de langue ─────── */}
-      <div className="flex flex-col gap-[64px] px-6 pb-6 pt-[32px] md:hidden">
-        <div className="flex flex-col self-stretch">
-          <FooterAccordion title="Liens rapides" items={quickLinks} />
-          <FooterAccordion title="Suivez-nous" items={socialLinks} />
-          <FooterAccordion title="Contactez-nous" items={contactLinks} />
-          <FooterAccordion title="Infos légales" items={legalLinks} />
-        </div>
-        <FooterLogo className="w-full" />
-      </div>
-
     </footer>
-  );
-}
-
-// ── Sélecteur de langue (FR actif en gras, EN) ───────────────
-function LanguageSwitch({ className = "" }: { className?: string }) {
-  return (
-    <div className={`flex shrink-0 items-center gap-1 ${className}`}>
-      <span className={`${LABEL} font-bold`}>FR</span>
-      <span className={`${LABEL} font-medium`}>/</span>
-      <span className={`${LABEL} font-medium`}>EN</span>
-    </div>
-  );
-}
-
-// ── Colonne desktop ──────────────────────────────────────────
-function FooterColumn({ title, items }: { title: string; items: FooterItem[] }) {
-  return (
-    <div className="flex flex-1 flex-col items-start gap-[18px]">
-      <h3 className={`${LABEL} font-semibold`}>{title}</h3>
-      <div className="flex flex-col items-start gap-2">
-        {items.map((item) => (
-          <ItemLabel key={item.label} item={item} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// ── Ligne repliable mobile ───────────────────────────────────
-function FooterAccordion({
-  title,
-  items,
-}: {
-  title: string;
-  items: FooterItem[];
-}) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="self-stretch" style={{ borderBottom: "0.4px solid #999999" }}>
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        className="flex w-full items-center justify-between py-4"
-      >
-        <span className={`${LABEL} font-semibold`}>{title}</span>
-        {/* « + » (devient « − » à l'ouverture) */}
-        <span className="relative block h-[14px] w-[14px] shrink-0" aria-hidden="true">
-          <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-current" />
-          <span className={`absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-current transition-transform duration-200 ${open ? "scale-y-0" : ""}`} />
-        </span>
-      </button>
-      {open && (
-        <div className="flex flex-col gap-3 pb-5 pl-[24px]">
-          {items.map((item) => (
-            <ItemLabel key={item.label} item={item} />
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-// ── Logo (crème sur fond sombre via filtre d'inversion) ──────
-function FooterLogo({ className = "" }: { className?: string }) {
-  return (
-    // Ratio complet (1395 × 330) : la baseline (« conseil · architecture · travaux »)
-    // reste visible, aucun rognage.
-    <Link
-      href="/"
-      className={`block overflow-hidden aspect-[1395/330] ${className}`}
-      aria-label="JÖRO Studio — retour à l'accueil"
-    >
-      <Image
-        src="/images/logos/joro-studio-conseil-architecture-travaux.webp"
-        alt="JÖRO Studio — conseil · architecture · travaux"
-        width={1395}
-        height={330}
-        unoptimized
-        className="h-auto w-full"
-        style={{ filter: "brightness(0) invert(1) sepia(1) saturate(0) brightness(0.98)" }}
-      />
-    </Link>
   );
 }

@@ -3,12 +3,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { headerStrings } from "@/lib/strings";
 import FullscreenMenu from "@/components/layout/FullscreenMenu";
-import MiniNavbar from "@/components/layout/MiniNavbar";
+import MissionsMenu from "@/components/layout/MissionsMenu";
 import ContactPanel from "@/components/layout/ContactPanel";
+import MenuButton from "@/components/layout/MenuButton";
 import { useContactPanel } from "@/components/providers/ContactPanelProvider";
-import { useIsDesktop } from "@/hooks/useIsDesktop";
+import { lockScroll } from "@/lib/smooth";
 
 const iconFilter = (dark: boolean) =>
   dark
@@ -17,28 +19,18 @@ const iconFilter = (dark: boolean) =>
 
 interface NavContentProps {
   dark: boolean;
+  menuOpen: boolean;
+  onToggleMenu: () => void;
 }
 
-// Liens de la navbar du hero (d'après la maquette « nouvelle mise en page du header »).
-const navLinks = [
-  { label: "Accueil", href: "/" },
-  { label: "Approche", href: "/notre-approche" },
-  { label: "Studio", href: "/a-propos" },
-  { label: "Réalisation", href: "/realisations" },
-];
-
-// Style des libellés : majuscules, graisse légère, trait fin sous le texte au survol uniquement.
-const linkClass =
-  "relative mb-[-4px] cursor-pointer whitespace-nowrap border-0 bg-transparent p-0 py-[4px] text-[13px] min-[1280px]:text-[15px] font-[350] uppercase leading-none tracking-[0.02em] shadow-[inset_0_-1px_0_transparent] transition-shadow duration-300 hover:shadow-[inset_0_-1px_0_currentColor]";
-const linkFont = '"GeneralSansHero", var(--font-general-sans), system-ui, sans-serif';
-
-function NavContent({ dark }: NavContentProps) {
-  const { open: openContact } = useContactPanel();
+// Navbar du hero (d'après la référence) : logo à gauche, bouton « Menu » à droite (pastille sombre translucide
+// avec libellé et deux traits). Les liens vivent dans le menu plein écran.
+function NavContent({ dark, menuOpen, onToggleMenu }: NavContentProps) {
   const color = dark ? "#F3F2ED" : "#1C2626";
-  // 3 zones : logo à gauche, liens répartis au centre, « Nous contacter ↗ » à droite ; alignés sur le bas du logo.
+  const isProject = /^\/realisations\/[^/]+/.test(usePathname() ?? "");
   return (
-    <div className="grid grid-cols-[1fr_auto_1fr] items-end pt-[24px] pb-[24px] px-[16px] min-[835px]:px-[32px]" style={{ color }}>
-      <Link href="/" aria-label={headerStrings.logoAriaLabel} className="justify-self-start">
+    <div className="flex items-center justify-between pt-[24px] pb-[24px] px-[16px] min-[835px]:px-[32px]" style={{ color }}>
+      <Link href="/" aria-label={headerStrings.logoAriaLabel} className="joro-nav__hide joro-nav__logo justify-self-start" tabIndex={menuOpen ? -1 : undefined}>
         {/* Logo recadré : la baseline « conseil · architecture · travaux » (sous y=227 sur 330) est masquée. */}
         <div className="relative aspect-[1395/227] w-[150px] overflow-hidden min-[835px]:w-[185px]">
           <Image
@@ -53,25 +45,21 @@ function NavContent({ dark }: NavContentProps) {
         </div>
       </Link>
 
-      <nav aria-label="Navigation principale" className="flex items-end gap-[clamp(16px,calc((100vw-1000px)*0.32+16px),190px)]">
-        {navLinks.map((link) => (
-          <Link key={link.href} href={link.href} className={linkClass} style={{ color, fontFamily: linkFont }}>
-            {link.label}
-          </Link>
-        ))}
-      </nav>
-
-      <button
-        type="button"
-        onClick={() => openContact()}
-        className={`${linkClass} flex items-center gap-[8px] justify-self-end`}
-        style={{ color, fontFamily: linkFont }}
-      >
-        {headerStrings.contactNav}
-        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.4">
-          <path d="M3 11 11 3M4 3h7v7" />
-        </svg>
-      </button>
+      <div className="flex items-center">
+      <div className="joro-nav__hide">
+        <MissionsMenu dark={dark} />
+      </div>
+      {/* Fiches projet : croix à gauche du bouton Menu, retour aux réalisations (comme .navClose du modèle « site 3 »). */}
+      {isProject && (
+        <Link href="/realisations" className="joro-nav__hide navClose" aria-label="Fermer et revenir aux réalisations" tabIndex={menuOpen ? -1 : undefined}>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" />
+          </svg>
+        </Link>
+      )}
+      {/* Reste en place à l'ouverture du menu et devient « Fermer » (croix animée). */}
+      <MenuButton open={menuOpen} onClick={onToggleMenu} />
+      </div>
     </div>
   );
 }
@@ -81,22 +69,21 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { isOpen: contactOpen, close: closeContact } = useContactPanel();
   const [onHero, setOnHero] = useState(true);
-  const [scrolledPastHeader, setScrolledPastHeader] = useState(false);
+  // Logo masqué quand on descend, réaffiché dès qu'on remonte (ou en haut de page).
+  const [logoHidden, setLogoHidden] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
-  // En dessous de 835px (mobile + tablette, spec du 2026-09-29), la navbar
-  // principale (logo complet + nav + Contact) est masquée : la MiniNavbar en
-  // tient lieu en permanence, plutôt que de n'apparaître qu'au scroll.
-  const isDesktopNav = useIsDesktop(835);
-
   useEffect(() => {
     let ticking = false;
+    let lastY = window.scrollY;
 
     const update = () => {
       const currentY = window.scrollY;
       setOnHero(currentY < 10);
-      // Révélée bien après la navbar principale (pas dès qu'elle disparaît) pour éviter un enchaînement trop rapide.
-      const revealThreshold = (headerRef.current?.offsetHeight ?? 0) + window.innerHeight * 0.6;
-      setScrolledPastHeader(currentY >= revealThreshold);
+      const dy = currentY - lastY;
+      if (currentY < 80) setLogoHidden(false);
+      else if (dy > 4) setLogoHidden(true);
+      else if (dy < -4) setLogoHidden(false);
+      if (Math.abs(dy) > 4 || currentY < 80) lastY = currentY;
 
       // Pendant le loader d'entrée, la page est décalée / réduite : on garde le thème sombre (le hero
       // est une photo sombre) ; il est recalculé à la fin du loader (événement scroll).
@@ -134,25 +121,16 @@ export default function Header() {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen || contactOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    lockScroll(menuOpen || contactOpen);
+    return () => { document.body.style.overflow = ""; lockScroll(false); };
   }, [menuOpen, contactOpen]);
 
   return (
     <>
-      {/* Navbar principale — ancrée en haut de la section du header, défile normalement avec la page.
-          Masquée en dessous de 835px : la MiniNavbar en tient lieu (voir ci-dessous). */}
-      <header ref={headerRef} className="hidden min-[835px]:block absolute inset-x-0 top-0 z-navbar">
-        <NavContent dark={isDark} />
+      {/* Navbar unique (logo + bouton Menu) — fixée en haut de l’écran : elle ne disparaît jamais. */}
+      <header ref={headerRef} className={`fixed inset-x-0 top-0 z-navbar${menuOpen && !contactOpen ? " joro-nav--menu" : ""}${logoHidden && !menuOpen ? " joro-nav--logoOff" : ""}`}>
+        <NavContent dark={isDark} menuOpen={menuOpen} onToggleMenu={() => setMenuOpen((o) => !o)} />
       </header>
-
-      {/* Navbar compacte — prend le relais une fois la navbar principale sortie de l'écran
-          (desktop) ; permanente en dessous de 835px, où elle fait office de navbar principale
-          (monogramme + menu seulement, pas de lien Contact ici, cf. MiniNavbar.tsx). */}
-      <MiniNavbar
-        visible={!isDesktopNav || scrolledPastHeader}
-        dark={isDark}
-        onOpenMenu={() => setMenuOpen(true)}
-      />
 
       {/* Full-screen split menu */}
       <FullscreenMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} onHero={onHero} />

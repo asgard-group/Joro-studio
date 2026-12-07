@@ -44,8 +44,11 @@ export const headerStrings = {
 export const homeHeroStrings = {
   // Les mots entre * sont affichés en light italic (cf. Hero.tsx).
   // Espaces insécables (\u00A0) : si « lieux » / « demain. » passe à la ligne, « des » / « de » le suivent.
-  headingLines: ["Concevoir l\u2019expérience", "des\u00A0lieux de\u00A0*demain.*"],
-  scroll: "Défiler",
+  // « | » : retour à la ligne sur mobile seulement (titre sur 4 lignes).
+  headingLines: ["Concevoir|l\u2019expérience", "des\u00A0lieux de|demain"],
+  detailOne: "Conseil + Architecture + Travaux",
+  detailTwo: "Investisseurs et propriétaires",
+  scroll: "Faire défiler",
 } as const;
 
 // Section "Notre studio" (À propos, bas du hero) — titre, paragraphe, label.
@@ -57,18 +60,11 @@ export const aboutStudioStrings = {
   label: "À propos",
 } as const;
 
-// Section CTA (bas de la home) — 2 blocs : prise de rendez-vous et newsletter.
+// Section CTA (bas de la home) — bloc contact (prise de rendez-vous).
 export const ctaStrings = {
   appointment: {
     titleLine1: "Parlons de",
     titleLine2: "votre actif",
     button: "Prendre rendez-vous",
-  },
-  newsletter: {
-    titleLine1: "Tenez-vous au courant",
-    titleLine2: "de nos derniers projets",
-    emailLabel: "E-mail",
-    emailPlaceholder: "E-mail",
-    button: "Rejoindre",
   },
 } as const;
