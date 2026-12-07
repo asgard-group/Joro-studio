@@ -1,108 +1,148 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ctaStrings } from "@/lib/strings";
-import { useContactPanel } from "@/components/providers/ContactPanelProvider";
+import { missions } from "@/data/missions";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 
+// Bloc de fin de l'accueil : bandeau photo plein écran avec deux menus (d'après le bandeau « Our Focus / Explore our »
+// de la référence), avec le traitement des textes du menu ouvert : petits labels au-dessus des listes, liens en grand
+// corps ; au survol d'un lien, les autres s'estompent. Contenu calé en bas, sur un dégradé sombre.
+// Comme dans le menu ouvert, chaque lien a sa photo : au survol, une nouvelle couche balaie de bas en haut avec un
+// dézoom 1,1 → 1 (mêmes animations que le menu) ; les couches recouvertes sont retirées une fois le balayage terminé.
+
+interface Item {
+  label: string;
+  href: string;
+  image: string;
+}
+
+const DEFAULT_IMAGE = "/images/joro-house.webp";
+// Mobile : photo de fond fixe (table, magazine et verre), demandée en déc. 2026.
+const MOBILE_IMAGE = "/images/missions-conseil.webp";
+
+// Mêmes photos que dans le menu ouvert.
+const missionImages: Record<string, string> = {
+  conseil: "/images/missions-conseil.webp",
+  "maitrise-oeuvre": "/images/missions-conception.webp",
+  "contractant-general": "/images/missions-contractant.webp",
+  mobilier: "/images/missions-mobilier.webp",
+};
+const missionItems: Item[] = missions.map((m) => ({
+  label: m.homeTitle,
+  href: `/nos-missions/${m.slug}`,
+  image: missionImages[m.slug] ?? DEFAULT_IMAGE,
+}));
+// Photos de survol mises à jour (déc. 2026), comme le menu plein écran ; avant : realisations.webp,
+// tournelle.webp, a-propos.webp, cta.webp (Contact inchangé).
+const studioItems: Item[] = [
+  { label: "Réalisations", href: "/realisations", image: "/images/realisations/oberkampf/oberkampf-03.webp" },
+  { label: "Actualités", href: "/actualites", image: "/images/actualites/pin-tournelles.webp" },
+  { label: "À propos", href: "/a-propos", image: "/images/equipe/studio-equipe.webp" },
+  { label: "Engagement", href: "/engagement", image: "/images/engagement/header-3.webp" },
+];
+const CONTACT_IMAGE = "/images/contact.webp";
+
+// Fiches projet : bandeau remplacé par le bloc « Projet suivant » (cf. app/realisations/[slug]/page.tsx).
+// Test fait ici, hors du composant qui utilise useScroll (sinon framer-motion signale une ref non hydratée).
 export default function CTA() {
+  const pathname = usePathname();
+  if (/^\/realisations\/[^/]+/.test(pathname ?? "")) return null;
+  return <CTABlock />;
+}
+
+function CTABlock() {
   const sectionRef = useRef<HTMLElement>(null);
-  const { open: openContact } = useContactPanel();
   const isDesktop = useIsDesktop();
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
+  // Appareil avec survol (souris) : seul cas où la photo change au survol des liens.
+  const [canHover, setCanHover] = useState(false);
+  useEffect(() => {
+    const mql = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => setCanHover(mql.matches);
+    update();
+    mql.addEventListener("change", update);
+    return () => mql.removeEventListener("change", update);
+  }, []);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
   const rawY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
-  // Parallax désactivé en mobile (même seuil que le passage de layout md:).
   const y = isDesktop ? rawY : "0%";
 
-  // Aucun endpoint n'est encore branché (même state qu'ailleurs sur le site,
-  // cf. ContactPanel.tsx) : on empêche seulement le rechargement de page pour l'instant.
-  function handleNewsletterSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-  }
+  // Couches de photos (même principe que FullscreenMenu) : la plus récente est au-dessus.
+  const [layers, setLayers] = useState<{ key: number; src: string; instant: boolean }[]>([{ key: 0, src: DEFAULT_IMAGE, instant: true }]);
+  const nextKey = useRef(1);
+  const current = layers[layers.length - 1].src;
+  const show = (src: string) => {
+    // Écrans tactiles (mobile et tablette, pas de survol) : photo de fond fixe (MOBILE_IMAGE) ; un toucher sur un
+    // lien ne la change plus (déc. 2026 ; d'abord limité aux écrans < 768 px).
+    if (!canHover) return;
+    if (src === current) return;
+    const key = nextKey.current++;
+    setLayers((l) => [...l, { key, src, instant: false }]);
+  };
+  const revealed = (key: number) =>
+    setLayers((l) => {
+      const i = l.findIndex((x) => x.key === key);
+      return i > 0 ? l.slice(i) : l;
+    });
+
+  const link = (it: Item) => (
+    <li key={it.href}>
+      {/* Survol écouté sur le lien lui-même (pas sur la ligne entière). */}
+      <Link href={it.href} onMouseEnter={() => show(it.image)} onFocus={() => show(it.image)}>
+        {it.label}
+      </Link>
+    </li>
+  );
+
 
   return (
-    <section
-      ref={sectionRef}
-      data-navbar-theme="dark"
-      className="relative overflow-hidden bg-[#1C2626] md:min-h-screen md:flex md:items-center md:justify-center"
-    >
-      {/* Fond — déborde de 130% sur desktop pour que le parallax ne révèle jamais de
-          bord vide ; sur mobile, le parallax est désactivé donc ce surdimensionnement
-          n'a plus lieu d'être (il ne ferait que zoomer/recadrer l'image pour rien). */}
-      <motion.div
-        className="absolute inset-x-0"
-        style={{ top: isDesktop ? "-15%" : "0%", height: isDesktop ? "130%" : "100%", y }}
-      >
-        <Image src="/images/cta.webp" alt="" fill className="object-cover" priority />
+    <section ref={sectionRef} data-navbar-theme="dark" className="cta2">
+      <motion.div className="absolute inset-x-0" style={{ top: isDesktop ? "-15%" : "0%", height: isDesktop ? "130%" : "100%", y }}>
+        {layers.map((layer) => (
+          <div
+            key={layer.key}
+            className={`cta2__layer${layer.instant ? "" : " is-entering"}`}
+            style={{ zIndex: layer.key + 1 }}
+            onAnimationEnd={(e) => {
+              // Fin du dézoom (balayage retiré en déc. 2026 ; avant : e.target === e.currentTarget).
+              if (e.animationName === "cta2Zoom") revealed(layer.key);
+            }}
+          >
+            <div className="cta2__zoom">
+              {layer.instant ? (
+                <>
+                  {/* Photo de départ : Jöro House avec souris ; sur écran tactile (mobile, tablette), photo fixe
+                      MOBILE_IMAGE (déc. 2026). Bascule en CSS : .cta2__img--hover / --touch (globals.css). */}
+                  <Image src={layer.src} alt="" fill className="cta2__img--hover object-cover" sizes="100vw" />
+                  <Image src={MOBILE_IMAGE} alt="" fill className="cta2__img--touch object-cover" sizes="100vw" />
+                </>
+              ) : (
+                <Image src={layer.src} alt="" fill className="object-cover" sizes="100vw" />
+              )}
+            </div>
+          </div>
+        ))}
       </motion.div>
+      <div className="cta2__veil" aria-hidden="true" />
 
-      {/* Mobile : hauteur au contenu, blocs empilés avec un gap fixe de 80px.
-          Desktop (md+) : centré dans la section pleine hauteur, mais le conteneur
-          des 2 blocs reste lui-même en hauteur "hug" (pas étiré à la section). */}
-      <div className="relative flex flex-col gap-[80px] py-[80px] md:w-full md:gap-0 md:py-0 md:flex-row md:items-stretch">
-        {/* Bloc gauche — prise de rendez-vous. Le divider est un simple border-right sur
-            ce bloc (pas un 3e élément séparé) : comme le bloc s'étire déjà sur toute la
-            hauteur du conteneur, la bordure s'étend naturellement sur toute cette hauteur. */}
-        <div className="flex flex-col items-center justify-center px-6 md:flex-1 md:py-[68px] md:border-r" style={{ borderColor: "rgba(186, 182, 170, 0.4)" }}>
-          <div className="w-full max-w-[324px] md:w-fit md:max-w-none flex flex-col items-center gap-[34px]">
-            <p
-              className="cta-title whitespace-nowrap text-center text-cream font-normal text-[24px] md:text-[32px] leading-[1.25]"
-            >
-              {ctaStrings.appointment.titleLine1}
-              <br />
-              {ctaStrings.appointment.titleLine2}
-            </p>
-            <button
-              type="button"
-              onClick={() => openContact()}
-              className="w-full px-[17px] py-[14px] text-[14px] font-medium uppercase tracking-[1.1px] transition-opacity duration-200 hover:opacity-80"
-              style={{
-                backgroundColor: "#EAE7E3",
-                color: "#2C2927",
-              }}
-            >
-              {ctaStrings.appointment.button}
-            </button>
-          </div>
+      <div className="cta2__grid">
+        <div className="cta2__group">
+          <p className="cta2__label">Nos missions</p>
+          <ul className="cta2__list cta2__list--big">{missionItems.map(link)}</ul>
         </div>
-
-        {/* Bloc droit — newsletter */}
-        <div className="flex flex-col items-center justify-center px-6 md:flex-1 md:py-[68px]">
-          <div className="w-full max-w-[324px] md:w-fit md:max-w-none flex flex-col items-center gap-[34px]">
-            <p
-              className="cta-title whitespace-nowrap text-center text-cream font-normal text-[24px] md:text-[32px] leading-[1.25]"
-            >
-              {ctaStrings.newsletter.titleLine1}
-              <br />
-              {ctaStrings.newsletter.titleLine2}
-            </p>
-            <form
-              onSubmit={handleNewsletterSubmit}
-              className="w-full flex items-stretch"
-            >
-              <input
-                type="email"
-                name="email"
-                required
-                placeholder={ctaStrings.newsletter.emailPlaceholder}
-                aria-label={ctaStrings.newsletter.emailLabel}
-                className="min-w-0 flex-1 px-[14px] py-[12px] text-[13px] font-light bg-transparent text-cream placeholder:text-[#BAB6AA] focus:outline-none"
-                style={{ border: "0.85px solid rgba(186, 182, 170, 0.80)" }}
-              />
-              <button
-                type="submit"
-                className="shrink-0 px-[17px] py-[12px] text-[14px] font-medium uppercase tracking-[1.3px] transition-opacity duration-200 hover:opacity-80"
-                style={{ backgroundColor: "#F3F2ED", color: "#1C2626" }}
-              >
-                {ctaStrings.newsletter.button}
-              </button>
-            </form>
-          </div>
+        <div className="cta2__group">
+          <p className="cta2__label">Studio</p>
+          <ul className="cta2__list">
+            {studioItems.map(link)}
+            <li>
+              <Link href="/contact" onMouseEnter={() => show(CONTACT_IMAGE)} onFocus={() => show(CONTACT_IMAGE)}>
+                Contact
+              </Link>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

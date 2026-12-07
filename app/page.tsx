@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/metadata";
 import { homeHeroStrings } from "@/lib/strings";
-import Hero from "@/components/sections/Hero";
-import Testimonials from "@/components/sections/Testimonials";
-import CTA from "@/components/sections/CTA";
-import ServicesAll from "@/components/sections/ServicesAll";
-import ServiceReveal from "@/components/sections/ServiceReveal";
-import ServiceStage from "@/components/sections/ServiceStage";
+import Hero, { type HeroCard } from "@/components/sections/Hero";
+import Intro from "@/components/sections/Intro";
+import { missions, missionColors } from "@/data/missions";
+import LogoCards from "@/components/sections/LogoCards";
 import FeaturedWork from "@/components/sections/FeaturedWork";
-import AboutStudio from "@/components/sections/AboutStudio";
+import AboutAccordion from "@/components/sections/AboutAccordion";
+import News from "@/components/sections/News";
 
 export const metadata: Metadata = buildMetadata({
   title: "JÖRO Studio — Conseil, Architecture & Travaux",
@@ -17,83 +16,48 @@ export const metadata: Metadata = buildMetadata({
   alternates: { canonical: "/" },
 });
 
+// Une carte par mission, dans l'ordre d'affichage.
+const heroCards: HeroCard[] = missions.map((m, i) => ({
+  title: m.homeTitle,
+  tags: m.homeTags.split(" • "),
+  href: `/nos-missions/${m.slug}`,
+  ...missionColors[i],
+  slot: `Photo ${m.homeTitle}`,
+  image: m.image,
+}));
+
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
+      {/* Hero + missions : hero épinglé, cartes des missions en défilement horizontal (cf. Hero.tsx) */}
       <Hero
         headingLines={homeHeroStrings.headingLines}
-        text={homeHeroStrings.lead}
-        ctaLabel={homeHeroStrings.discover}
-        ctaHref="#nos-realisations"
-        scrollHint={homeHeroStrings.scroll}
         image="/images/hero.webp"
+        video="/videos/hero-web.webm"
+        detailOne={homeHeroStrings.detailOne}
+        detailTwo={homeHeroStrings.detailTwo}
+        scrollLabel={homeHeroStrings.scroll}
+        cards={heroCards}
       />
 
-      {/* À propos — Notre studio (statique, sans animation) */}
-      <div id="notre-studio">
-        <AboutStudio />
+      {/* Intro : grande phrase, tagline, paragraphe, lien (d'après la référence) */}
+      <Intro />
+
+      {/* Réassurance : bandeaux de logos (remplacent les témoignages tant qu'il n'y a pas de verbatims validés), juste après les chiffres
+          de « Qui sommes-nous » pour les appuyer (déc. 2026 ; avant : en fin de page, après les actualités) */}
+      <div id="ils-nous-font-confiance">
+        {/* Carrousel des missions, 3 cartes (déc. 2026). Ancienne version : <LogoBands /> (fond charbon, bandeaux). */}
+        <LogoCards />
       </div>
 
-      {/* Services + FeaturedWork — un seul conteneur sticky pour tout l'enchaînement */}
-      <div id="nos-offres">
-        <ServicesAll />
-      </div>
-      {/* Transition Travaux → Marketing Suite → Conseil : chaque service se dévoile par le bas
-          (clip-path) par-dessus le précédent, pendant que l'image fait un léger parallaxe
-          (cf. ServiceStage). Démarre 200vh avant la fin de ServicesAll, comme l'entrée de Travaux. */}
-      <ServiceStage>
-      <ServiceReveal
-          activeId="travaux"
-          title="Travaux"
-          description="Du chantier à la livraison : nous pilotons vos travaux, coordonnons les intervenants et veillons au respect des budgets, des délais et de la qualité, pour une réalisation fidèle au projet."
-          ctaLabel="Être accompagné"
-          video="/videos/travaux-web.webm"
-          poster="/images/posters/travaux-poster.webp"
-          // Filtre Figma : aplat rgba(28,38,38,0.2), mode Color dodge
-          overlayClass="bg-[rgba(28,38,38,0.2)] mix-blend-color-dodge"
-      />
-      <ServiceReveal
-          activeId="marketing-suite"
-          title="Marketing Suite"
-          description="Des supports visuels et des espaces de présentation pensés pour valoriser vos actifs immobiliers pour que votre projet trouve son acquéreur avant même d'être livré."
-          ctaLabel="Valoriser mon actif"
-          video="/videos/marketing-suite-web.webm"
-          poster="/images/posters/marketing-suite-poster.webp"
-          overlayClass="bg-[rgba(96,96,96,0.2)] mix-blend-lighten"
-      />
-      <ServiceReveal
-          activeId="conseil-workplace"
-          title="Conseil & Stratégie"
-          description="Nous vous aidons à définir une stratégie immobilière alignée sur vos ambitions. Une approche conseil qui conjugue vision long terme, culture d'entreprise et exigence de qualité."
-          ctaLabel="Affiner ma stratégie"
-          video="/videos/conseil-workplace-web.webm"
-          poster="/images/posters/conseil-workplace-poster.webp"
-          wide
-          zoomed
-          overlayClass="bg-charcoal/20 mix-blend-soft-light"
-          // Filtre Figma : dégradé linéaire rgba(106,125,149,1) → rgba(106,125,149,0), 60 %,
-          // mode Plus darker (repli multiply hors Safari, cf. .blend-plus-darker). Sens :
-          // opaque à gauche → transparent à droite.
-          gradientOverlayClass="blend-plus-darker"
-          gradientOverlayStyle={{
-            background: "linear-gradient(to right, rgba(106, 125, 149, 1), rgba(106, 125, 149, 0))",
-            opacity: 0.6,
-          }}
-      />
-      </ServiceStage>
+      <FeaturedWork />
 
-      <div id="nos-realisations">
-        <FeaturedWork />
-      </div>
+      {/* Test maquette « À propos - version corrigée » (déc. 2026). Version précédente : <TeamIntro /> */}
+      {/* Test accordéon (déc. 2026). Versions précédentes gardées : <AboutSplit /> (deux moitiés), <AboutQuote />, <TeamIntro /> */}
+      <AboutAccordion />
 
-      <div id="temoignages" style={{ marginTop: "-1px" }}>
-        <Testimonials />
-      </div>
-
-      <div id="contact">
-        <CTA />
-      </div>
+      {/* Actualités : lignes vers des pages d'article ou des liens externes (LinkedIn) */}
+      <News />
     </>
   );
 }

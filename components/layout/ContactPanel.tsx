@@ -16,7 +16,7 @@ interface Props {
 // fermeture que FullscreenMenu (clip-path + translateX pilotés en CSS via la
 // classe `is-open`), mais toujours depuis la droite (`.joro-contact`, miroir de
 // `.joro-menu` — cf. globals.css) : le bouton Contact est désormais toujours
-// ancré à droite (navbar principale, MiniNavbar, Footer, CTA), plus besoin de
+// ancré à droite (navbar, Footer, CTA), plus besoin de
 // gérer un changement de côté en cours d'ouverture.
 export default function ContactPanel({ isOpen, onClose }: Props) {
   // Photo déjà affichée par le menu ouvert dessous : seul le bloc sombre s'anime (cf. globals.css).

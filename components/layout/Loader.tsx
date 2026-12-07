@@ -8,9 +8,8 @@ import { headerStrings } from "@/lib/strings";
 // Loader d'entrée (d'après « loader-demo.html », aux couleurs de JÖRO Studio : fond charbon, logo
 // crème) : le logo, découpé lettre par lettre, défile vers le haut en cascade pendant qu'un
 // compteur monte de 0 à 100 % ; à la fin, les textes et les lettres repartent vers le haut en
-// cascade pendant que la page (photo du hero) se déploie depuis le bas, comme dans la démo : elle
-// démarre réduite et rognée sous l'écran puis s'élargit (clip-path + échelle) ; ensuite seulement
-// le contenu du hero (titre, texte…) s'anime.
+// cascade, puis le fond charbon s'efface en fondu et le hero apparaît en place, plein écran ; ensuite
+// seulement le contenu du hero (titre, texte…) s'anime.
 // Joué une fois au chargement de la page d'accueil. Sans animation si l'utilisateur préfère moins
 // de mouvement. Prévient Hero / Header via la classe `loader-active` sur <html> et l'événement
 // `loader:done` (leurs animations d'intro attendent la fin du loader).
@@ -167,9 +166,6 @@ export default function Loader() {
       html.style.backgroundColor = prevHtmlBg;
       document.body.style.backgroundColor = prevBodyBg;
     };
-    const W = window.innerWidth;
-    const H = window.innerHeight;
-    const isMobile = W < 768;
     let cancelled = false;
 
     // Scroll bloqué pendant le loader (Lenis pilote le scroll à la molette : on bloque aussi les événements).
@@ -178,20 +174,6 @@ export default function Loader() {
     const block = (e: Event) => e.preventDefault();
     window.addEventListener("wheel", block, { passive: false });
     window.addEventListener("touchmove", block, { passive: false });
-
-    // État initial de la page (cf. démo) : réduite, rognée et décalée sous l'écran.
-    const mainH = main ? main.offsetHeight : 0;
-    const y0 = logoBox.offsetHeight;
-    const s0 = 1 - 64 / W;
-    const insetStart = isMobile
-      ? `inset(${1.1 * H}px ${0.1 * W}px ${Math.max(0, mainH - 1.1 * H)}px ${0.1 * W}px)`
-      : `inset(${H}px ${0.3 * W}px ${Math.max(0, mainH - H)}px ${0.3 * W}px)`;
-    if (main) {
-      main.style.transformOrigin = `50% ${H / 2}px`;
-      main.style.willChange = "transform, clip-path";
-      main.style.clipPath = insetStart;
-      main.style.transform = `translateY(${y0}px) scale(${s0})`;
-    }
 
     const finish = () => {
       if (main) {
@@ -218,36 +200,47 @@ export default function Loader() {
 
     async function run() {
       // 1. Entrée : textes qui montent, puis lettres en cascade ; le compteur monte en parallèle.
-      // Compteur = progression RÉELLE du chargement (images, vidéos, polices), jamais plus rapide qu'un
-      // minimum de 1 s : il lit la fraction préchargée avec un léger lissage.
+      // Compteur synchronisé avec le logo : pendant le chargement, il suit la progression RÉELLE (images, vidéos,
+      // polices), lissée et jamais plus rapide qu'un minimum de 1 s, plafonnée à 90 % ; une fois tout chargé, il
+      // monte régulièrement jusqu'à 100 % pile au moment où le logo se pose à la fin de son dernier passage.
       let fraction = 0;
       const preload = preloadAssets((f) => (fraction = f));
-      const count = new Promise<void>((resolve) => {
-        const start = performance.now() + 250;
-        let shown = 0;
-        const tick = () => {
-          if (cancelled) return resolve();
-          const elapsed = Math.max(0, (performance.now() - start) / 1000);
-          const timeCap = Math.min(1, elapsed / 1);
-          const eased = timeCap < 0.5 ? 2 * timeCap * timeCap : 1 - Math.pow(-2 * timeCap + 2, 2) / 2;
-          const target = Math.min(fraction, eased);
-          shown += (target - shown) * 0.12;
-          if (counterRef.current) counterRef.current.textContent = `${Math.min(100, Math.round(shown * 100))}%`;
-          if (fraction >= 1 && elapsed >= 1 && shown >= 0.995) {
-            if (counterRef.current) counterRef.current.textContent = "100%";
-            return resolve();
-          }
-          requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      });
       const loaded =
         document.readyState === "complete"
           ? Promise.resolve()
           : new Promise<void>((r) => window.addEventListener("load", () => r(), { once: true }));
       let loadingDone = false;
-      void Promise.all([count, loaded, preload]).then(() => {
+      void Promise.all([loaded, preload]).then(() => {
         loadingDone = true;
+      });
+      // Instant (performance.now) où le logo sera posé à la fin du passage en cours, tenu à jour par la boucle.
+      // « Posé » ≈ 60 % de l'animation d'entrée (courbe expo : les lettres sont visuellement arrivées).
+      const STAG = 0.035 * 9;
+      const inDur = (startDelay: number) => (startDelay + STAG + 1.3 * 0.6) * 1000;
+      let logoEnd = performance.now() + inDur(0.3);
+      const count = new Promise<void>((resolve) => {
+        const start = performance.now() + 250;
+        let shown = 0;
+        let from: { v: number; t: number } | null = null; // point de départ de la montée finale
+        const tick = () => {
+          if (cancelled) return resolve();
+          const now = performance.now();
+          let v: number;
+          if (!loadingDone || (now - start) / 1000 < 1) {
+            const timeCap = Math.min(1, Math.max(0, (now - start) / 1000));
+            const eased = timeCap < 0.5 ? 2 * timeCap * timeCap : 1 - Math.pow(-2 * timeCap + 2, 2) / 2;
+            shown += (Math.min(fraction, eased, 0.9) - shown) * 0.12;
+            v = shown;
+          } else {
+            if (!from) from = { v: shown, t: now };
+            const k = Math.min(1, (now - from.t) / Math.max(1, logoEnd - from.t));
+            v = from.v + (1 - from.v) * k;
+          }
+          if (counterRef.current) counterRef.current.textContent = `${Math.round(v * 100)}%`;
+          if (v >= 1) return resolve();
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
       });
       const texts = Promise.all([
         anim(metaRefs.current, { y: ["100%", "0%"] }, { duration: 1, ease: EXPO_OUT, delay: stagger(0.05, { startDelay: 0.25 }) }),
@@ -263,6 +256,8 @@ export default function Loader() {
       const logoLoop = async () => {
         await logoIn(0.3);
         while (!loadingDone && !cancelled) {
+          // Sortie (1,1 s + cascade) puis nouvelle entrée : le logo sera posé à la fin de celle-ci.
+          logoEnd = performance.now() + (1.1 + 0.04 * 9) * 1000 + inDur(0.05);
           await anim(bottomLetters.current, { y: ["0%", "-160%"] }, { duration: 1.1, ease: FAST_IN_OUT, delay: stagger(0.04) });
           if (cancelled) return;
           await Promise.all([
@@ -288,26 +283,15 @@ export default function Loader() {
       await new Promise((r) => setTimeout(r, 1000));
       if (cancelled) return;
 
-      // …puis, comme dans la démo, le fond s'efface et la page se déploie depuis le bas (rognage qui
-      // s'ouvre + échelle qui revient à 1).
-      const t = (d: number) => ({ delay: d });
-      const reveal: Promise<unknown>[] = [exit, anim(panel, { opacity: [1, 0] }, { duration: 0.35, ease: "easeOut" })];
-      if (main) {
-        reveal.push(
-          anim(main, { clipPath: [insetStart, "inset(0px 0px 0px 0px)"] }, { duration: 1.7, ease: FAST_IN_OUT, ...t(0) }),
-          anim(main, { scale: [s0, 1], y: [y0, 0] }, { duration: 1.2, ease: FAST_IN_OUT, ...t(0.5) }),
-        );
-      }
-      // Navbar en fondu quand la page est presque en place, puis le contenu du hero s'anime.
-      // À ~40 % du déploiement de la page (0,7 s sur 1,8 s) : la navbar apparaît et sa ligne se trace.
+      // …puis le fond charbon s'efface en fondu : le hero apparaît en place, plein écran (déc. 2026 : remplace
+      // le déploiement depuis le bas, rognage + échelle). Navbar à mi-fondu ; textes du hero une fois le fondu fini.
+      const reveal: Promise<unknown>[] = [exit, anim(panel, { opacity: [1, 0] }, { duration: 0.8, ease: "easeInOut" })];
       const navTimer = setTimeout(() => {
         html.classList.remove("loader-active");
         window.dispatchEvent(new Event("loader:navbar"));
-      }, 720);
-      const heroTimer = setTimeout(() => window.dispatchEvent(new Event("loader:done")), 1500);
+      }, 400);
       await Promise.all(reveal);
       clearTimeout(navTimer);
-      clearTimeout(heroTimer);
       if (cancelled) return;
       html.classList.remove("loader-active");
       window.dispatchEvent(new Event("loader:navbar"));

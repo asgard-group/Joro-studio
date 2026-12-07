@@ -3,12 +3,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { headerStrings } from "@/lib/strings";
 import FullscreenMenu from "@/components/layout/FullscreenMenu";
-import MiniNavbar from "@/components/layout/MiniNavbar";
+import MissionsMenu from "@/components/layout/MissionsMenu";
 import ContactPanel from "@/components/layout/ContactPanel";
+import MenuButton from "@/components/layout/MenuButton";
 import { useContactPanel } from "@/components/providers/ContactPanelProvider";
-import { useIsDesktop } from "@/hooks/useIsDesktop";
+import { lockScroll } from "@/lib/smooth";
 
 const iconFilter = (dark: boolean) =>
   dark
@@ -17,68 +19,46 @@ const iconFilter = (dark: boolean) =>
 
 interface NavContentProps {
   dark: boolean;
-  onOpenMenu: () => void;
+  menuOpen: boolean;
+  onToggleMenu: () => void;
 }
 
-function NavContent({ dark, onOpenMenu }: NavContentProps) {
+// Navbar du hero (d'après la référence) : logo à gauche, bouton « Menu » à droite (pastille sombre translucide
+// avec libellé et deux traits). Les liens vivent dans le menu plein écran.
+function NavContent({ dark, menuOpen, onToggleMenu }: NavContentProps) {
+  const color = dark ? "#F3F2ED" : "#1C2626";
+  const isProject = /^\/realisations\/[^/]+/.test(usePathname() ?? "");
   return (
-    <div className="px-[calc(40*var(--u))]">
-      {/* 3 colonnes : inscription à gauche, logo centré, menu à droite. */}
-      <div className="grid grid-cols-[1fr_auto_1fr] items-start pt-[calc(24*var(--u))] pb-[calc(35*var(--u))]">
-        {/* Gauche — inscription (à la place du logo). Les 3 éléments sont alignés sur
-            la ligne typographique "JÖRO STUDIO" (mot-logo : lignes 98→227 sur les
-            227 de la boîte, centre à 71,6 % de la hauteur = 30,1px pour 42px), pas
-            sur le centre de la boîte entière, que la virgule/macron au-dessus du O
-            tire vers le haut : marge haute = 30,1 − (hauteur de l'élément / 2). */}
-        <span
-          className="justify-self-start text-[length:calc(11*var(--u))] font-medium leading-none uppercase tracking-[0.08em]"
-          style={{ color: dark ? "#F3F2ED" : "#1C2626", marginTop: "calc(24.6 * var(--u))" }}
-        >
-          {headerStrings.tagline}
-        </span>
-
-        {/* Centre — logo complet (recadré : masque le sous-titre "conseil ·
-            architecture · travaux" intégré à l'image, en n'affichant que le
-            haut du mot-logo). Hauteur 42 — la largeur suit l'aspect-ratio. */}
-        <Link href="/" aria-label={headerStrings.logoAriaLabel} className="justify-self-center">
-          {/* Recadrage vertical du logo (fichier 1395×330) : la virgule/accent
-              au-dessus du O (y=5-70) et le mot-logo "JOROSTUDIO" (y=98-227)
-              doivent rester visibles (mesuré sur le fichier source), seul le
-              sous-titre "conseil · architecture · travaux" en dessous (y=280-325)
-              est exclu. Ratio 1390/227 + object-top (crop à partir de y=0,
-              donc aucun rognage en haut — la virgule est entièrement dans le
-              cadre) : le crop bas à y=227 coupe juste avant le sous-titre. */}
-          <div
-            className="relative overflow-hidden aspect-[1395/227]"
-            style={{ height: "calc(42 * var(--u))" }}
-          >
-            <Image
-              src="/images/logos/joro-studio-conseil-architecture-travaux.webp"
-              alt={headerStrings.logoAlt}
-              fill
-              priority
-              sizes="260px"
-              className="object-cover object-top"
-              style={{ filter: iconFilter(dark) }}
-            />
-          </div>
-        </Link>
-
-        {/* Droite — menu seul (navbar complète, affichée uniquement à partir de
-            835px, cf. MiniNavbar pour mobile/tablette). */}
-        <div className="justify-self-end inline-flex items-center" style={{ marginTop: "calc(21.1 * var(--u))" }}>
-          <button
-            type="button"
-            onClick={onOpenMenu}
-            aria-label={headerStrings.menu}
-            className="inline-flex flex-col justify-center gap-[calc(6*var(--u))] cursor-pointer bg-transparent border-0 p-0"
-            style={{ width: "calc(24 * var(--u))" }}
-          >
-            <span className="block h-[calc(2*var(--u))] w-full" style={{ backgroundColor: dark ? "#F3F2ED" : "#1C2626" }} />
-            <span className="block h-[calc(2*var(--u))] w-full" style={{ backgroundColor: dark ? "#F3F2ED" : "#1C2626" }} />
-            <span className="block h-[calc(2*var(--u))] w-full" style={{ backgroundColor: dark ? "#F3F2ED" : "#1C2626" }} />
-          </button>
+    <div className="flex items-center justify-between pt-[24px] pb-[24px] px-[16px] min-[835px]:px-[32px]" style={{ color }}>
+      <Link href="/" aria-label={headerStrings.logoAriaLabel} className="joro-nav__hide joro-nav__logo justify-self-start" tabIndex={menuOpen ? -1 : undefined}>
+        {/* Logo recadré : la baseline « conseil · architecture · travaux » (sous y=227 sur 330) est masquée. */}
+        <div className="relative aspect-[1395/227] w-[150px] overflow-hidden min-[835px]:w-[185px]">
+          <Image
+            src="/images/logos/joro-studio-conseil-architecture-travaux.webp"
+            alt={headerStrings.logoAlt}
+            fill
+            priority
+            sizes="260px"
+            className="object-cover object-top"
+            style={{ filter: iconFilter(dark) }}
+          />
         </div>
+      </Link>
+
+      <div className="flex items-center">
+      <div className="joro-nav__hide">
+        <MissionsMenu dark={dark} />
+      </div>
+      {/* Fiches projet : croix à gauche du bouton Menu, retour aux réalisations (comme .navClose du modèle « site 3 »). */}
+      {isProject && (
+        <Link href="/realisations" className="joro-nav__hide navClose" aria-label="Fermer et revenir aux réalisations" tabIndex={menuOpen ? -1 : undefined}>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" />
+          </svg>
+        </Link>
+      )}
+      {/* Reste en place à l'ouverture du menu et devient « Fermer » (croix animée). */}
+      <MenuButton open={menuOpen} onClick={onToggleMenu} />
       </div>
     </div>
   );
@@ -89,22 +69,21 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { isOpen: contactOpen, close: closeContact } = useContactPanel();
   const [onHero, setOnHero] = useState(true);
-  const [scrolledPastHeader, setScrolledPastHeader] = useState(false);
+  // Logo masqué quand on descend, réaffiché dès qu'on remonte (ou en haut de page).
+  const [logoHidden, setLogoHidden] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
-  // En dessous de 835px (mobile + tablette, spec du 2026-09-29), la navbar
-  // principale (logo complet + nav + Contact) est masquée : la MiniNavbar en
-  // tient lieu en permanence, plutôt que de n'apparaître qu'au scroll.
-  const isDesktopNav = useIsDesktop(835);
-
   useEffect(() => {
     let ticking = false;
+    let lastY = window.scrollY;
 
     const update = () => {
       const currentY = window.scrollY;
       setOnHero(currentY < 10);
-      // Révélée bien après la navbar principale (pas dès qu'elle disparaît) pour éviter un enchaînement trop rapide.
-      const revealThreshold = (headerRef.current?.offsetHeight ?? 0) + window.innerHeight * 0.6;
-      setScrolledPastHeader(currentY >= revealThreshold);
+      const dy = currentY - lastY;
+      if (currentY < 80) setLogoHidden(false);
+      else if (dy > 4) setLogoHidden(true);
+      else if (dy < -4) setLogoHidden(false);
+      if (Math.abs(dy) > 4 || currentY < 80) lastY = currentY;
 
       // Pendant le loader d'entrée, la page est décalée / réduite : on garde le thème sombre (le hero
       // est une photo sombre) ; il est recalculé à la fin du loader (événement scroll).
@@ -142,28 +121,16 @@ export default function Header() {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen || contactOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    lockScroll(menuOpen || contactOpen);
+    return () => { document.body.style.overflow = ""; lockScroll(false); };
   }, [menuOpen, contactOpen]);
 
   return (
     <>
-      {/* Navbar principale — ancrée en haut de la section du header, défile normalement avec la page.
-          Masquée en dessous de 835px : la MiniNavbar en tient lieu (voir ci-dessous). */}
-      <header ref={headerRef} className="hidden min-[835px]:block absolute inset-x-0 top-0 z-navbar">
-        <NavContent
-          dark={isDark}
-          onOpenMenu={() => setMenuOpen(true)}
-        />
+      {/* Navbar unique (logo + bouton Menu) — fixée en haut de l’écran : elle ne disparaît jamais. */}
+      <header ref={headerRef} className={`fixed inset-x-0 top-0 z-navbar${menuOpen && !contactOpen ? " joro-nav--menu" : ""}${logoHidden && !menuOpen ? " joro-nav--logoOff" : ""}`}>
+        <NavContent dark={isDark} menuOpen={menuOpen} onToggleMenu={() => setMenuOpen((o) => !o)} />
       </header>
-
-      {/* Navbar compacte — prend le relais une fois la navbar principale sortie de l'écran
-          (desktop) ; permanente en dessous de 835px, où elle fait office de navbar principale
-          (monogramme + menu seulement, pas de lien Contact ici, cf. MiniNavbar.tsx). */}
-      <MiniNavbar
-        visible={!isDesktopNav || scrolledPastHeader}
-        dark={isDark}
-        onOpenMenu={() => setMenuOpen(true)}
-      />
 
       {/* Full-screen split menu */}
       <FullscreenMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} onHero={onHero} />
