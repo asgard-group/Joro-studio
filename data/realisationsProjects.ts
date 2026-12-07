@@ -16,6 +16,8 @@ export interface RealisationProject {
   image?: string;
   /** Cadrage de la photo (object-position), ex. "50% 100%" pour caler sur le bas. */
   imagePosition?: string;
+  /** Zoom de la photo (ex. 1.2), optionnel. */
+  imageZoom?: number;
   /** Photos supplémentaires affichées dans la fiche projet (/realisations/[id]). */
   gallery?: string[];
 }
