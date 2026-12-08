@@ -27,7 +27,10 @@ export default function RealisationsPage() {
       <RfEffects />
       <header className="headerPortfolio g" data-header data-navbar-theme="dark">
         <div className="headerPortfolio__image">
-          <Ph src="/images/realisations.webp" priority />
+          {/* Test (8 déc. 2026, choisie par l'utilisatrice) : 8 Rougemont, canapé et tables basses.
+              Essais précédents : rougemont-13.webp (table et fauteuil au soleil), oberkampf-bureaux.webp ;
+              d'origine : /images/realisations.webp (main qui dessine). */}
+          <Ph src="/images/realisations/rougemont/rougemont-12.webp" position="50% 70%" priority /> {/* photo remontée (cadrage plus bas sur les tables basses), 8 déc. 2026 */}
         </div>
         <div className="headerPortfolio__content">
           <span className="headerPortfolio__left font-S"><T k="realisations.header.left" /></span>

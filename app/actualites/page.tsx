@@ -54,7 +54,11 @@ export default function ActualitesPage() {
       <RfEffects />
       <header className="headerPortfolio g" data-header data-navbar-theme="dark">
         <div className="headerPortfolio__image">
-          <Ph slot="Photo actualités" />
+          {/* Photo ajoutée le 8 déc. 2026 (proposée par Claude) ; avant : bloc gris « Photo actualités ». */}
+          {/* Test (8 déc. 2026, photo fournie par l'utilisatrice) : balcon en fer forgé, arbres et façades haussmanniennes.
+              Essais précédents : header-avenue-arc.webp, header-toits-montmartre.webp, header-balcon-arc.webp,
+              oberkampf-rue.webp (position « 50% 30% »). */}
+          <Ph src="/images/actualites/header-balcon-avenue.webp" slot="Photo actualités" priority />
         </div>
         <div className="headerPortfolio__content">
           <span className="headerPortfolio__left font-S"><T k="actualites.header.gauche" /></span>

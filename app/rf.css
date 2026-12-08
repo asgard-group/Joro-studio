@@ -1055,7 +1055,7 @@ html.js .rf .headerMarkets__label,html.js .rf .headerMarkets__subtitle,html.js .
 /* Page Contact dans l'UI des pages intérieures (8 déc. 2026) : mise en page inchangée ; seuls la typo, les couleurs,
    les champs et le bouton fléché reprennent ceux des autres pages. Les règles .ctf de globals.css restent la base ; celles-ci les adaptent sous `.rf`. */
 .rf.ctf .ctf__title{margin:0 0 36px} /* sinon annulé par `.rf h1{margin:0}` */
-.rf.ctf .ctf__inner{padding-top:80px} /* titre déplacé dans le bandeau photo (déc. 2026) */
+.rf.ctf .ctf__inner{padding-top:0} /* avant : 80 px ; l’écart sous la photo est porté par .ctf__head (déc. 2026) */
 .rf.ctf .headerPortfolio__title{grid-column:2/-5} /* colonne élargie pour tenir le titre sur une ligne */
 .rf.ctf .ctf__radio{font-size:18px}
 .rf.ctf .ctf__radio input{accent-color:var(--night)}
@@ -1079,3 +1079,8 @@ html.js .rf .headerMarkets__label,html.js .rf .headerMarkets__subtitle,html.js .
 /* Case « communications » du formulaire Contact (consentement RGPD, déc. 2026) : même style que les boutons radio. */
 .rf.ctf .ctf__check{font-size:16px;align-items:flex-start;min-height:0}
 .rf.ctf .ctf__check input{flex:none;margin-top:1px}
+/* Titre au-dessus du formulaire Contact (déc. 2026) : styles de l'en-tête de Réalisations (.filterApi__header),
+   hors grille (la section Contact n'est pas une grille .g). */
+.rf.ctf .ctf__head{display:block;margin-top:150px} /* même écart sous la photo que Réalisations (.filterApi : 150 px) */
+.rf.ctf .ctf__head .filterApi__header{display:block;border-bottom:0;padding-bottom:0} /* sans le filet de Réalisations (≥ 1280 px) */
+.rf.ctf .ctf__head .filterApi__intro{max-width:none;margin:0;padding-right:20%} /* phrase sur deux lignes (≈ 80 % de la largeur) */

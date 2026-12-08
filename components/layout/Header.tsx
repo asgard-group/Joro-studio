@@ -31,7 +31,9 @@ function NavContent({ dark, menuOpen, onToggleMenu }: NavContentProps) {
   const isProject = /^\/realisations\/[^/]+/.test(usePathname() ?? "");
   const t = useT();
   return (
-    <div className="flex items-center justify-between pt-[24px] pb-[24px] px-[16px] min-[835px]:px-[32px]" style={{ color }}>
+    // pointer-events : la barre (pleine largeur) laisse passer les clics entre ses éléments — sinon elle
+    // recouvrait le bouton Fr/En du menu ouvert (déc. 2026) ; seuls le logo et les boutons restent cliquables.
+    <div className="pointer-events-none flex items-center justify-between pt-[24px] pb-[24px] px-[16px] min-[835px]:px-[32px] [&>*]:pointer-events-auto" style={{ color }}>
       <Link href="/" aria-label={t("header.logo_aria", headerStrings.logoAriaLabel)} className="joro-nav__hide joro-nav__logo justify-self-start" tabIndex={menuOpen ? -1 : undefined}>
         {/* Logo recadré : la baseline « conseil · architecture · travaux » (sous y=227 sur 330) est masquée. */}
         <div className="relative hidden aspect-[1395/227] w-[150px] overflow-hidden md:block min-[835px]:w-[185px]">
@@ -133,7 +135,7 @@ export default function Header() {
   return (
     <>
       {/* Navbar unique (logo + bouton Menu) — fixée en haut de l’écran : elle ne disparaît jamais. */}
-      <header ref={headerRef} className={`fixed inset-x-0 top-0 z-navbar${menuOpen && !contactOpen ? " joro-nav--menu" : ""}${logoHidden && !menuOpen ? " joro-nav--logoOff" : ""}`}>
+      <header ref={headerRef} className={`pointer-events-none fixed inset-x-0 top-0 z-navbar${menuOpen && !contactOpen ? " joro-nav--menu" : ""}${logoHidden && !menuOpen ? " joro-nav--logoOff" : ""}`}>
         <NavContent dark={isDark} menuOpen={menuOpen} onToggleMenu={() => setMenuOpen((o) => !o)} />
       </header>
 

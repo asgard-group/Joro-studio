@@ -21,7 +21,10 @@ export default function ContactPage() {
           (/images/contact.webp, verticale, 1074 px de large : un peu juste en plein écran). Libellés gauche/droite — À FAIRE VALIDER. */}
       <header className="headerPortfolio g" data-header data-navbar-theme="dark">
         <div className="headerPortfolio__image">
-          <Ph src="/images/contact.webp" position="50% 55%" priority />
+          {/* Photo en test (8 déc. 2026, choisie par l'utilisatrice) : Jöro House, fauteuil, coussin jaune, portrait encadré.
+              Essais précédents : joro-house-10.webp (canapé rouge), taster-07.webp ; d'origine : /images/contact.webp,
+              position « 50% 55% ». */}
+          <Ph src="/images/realisations/joro-house/joro-house-01.webp" position="50% 100%" priority /> {/* cadré en bas (fauteuil et coussin), demandé le 8 déc. 2026 */}
         </div>
         <div className="headerPortfolio__content">
           <span className="headerPortfolio__left font-S"><T k="menu.contact" /></span>
@@ -36,6 +39,14 @@ export default function ContactPage() {
         </div>
       </header>
       <section className="ctf__inner" data-navbar-theme="light">
+        {/* Titre de section, même style que « Nos projets / Un même savoir-faire… » de Réalisations (déc. 2026).
+            Phrase sur deux lignes, sans petit libellé (retiré : « Nous écrire »). Texte À FAIRE VALIDER
+            (locales/contact.yml, contact.formulaire_titre.intro). */}
+        <div className="filterApi ctf__head">
+          <div className="filterApi__header">
+            <h2 className="filterApi__intro font-L"><T k="contact.formulaire_titre.intro" /></h2>
+          </div>
+        </div>
         <div className="ctf__grid">
           <ContactForm />
           <address className="ctf__aside">

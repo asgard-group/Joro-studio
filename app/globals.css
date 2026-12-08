@@ -2148,3 +2148,45 @@ html.js .bp .bp__slot--full [data-imageanimate], html.js .bp .bp__slot--full [da
 html:not([data-lang="en"]) [data-l="en"],
 html[data-lang="en"] [data-l="fr"] { display: none !important; }
 button.joro-menu__lang { background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* ============================================================
+   Pages légales (Mentions légales, Confidentialité, Cookies) — déc. 2026
+   Maquette « page-legal.html » en mode sombre, fond charbon du site (#1C2626). Composant : components/legal/LegalPage.tsx
+   ============================================================ */
+.lg { --lg-pad: clamp(16px, 4vw, 40px); --lg-ink: #F3F2ED; --lg-muted: rgba(243, 242, 237, .72);
+  background: #1C2626; color: var(--lg-ink); padding: 0 var(--lg-pad) calc(90px + env(safe-area-inset-bottom)); min-height: 100vh; }
+.lg__hero { padding-top: clamp(140px, calc(100vh - 374px), 360px); max-width: 1920px; }
+.lg__h1 { font-size: clamp(48px, 12vw, 112px); line-height: 1.05; letter-spacing: -.025em; font-weight: 400; overflow-wrap: anywhere; }
+.lg__tabs { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 24px 0 20px; font-size: 18px; }
+.lg__tabs a { padding: 10px 0; opacity: .5; transition: opacity .3s; }
+.lg__tabs a:hover, .lg__tabs a[aria-current] { opacity: 1; }
+.lg__lead { margin-top: clamp(48px, 10vh, 96px); max-width: 960px; font-size: clamp(20px, 1.2vw + 16px, 30px); line-height: 1.2; color: var(--lg-muted); }
+.lg__lead strong { font-weight: 500; color: var(--lg-ink); }
+.lg a:not(.lg__tabs a) { text-decoration: underline; text-underline-offset: 3px; color: var(--lg-ink); }
+.lg .text-taupe { color: var(--lg-ink); }
+.lg__section { margin-top: clamp(48px, 8vw, 80px); scroll-margin-top: 120px; }
+.lg__num { display: block; font-size: clamp(48px, 6vw, 72px); line-height: 1.2; letter-spacing: -.03em; opacity: .2; }
+.lg__h2 { font-size: clamp(22px, 1vw + 18px, 32px); line-height: 1.2; font-weight: 400; letter-spacing: -.01em; margin-bottom: 24px; }
+.lg__body p, .lg__list { font-weight: 300; font-size: clamp(14px, .3vw + 13px, 17px); line-height: 1.5; max-width: 85ch; color: var(--lg-muted); margin-top: 16px; }
+.lg__list { display: flex; flex-direction: column; gap: 6px; }
+.lg__list strong { font-weight: 500; color: var(--lg-ink); }
+/* Lettres masquées (révélées au défilement par LegalPage). */
+.lg__w { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: top; padding: .14em .02em; margin: -.14em -.02em; }
+.lg__c { display: inline-block; transform: translateY(120%); will-change: transform; }
+/* Barre de progression de lecture, en bas d'écran. */
+.lg__bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; height: calc(20px + env(safe-area-inset-bottom)); background: #1C2626; pointer-events: none; }
+.lg__bar::before, .lg__bar i { position: absolute; left: var(--lg-pad); right: var(--lg-pad); top: 6px; height: 2px; }
+.lg__bar::before { content: ""; background: rgba(243, 242, 237, .15); }
+.lg__bar i { display: block; background: var(--lg-ink); transform-origin: left; transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) { .lg__c { transform: none !important; } }
+/* Desktop (≥ 1024 px) : deux colonnes, d'après la référence « Cookies » (déc. 2026) — à gauche le titre et les onglets,
+   fixes et centrés verticalement ; à droite l'introduction puis les sections, qui défilent. */
+@media (min-width: 1024px) {
+  /* Titre calé sur la marge gauche du site ; colonne de droite élargie (début à 53 %, marge droite du site) pour garder
+     l'écart entre les deux colonnes (ajusté le 8 déc. 2026 ; avant : 59/41, marges 8,5vw et 9vw). */
+  .lg { display: grid; grid-template-columns: 53fr 47fr; align-items: start; padding-left: 0; padding-right: 0; }
+  .lg__hero { position: sticky; top: 0; height: 100vh; padding: 0 4vw 0 var(--lg-pad); display: flex; flex-direction: column; justify-content: center; }
+  .lg__content { padding: 42vh var(--lg-pad) 0 0; }
+  .lg__lead { margin-top: 0; font-size: clamp(18px, .5vw + 13px, 22px); line-height: 1.35; } /* avant : 22–30 px */
+  .lg__section:first-of-type { margin-top: clamp(40px, 5vw, 64px); }
+}
