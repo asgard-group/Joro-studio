@@ -1766,7 +1766,7 @@ html.js .bp [data-imageanimate].in .bp__img { scale: 1; }
 /* Accueil — « Sélection de nos projets » avec la disposition de « Projets à la une » (pages missions) :
    1 grand + 2 petits, 1 pleine largeur (format 1340/924 de la référence), 2 petits + 1 grand. */
 .bp__slot--full { grid-column: 1 / -1; }
-.bp__slot--full .bp__wrap { aspect-ratio: 16 / 9; max-height: 800px; } /* hauteur réduite (déc. 2026), avant : 1340 / 924, max 1000 px */
+.bp__slot--full .bp__wrap { aspect-ratio: 16 / 9; max-height: 800px; width: 100%; } /* width : sur grand écran (> 1600 px), la hauteur plafonnée réduisait aussi la largeur (8 déc. 2026) ; la photo est recadrée à la place */ /* hauteur réduite (déc. 2026), avant : 1340 / 924, max 1000 px */
 @media (min-width: 992px) {
   /* Les petites cartes partent du haut, à côté de la grande, puis suivent le scroll (collantes, remis en déc. 2026 ;
      avant : fixées en haut, comme .blockProjects__layout--three). */
