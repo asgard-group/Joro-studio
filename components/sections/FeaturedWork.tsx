@@ -68,13 +68,10 @@ export default function FeaturedWork() {
   }, []);
 
   // Disposition reprise de « Projets à la une » (pages missions, .blockProjects) : 1 grand + 2 petits, 1 pleine
-  // largeur, puis 2 petits + 1 grand (7 projets), puis 2 projets côte à côte (162 Haussmann, Lempire ; ajoutés en déc. 2026).
+  // largeur, puis 2 petits + 1 grand (7 projets), (rangée 162 Haussmann / Lempire retirée le 8 déc. 2026).
   // Textes des cartes inchangés (.bp__text).
   // Ancienne version (paires carré / rectangle, .bp__pair) : voir l'historique git.
   const [p0, p1, p2, p3, p4, p5, p6] = projects;
-  const extra = ["162-haussmann", "lempire"]
-    .map((id) => projects.find((p) => p.id === id))
-    .filter((p): p is RealisationProject => Boolean(p));
 
   return (
     <section ref={ref} data-navbar-theme="light" className="bp" id="nos-realisations">
@@ -130,14 +127,7 @@ export default function FeaturedWork() {
           <Card project={p6} large />
         </div>
       </div>
-      {/* Deux projets côte à côte, même largeur (déc. 2026). */}
-      <div className="bp__layout bp__layout--duo">
-        {extra.map((p) => (
-          <div key={p.id} className="bp__slot">
-            <Card project={p} />
-          </div>
-        ))}
-      </div>
+      {/* Rangée « 162 Haussmann + Lempire » (bp__layout--duo) retirée de l'accueil (8 déc. 2026) ; voir l'historique git. */}
     </section>
   );
 }
