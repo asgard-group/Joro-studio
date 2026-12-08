@@ -5,6 +5,8 @@ import RfEffects from "@/components/rf/RfEffects";
 import ScrollCards from "@/components/rf/ScrollCards";
 import EightSteps from "@/components/rf/EightSteps";
 import { valueWays } from "@/data/missions";
+import T from "@/components/i18n/T";
+import { tr } from "@/lib/i18n/dict";
 
 export const metadata: Metadata = buildMetadata({
   title: "À propos",
@@ -14,16 +16,17 @@ export const metadata: Metadata = buildMetadata({
 
 // Contenu : plaquette Jöro Studio V5 (p. 4 et 27). Groupes du filtre de l'équipe déduits des fonctions.
 // `photo` : portrait dans /public/images/equipe/ (à associer à chaque membre ; sans photo → bloc gris).
-const team: { name: string; role: string; cat: string; photo?: string }[] = [
-  { name: "Romain Ruby", role: "Fondateur et directeur général Asgard Group et Jöro", cat: "direction", photo: "/images/equipe/photo-1.webp" },
-  { name: "Clotilde Canon", role: "Directrice générale Jöro Studio", cat: "direction", photo: "/images/equipe/photo-6.webp" },
-  { name: "André Zina", role: "Référent technique AMO grands projets", cat: "technique", photo: "/images/equipe/photo-5.webp" },
-  { name: "Benjamin Boubrit", role: "Responsable travaux", cat: "technique", photo: "/images/equipe/photo-7.webp" },
-  { name: "Imane Graffion", role: "Responsable des achats", cat: "technique", photo: "/images/equipe/photo-8.webp" },
-  { name: "Leslie Triquet", role: "Chef de projet, architecte d’intérieur, directrice artistique", cat: "architecture", photo: "/images/equipe/photo-2.webp" },
-  { name: "Lucile Raousset", role: "Chef de projet, architecte d’intérieur", cat: "architecture", photo: "/images/equipe/photo-9.webp" },
-  { name: "Éric Rabiller", role: "Architecte d’intérieur", cat: "architecture", photo: "/images/equipe/photo-3.webp" },
-  { name: "Margerie Regnier", role: "Architecte d’intérieur", cat: "architecture", photo: "/images/equipe/photo-4.webp" },
+// `id` : clé de traduction de la fonction (locales/pages.yml, apropos.equipe.roles).
+const team: { id: string; name: string; role: string; cat: string; photo?: string }[] = [
+  { id: "romain-ruby", name: "Romain Ruby", role: "Fondateur et directeur général Asgard Group et Jöro", cat: "direction", photo: "/images/equipe/photo-1.webp" },
+  { id: "clotilde-canon", name: "Clotilde Canon", role: "Directrice générale Jöro Studio", cat: "direction", photo: "/images/equipe/photo-6.webp" },
+  { id: "andre-zina", name: "André Zina", role: "Référent technique AMO grands projets", cat: "technique", photo: "/images/equipe/photo-5.webp" },
+  { id: "benjamin-boubrit", name: "Benjamin Boubrit", role: "Responsable travaux", cat: "technique", photo: "/images/equipe/photo-7.webp" },
+  { id: "imane-graffion", name: "Imane Graffion", role: "Responsable des achats", cat: "technique", photo: "/images/equipe/photo-8.webp" },
+  { id: "leslie-triquet", name: "Leslie Triquet", role: "Chef de projet, architecte d’intérieur, directrice artistique", cat: "architecture", photo: "/images/equipe/photo-2.webp" },
+  { id: "lucile-raousset", name: "Lucile Raousset", role: "Chef de projet, architecte d’intérieur", cat: "architecture", photo: "/images/equipe/photo-9.webp" },
+  { id: "eric-rabiller", name: "Éric Rabiller", role: "Architecte d’intérieur", cat: "architecture", photo: "/images/equipe/photo-3.webp" },
+  { id: "margerie-regnier", name: "Margerie Regnier", role: "Architecte d’intérieur", cat: "architecture", photo: "/images/equipe/photo-4.webp" },
 ];
 
 
@@ -37,11 +40,11 @@ export default function AProposPage() {
           <div className="headerGeneral__highlight">
             {/* Photo verticale dans un cadre horizontal : cadrage sur les deux personnes au comptoir. */}
             <Ph src="/images/equipe/studio-bar.webp" alt="Deux membres de l’équipe au comptoir, sous une verrière" sizes="(min-width: 768px) 25vw, 60vw" position="center 58%" />
-            <span className="font-S">Conseil · Architecture · Travaux</span>
+            <span className="font-S"><T k="apropos.header.surtitre" /></span>
           </div>
-          <div className="headerGeneral__intro font-B">Élégance, performance et respect de l’environnement ne s’opposent pas. Chaque projet part des usages de ceux qui l’occuperont.</div>
+          <div className="headerGeneral__intro font-B"><T k="apropos.header.intro" /></div>
           <div className="headerGeneral__title">
-            <h1 className="font-3XL">À propos</h1>
+            <h1 className="font-3XL"><T k="apropos.header.titre" /></h1>
           </div>
           <div className="headerGeneral__button">
             <ScrollDown />
@@ -54,15 +57,12 @@ export default function AProposPage() {
 
       <section className="introDouble g">
         <div className="introDouble__header font-S">
-          <span className="introDouble__tab">À propos de nous</span>
+          <span className="introDouble__tab"><T k="apropos.intro.onglet" /></span>
         </div>
         <div className="introDouble__wrap">
           {/* ≥ 1440 px : coupures fixes pour reproduire le découpage de la référence (4 lignes, fins irrégulières). */}
           <h2 className="introDouble__intro introDouble__intro--fixed font-L">
-            JÖRO STUDIO est un studio de conception pluridisciplinaire <br className="rf-br" />
-            spécialisé dans la transformation des espaces et des actifs <br className="rf-br" />
-            immobiliers, avec une approche globale, de la stratégie <br className="rf-br" />
-            à la réalisation.
+            <T k="apropos.intro.titre" />
           </h2>
         </div>
       </section>
@@ -81,19 +81,18 @@ export default function AProposPage() {
         <div className="blockWysiwyg__content">
           {/* Adapté du texte LPAS fourni, avec uniquement des éléments de la plaquette V5 (p. 3, 4, 14, 18) et de l’accueil. */}
           <p>
-              Installé à Paris, au sein du groupe ASGARD, JÖRO STUDIO travaille aux côtés d’investisseurs, de propriétaires et
-              d’utilisateurs sur des projets de bureaux, d’événementiel, d’hôtellerie, de résidentiel haut de gamme et de lieux
-              hybrides — des lieux pensés pour être exploités, qui partent des usages de ceux qui les occuperont.
+              <T k="apropos.texte.p1" />
             </p>
           <p>
-              Notre approche intégrée réunit conseil, conception et travaux, jusqu’au mobilier, avec un interlocuteur unique de la
-              première esquisse à l’exploitation.
+              <T k="apropos.texte.p2" />
             </p>
         </div>
       </div>
 
       {/* ESSAI (déc. 2026) : « Quatre façons de créer de la valeur » avec l'UI du carrousel des pages missions
           (ScrollCards, cartes qui défilent à l'horizontale). Ancienne version : <ValueWays /> (4 colonnes avec photos). */}
+      {/* i18n (déc. 2026) : versions anglaises passées via les props *En (locales/pages.yml apropos.valeur.*,
+          locales/missions.yml missions.valueWays.*) ; ScrollCards affiche les deux langues. */}
       <ScrollCards
         id="valeur"
         eyebrow="Investisseurs et propriétaires"
@@ -101,7 +100,13 @@ export default function AProposPage() {
         intro="Face à l’obsolescence, aux exigences ESG et à des utilisateurs plus sélectifs, un actif garde sa valeur s’il sait se renouveler."
         // Pictos sur mesure mis de côté (déc. 2026) : components/rf/valueArts.tsx. Pour les remettre :
         // items={valueWays.map((w, i) => ({ text: `${w.title} : ${w.text}`, icon: valueArts[i] }))}
-        items={valueWays.map((w) => ({ text: `${w.title} : ${w.text}` }))}
+        items={valueWays.map((w, i) => ({
+          text: `${w.title} : ${w.text}`,
+          textEn: `${tr(`missions.valueWays.${i}.title`, "en")}: ${tr(`missions.valueWays.${i}.text`, "en")}`,
+        }))}
+        eyebrowEn={tr("apropos.valeur.eyebrow", "en")}
+        titleEn={tr("apropos.valeur.titre", "en")}
+        introEn={tr("apropos.valeur.intro", "en")}
         // Démarre au 5e picto du jeu de 8 : les 4 qui ne sont pas les premiers sur les pages missions.
         iconOffset={4}
         // Picto en haut à gauche, intitulé et texte en bas (version retenue en déc. 2026 parmi 3 essais).
@@ -114,14 +119,15 @@ export default function AProposPage() {
       <section className="team g" id="equipe" data-filter-scope style={{ scrollMarginTop: 100 }}>
         <div className="filterApi">
           <div className="filterApi__header">
-            <div className="filterApi__tagline font-XS">Notre équipe</div>
-            <h2 className="filterApi__intro font-L">Une équipe d’experts au service de votre projet.</h2>
+            <div className="filterApi__tagline font-XS"><T k="apropos.equipe.tagline" /></div>
+            <h2 className="filterApi__intro font-L"><T k="apropos.equipe.titre" /></h2>
           </div>
+          {/* i18n : libellés bilingues (apropos.equipe.filtres.*). */}
           <Filters
             items={[
-              { key: "direction", label: "Direction" },
-              { key: "architecture", label: "Architecture" },
-              { key: "technique", label: "Technique, travaux et achats" },
+              { key: "direction", label: <T k="apropos.equipe.filtres.direction" /> },
+              { key: "architecture", label: <T k="apropos.equipe.filtres.architecture" /> },
+              { key: "technique", label: <T k="apropos.equipe.filtres.technique" /> },
             ]}
           />
         </div>
@@ -137,7 +143,7 @@ export default function AProposPage() {
                 />
               </span>
               <h3 className="memberCard__name">{m.name}</h3>
-              <span className="memberCard__department font-XS">{m.role}</span>
+              <span className="memberCard__department font-XS"><T k={`apropos.equipe.roles.${m.id}`} fallback={m.role} /></span>
             </div>
           ))}
         </div>

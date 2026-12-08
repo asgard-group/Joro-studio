@@ -6,6 +6,8 @@ import Link from "next/link";
 import { missions } from "@/data/missions";
 import { gsap } from "@/lib/gsap";
 import { scrollToY } from "@/lib/smooth";
+import T from "@/components/i18n/T";
+import { useT } from "@/lib/i18n/useT";
 
 // Pied de page d'après la référence « site 2 » (sans le bandeau photo) : bloc sombre avec le menu « Nos missions + »
 // qui se déploie, le logo, les coordonnées, les réseaux et les mentions. Le monogramme JS reste
@@ -17,19 +19,23 @@ const socials = [
   { label: "Pinterest", href: "https://fr.pinterest.com/joro_studio/" },
 ];
 
+// label = clé de traduction (locales/commun.yml).
 const pages = [
-  { label: "Réalisations", href: "/realisations" },
-  { label: "Actualités", href: "/actualites" },
-  { label: "À propos", href: "/a-propos" },
-  { label: "Engagement", href: "/engagement" },
-  { label: "Contact", href: "/contact" },
+  { label: "menu.realisations", href: "/realisations" },
+  { label: "menu.actualites", href: "/actualites" },
+  { label: "menu.a_propos", href: "/a-propos" },
+  { label: "menu.engagement", href: "/engagement" },
+  { label: "menu.contact", href: "/contact" },
 ];
 
 const legal = [
-  { label: "Mentions légales", href: "/mentions-legales" },
-  { label: "Cookies", href: "/privacy#cookies" },
-  { label: "Politique de confidentialité", href: "/privacy" },
+  { label: "footer.mentions", href: "/mentions-legales" },
+  { label: "footer.cookies", href: "/privacy#cookies" },
+  { label: "footer.confidentialite", href: "/privacy" },
 ];
+
+// Titres des missions : mêmes libellés que le menu (clés « menu » de locales/commun.yml).
+const missionKey: Record<string, string> = { conseil: "menu.conseil", "maitrise-oeuvre": "menu.moe", "contractant-general": "menu.cg", mobilier: "menu.mobilier" };
 
 const Arrow = () => (
   <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">
@@ -57,6 +63,7 @@ function LineLink({ href, children, external }: { href: string; children: React.
 
 export default function Footer() {
   const ref = useRef<HTMLElement>(null);
+  const t = useT();
 
   useEffect(() => {
     const footer = ref.current;
@@ -141,23 +148,23 @@ export default function Footer() {
         <div className="ft__b1">
           <ul className="ft__menu">
             <li className="first" data-footer-menu="close" role="button" tabIndex={0} aria-expanded="false">
-              Nos missions
+              <T k="menu.missions" />
               <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">
                 <path d="M13 0v26M0 13h26" />
               </svg>
             </li>
             {missions.map((m) => (
               <li key={m.slug} className="ft__domItem">
-                <Link href={`/nos-missions/${m.slug}`}>{m.homeTitle}</Link>
+                <Link href={`/nos-missions/${m.slug}`}><T k={missionKey[m.slug] ?? m.slug} fallback={m.homeTitle} /></Link>
               </li>
             ))}
             {pages.map((p) => (
               <li key={p.href} className="ft__page">
-                <Link href={p.href}>{p.label}</Link>
+                <Link href={p.href}><T k={p.label} /></Link>
               </li>
             ))}
           </ul>
-          <Link href="/" className="ft__logo" aria-label="JÖRO Studio — retour à l'accueil">
+          <Link href="/" className="ft__logo" aria-label={t("header.logo_aria")}>
             {/* Logo recadré (comme dans la navbar) : la baseline « conseil · architecture · travaux » (sous y=227 sur 330) est masquée. */}
             <span className="relative block aspect-[1395/227] w-full overflow-hidden">
               <Image
@@ -173,7 +180,7 @@ export default function Footer() {
         </div>
         <div className="ft__b2">
           <div className="ft__contact">
-            <span className="ft__label">Localisation</span>
+            <span className="ft__label"><T k="footer.localisation" /></span>
             <span>
               {/* Rue sur une seule ligne (pas de retour avant « Pigalle ») quand la place le permet ; retour autorisé sur
                   petit écran, sinon le texte passe sous la colonne Contact (déc. 2026, avant : nowrap partout). */}
@@ -185,17 +192,17 @@ export default function Footer() {
             {/* Mobile : libellé « E-mail » comme pour le contact direct (l'adresse passait sur deux lignes) ; adresse
                 complète dès 768 px (déc. 2026). */}
             <LineLink href="mailto:hello@joro-studio.fr">
-              <span className="md:hidden">E-mail</span>
+              <span className="md:hidden"><T k="menu.email" /></span>
               <span className="hidden md:inline">hello@joro-studio.fr</span>
             </LineLink>
           </div>
           {/* Contact direct (plaquette V5, p. 28). */}
           <div className="ft__contact ft__contact--two">
-            <span className="ft__label">Contact</span>
+            <span className="ft__label"><T k="menu.contact" /></span>
             {/* Le nom, qui servait d'intitulé, passe sur la ligne de la fonction. */}
-            <span>Clotilde Canon, directrice générale</span>
+            <span><T k="footer.clotilde" /></span>
             <a href="tel:+33652169730">+33 6 52 16 97 30</a>
-            <LineLink href="mailto:clotilde.canon@joro-studio.fr">E-mail</LineLink>
+            <LineLink href="mailto:clotilde.canon@joro-studio.fr"><T k="menu.email" /></LineLink>
           </div>
           <div className="ft__social">
             {socials.map((s) => (
@@ -225,11 +232,11 @@ export default function Footer() {
               scrollToY(0);
             }}
           >
-            Retour en haut <Arrow />
+            <T k="footer.haut" /> <Arrow />
           </a>
         </div>
         <div className="ft__b3">
-          <span className="muted">© {new Date().getFullYear()} JÖRO Studio. Tous droits réservés.</span>
+          <span className="muted">© {new Date().getFullYear()} JÖRO Studio. <T k="footer.droits" /></span>
           <a
             className="ft__toTop ft__toTop--desk"
             href="#top"
@@ -238,12 +245,12 @@ export default function Footer() {
               scrollToY(0);
             }}
           >
-            Retour en haut <Arrow />
+            <T k="footer.haut" /> <Arrow />
           </a>
           <span className="ft__legal">
             {legal.map((l) => (
               <Link key={l.href} href={l.href} className="muted">
-                {l.label}
+                <T k={l.label} />
               </Link>
             ))}
           </span>

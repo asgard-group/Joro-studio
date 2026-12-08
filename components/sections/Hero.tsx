@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import { gsap, DESKTOP, MOBILE } from "@/lib/gsap";
 import { scrollToY } from "@/lib/smooth";
+import { tr } from "@/lib/i18n/dict";
+import { useLang } from "@/lib/i18n/useT";
 
 // Hero d'après la référence « homepage » : un écran plein cadre (vidéo, 3 petits textes, grand titre) qui reste
 // épinglé pendant que les cartes des missions défilent à l'horizontale (ordinateur). Sur mobile / tactile, le hero
@@ -22,21 +24,33 @@ export interface HeroCard {
   /** Nom du visuel attendu (bloc gris en attendant la photo). */
   slot: string;
   image?: string;
+  /** Préfixe des clés de traduction (ex. « missions.conseil ») : titre = `${i18n}.homeTitle`, tags = `${i18n}.homeTags`. */
+  i18n?: string;
 }
 
 interface HeroProps {
   /** Lignes du titre (h1) : chaque ligne se révèle l'une après l'autre. */
   headingLines: readonly string[];
+  /** Clés de traduction des lignes du titre (même ordre) ; le texte est choisi selon la langue puis découpé ici. */
+  headingKeys?: readonly string[];
   image?: string;
   video?: string;
-  detailOne: string;
-  detailTwo: string;
-  scrollLabel: string;
+  detailOne: ReactNode;
+  detailTwo: ReactNode;
+  scrollLabel: ReactNode;
   cards: readonly HeroCard[];
 }
 
 
-export default function Hero({ headingLines, image, video, detailOne, detailTwo, scrollLabel, cards }: HeroProps) {
+export default function Hero({ headingLines: frLines, headingKeys, image, video, detailOne, detailTwo, scrollLabel, cards: frCards }: HeroProps) {
+  // Bilingue : textes découpés plus bas (« | », « * », tags) → chaîne choisie selon la langue, puis découpée.
+  const lang = useLang();
+  const headingLines = headingKeys ? frLines.map((l, i) => (headingKeys[i] ? tr(headingKeys[i], lang, l) : l)) : frLines;
+  const cards = frCards.map((c) =>
+    c.i18n
+      ? { ...c, title: tr(`${c.i18n}.homeTitle`, lang, c.title), tags: tr(`${c.i18n}.homeTags`, lang, c.tags.join(" • ")).split(" • ") }
+      : c,
+  );
   const [videoReady, setVideoReady] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
@@ -221,8 +235,8 @@ export default function Hero({ headingLines, image, video, detailOne, detailTwo,
           </a>
 
           <h1 className="hero-heading hm-title" aria-label={headingLines.join(" ").replace(/\*/g, "").replace(/\|/g, " ")}>
-            {headingLines.map((line) => (
-              <span key={line} className="hero-line" aria-hidden="true">
+            {headingLines.map((line, li) => (
+              <span key={li} className="hero-line" aria-hidden="true">
                 <span className="hero-line-inner">
                   {/* « | » : retour à la ligne sur mobile uniquement (titre sur 4 lignes). */}
                   {line.split("|").map((seg, j) => (
@@ -246,7 +260,7 @@ export default function Hero({ headingLines, image, video, detailOne, detailTwo,
 
         <div ref={catsRef} className="hm-cats">
           {cards.map((c, i) => (
-            <article key={c.title} className="hm-card">
+            <article key={c.href} className="hm-card">
               <Link href={c.href} className="hm-card__image" aria-label={c.title.replace("|", " ")}>
                 {c.image ? (
                   <span className="absolute inset-0 block h-full w-full">
@@ -258,7 +272,7 @@ export default function Hero({ headingLines, image, video, detailOne, detailTwo,
               </Link>
               <div className="hm-card__wrap" style={{ background: c.bg, color: c.fg }}>
                 <div className="hm-card__content">
-                  <Link href={c.href} className="hm-card__plus" aria-label={`Ouvrir ${c.title.replace("|", " ")}`}>
+                  <Link href={c.href} className="hm-card__plus" aria-label={`${tr("accueil.hero.ouvrir", lang)} ${c.title.replace("|", " ")}`}>
                     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">
                       <path d="M10 3v14M3 10h14" />
                     </svg>

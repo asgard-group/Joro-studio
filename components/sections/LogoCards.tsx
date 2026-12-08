@@ -1,4 +1,7 @@
+"use client";
+
 import ScrollCards from "@/components/rf/ScrollCards";
+import { useT } from "@/lib/i18n/useT";
 import { logos, LogoImg } from "@/components/sections/LogoBands";
 
 // Logos clients (accueil, déc. 2026) : bloc et animations du carrousel des pages missions (ScrollCards, cartes
@@ -13,28 +16,30 @@ const order = [
   "groupe-ocp", "kerria", "amiga", "black-swan", "addhoc-conseil",
   "taster", "haiku", "dataventure", "lempire",
 ];
-const families: { name: string; files: string[] }[] = [
-  { name: "Investisseurs", files: order.slice(0, 5) },
-  { name: "Propriétaires", files: order.slice(5, 10) },
-  { name: "Utilisateurs", files: order.slice(10) },
+const families: { key: string; name: string; files: string[] }[] = [
+  { key: "investisseurs", name: "Investisseurs", files: order.slice(0, 5) },
+  { key: "proprietaires", name: "Propriétaires", files: order.slice(5, 10) },
+  { key: "utilisateurs", name: "Utilisateurs", files: order.slice(10) },
 ];
 
 // Nombre de lignes de la plus grande grille (2 logos par ligne) : toutes les zones de logos prennent cette hauteur.
 const rows = Math.max(...families.map((f) => Math.ceil(f.files.length / 2)));
 
+// Bilingue : composant client (useT) car ScrollCards attend des chaînes (titre découpé sur « \n »).
 export default function LogoCards() {
+  const t = useT();
   return (
     <div className="rf logoCards">
       <ScrollCards
         id="ils-nous-font-confiance-cartes"
-        eyebrow="Ils nous font confiance"
-        title={"Investisseurs, propriétaires\net utilisateurs"}
+        eyebrow={t("accueil.confiance.surtitre", "Ils nous font confiance")}
+        title={t("accueil.confiance.titre", "Investisseurs, propriétaires\net utilisateurs")}
         // Texte de la plaquette (p. 4), mot pour mot (déc. 2026). Avant : « Bureaux, événementiel, hôtellerie, résidentiel ou
         // lieux hybrides : ils nous confient leurs projets, du conseil en amont jusqu’à la livraison. »
-        intro="Investisseurs, foncières, propriétaires, marchands de biens, preneurs : un conseil approfondi, puis une exécution clé en main pour optimiser la valeur de sortie ou exploiter vos lieux."
+        intro={t("accueil.confiance.intro", "Investisseurs, foncières, propriétaires, marchands de biens, preneurs : un conseil approfondi, puis une exécution clé en main pour optimiser la valeur de sortie ou exploiter vos lieux.")}
         layout="stack"
         items={families.map((f) => ({
-          text: f.name,
+          text: t(`accueil.confiance.${f.key}`, f.name),
           media: (
             // Grille à 2 colonnes séparées par des filets ; cases vides ajoutées pour compléter la dernière ligne.
             // Zone de la hauteur de la plus grande grille (grille plus courte calée en haut, alignée sur les autres) ;

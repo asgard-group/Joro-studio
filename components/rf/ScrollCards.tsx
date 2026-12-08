@@ -38,16 +38,49 @@ type Props = {
   /** icon : picto propre à la carte (sinon pictos du carrousel « Notre processus », dans l'ordre). */
   /** art : rang d'un picto du jeu de 8 imposé à la carte ; il est alors retiré du jeu pour les autres cartes (pas de doublon). */
   /** media : contenu affiché à la place du picto, en haut de la carte (ex. grille de logos clients, accueil). */
-  items: { text: string; tag?: string; list?: string[]; icon?: ReactNode; art?: number; media?: ReactNode }[];
+  items: { text: string; textEn?: string; tag?: string; list?: string[]; icon?: ReactNode; art?: number; media?: ReactNode }[];
   /** Rang du premier picto dans le jeu de 8 (pour varier d'une section à l'autre). */
   iconOffset?: number;
   /** Mise en page des cartes : « default » = intitulé à gauche et picto à droite en haut, texte en bas (pages missions) ;
       « stack » = picto en haut à gauche, intitulé et texte gris clair regroupés en bas (page À propos, retenue en
       déc. 2026 d'après la réf. « Our values » de Kanmon et une maquette fournie). */
   layout?: "default" | "stack";
+  /** Version anglaise (site bilingue, déc. 2026) de eyebrow / title / intro ; items[].textEn pour les cartes.
+      Les deux langues sont rendues, la langue inactive est masquée en CSS (comme <T>, voir components/i18n/T.tsx).
+      En anglais, l'intitulé peut être séparé par « : » (« Title: Description ») au lieu de « : ». */
+  eyebrowEn?: string;
+  titleEn?: string;
+  introEn?: string;
 };
 
-export default function ScrollCards({ id, eyebrow, title, intro, items, iconOffset = 0, layout = "default" }: Props) {
+// Texte bilingue : rend `render(fr)` et `render(en)` dans des <span data-l> (langue inactive masquée en CSS,
+// globals.css), ou seulement le français s'il n'y a pas d'anglais. Permet de garder les découpages (« \n », « : »).
+function bi(fr: string, en: string | undefined, render: (s: string) => ReactNode = (s) => s): ReactNode {
+  if (en === undefined || en === fr) return render(fr);
+  return (
+    <>
+      <span data-l="fr" lang="fr">
+        {render(fr)}
+      </span>
+      <span data-l="en" lang="en">
+        {render(en)}
+      </span>
+    </>
+  );
+}
+
+// « Intitulé : Description » → [intitulé, description] (en anglais : « Title: Description »).
+function splitCard(t: string): [string, string] {
+  let k = t.indexOf(" : ");
+  let w = 3;
+  if (k < 0) {
+    k = t.indexOf(": ");
+    w = 2;
+  }
+  return k < 0 ? [t, ""] : [t.slice(0, k), t.charAt(k + w).toUpperCase() + t.slice(k + w + 1)];
+}
+
+export default function ScrollCards({ id, eyebrow, title, intro, items, iconOffset = 0, layout = "default", eyebrowEn, titleEn, introEn }: Props) {
   // Pictos restants pour les cartes sans picto imposé (« art ») : on retire ceux déjà imposés, pour éviter les doublons.
   const pool = cardArts.filter((_, n) => !items.some((it) => it.art === n));
   const artFor = (i: number, art?: number) => (art !== undefined ? cardArts[art] : pool[(i + iconOffset) % pool.length]);
@@ -181,38 +214,38 @@ export default function ScrollCards({ id, eyebrow, title, intro, items, iconOffs
     };
   }, []);
 
-  const lines = title.split("\n");
+  const titleLines = (s: string) =>
+    s.split("\n").map((line, j) => (
+      <span key={j}>
+        {/* Espace + retour à la ligne : le retour est masqué sur mobile (rf.css), l'espace sépare alors les mots. */}
+        {j > 0 && (
+          <>
+            {" "}
+            <br />
+          </>
+        )}
+        {line}
+      </span>
+    ));
 
   return (
     <section ref={sectionRef} id={id} className="scs" data-navbar-theme="light" style={{ scrollMarginTop: 100 }}>
       <div className="scs__sticky">
         <div className="scs__head">
-          <span className="scs__eyebrow">{eyebrow}</span>
-          <h2 className="scs__title">
-            {lines.map((line, j) => (
-              <span key={j}>
-                {/* Espace + retour à la ligne : le retour est masqué sur mobile (rf.css), l'espace sépare alors les mots. */}
-                {j > 0 && (
-                  <>
-                    {" "}
-                    <br />
-                  </>
-                )}
-                {line}
-              </span>
-            ))}
-          </h2>
-          {intro && <p className="scs__intro scs__intro--mobile">{intro}</p>}
+          <span className="scs__eyebrow">{bi(eyebrow, eyebrowEn)}</span>
+          <h2 className="scs__title">{bi(title, titleEn, titleLines)}</h2>
+          {intro && <p className="scs__intro scs__intro--mobile">{bi(intro, introEn)}</p>}
         </div>
 
         <div className="scs__stage">
           <div ref={railRef} className="scs__rail">
-            {intro && <p className="scs__intro scs__intro--desktop">{intro}</p>}
+            {intro && <p className="scs__intro scs__intro--desktop">{bi(intro, introEn)}</p>}
             <ul className="scs__track">
-              {items.map(({ text: t, tag, list, icon, art, media }, i) => {
-                const k = t.indexOf(" : ");
-                const name = k < 0 ? t : t.slice(0, k);
-                const text = k < 0 ? "" : t.charAt(k + 3).toUpperCase() + t.slice(k + 4);
+              {items.map(({ text: t, textEn, tag, list, icon, art, media }, i) => {
+                const [nameFr, text] = splitCard(t);
+                const en = textEn !== undefined ? splitCard(textEn) : undefined;
+                const name = bi(nameFr, en?.[0]);
+                const desc = bi(text, en?.[1]);
                 return (
                   <li key={t} className="scs__item">
                     <div className={`scs__card${layout === "default" ? "" : ` scs__card--${layout}`}`}>
@@ -228,7 +261,7 @@ export default function ScrollCards({ id, eyebrow, title, intro, items, iconOffs
                           <div className="scs__bottom">
                             {tag && <span className="scs__tag">{tag}</span>}
                             <h3 className="scs__cardTitle">{name}</h3>
-                            {text && <p className="scs__text">{text}</p>}
+                            {text && <p className="scs__text">{desc}</p>}
                           </div>
                         </>
                       ) : (
@@ -242,7 +275,7 @@ export default function ScrollCards({ id, eyebrow, title, intro, items, iconOffs
                           {icon ?? artFor(i, art)}
                         </span>
                       </div>
-                      {text && <p className="scs__text">{text}</p>}
+                      {text && <p className="scs__text">{desc}</p>}
                       {list && (
                         <ul className="scs__list">
                           {list.map((l) => {

@@ -3,6 +3,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { ArrowSvg, Filters, Ph, ScrollDown } from "@/components/rf/Rf";
 import { socialPosts, type Network } from "@/data/reseaux";
 import RfEffects from "@/components/rf/RfEffects";
+import T from "@/components/i18n/T";
 
 export const metadata: Metadata = buildMetadata({
   title: "Actualités",
@@ -36,7 +37,15 @@ const ICONS: Record<Network, JSX.Element> = {
   ),
 };
 
-const fmt = (d: string) => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(d));
+const fmt = (d: string, locale = "fr-FR") => new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(d));
+
+// Texte calculé dans les deux langues (dates) : même principe que <T>, la langue inactive est masquée en CSS.
+const Both = ({ fr, en }: { fr: string; en: string }) => (
+  <>
+    <span data-l="fr" lang="fr">{fr}</span>
+    <span data-l="en" lang="en">{en}</span>
+  </>
+);
 
 export default function ActualitesPage() {
   const n = (k: Network) => socialPosts.filter((p) => p.network === k).length;
@@ -48,13 +57,11 @@ export default function ActualitesPage() {
           <Ph slot="Photo actualités" />
         </div>
         <div className="headerPortfolio__content">
-          <span className="headerPortfolio__left font-S">Restez informé</span>
-          <span className="headerPortfolio__right font-S">Inspiration et savoir-faire</span>
+          <span className="headerPortfolio__left font-S"><T k="actualites.header.gauche" /></span>
+          <span className="headerPortfolio__right font-S"><T k="actualites.header.droite" /></span>
           <div className="headerPortfolio__title">
             <h1 className="font-3XL">
-              Dernières
-              <br />
-              actualités
+              <T k="actualites.header.titre" />
             </h1>
           </div>
           <div className="headerPortfolio__button">
@@ -65,8 +72,8 @@ export default function ActualitesPage() {
       <section className="collection g" data-filter-scope data-navbar-theme="light" style={{ paddingBottom: 100 }}>
         <div className="filterApi">
           <div className="filterApi__header">
-            <div className="filterApi__tagline font-XS">Journal</div>
-            <h2 className="filterApi__intro font-L">Suivez tout ce qui se passe au studio.</h2>
+            <div className="filterApi__tagline font-XS"><T k="actualites.journal.tagline" /></div>
+            <h2 className="filterApi__intro font-L"><T k="actualites.journal.titre" /></h2>
           </div>
           <Filters
             items={[
@@ -87,9 +94,13 @@ export default function ActualitesPage() {
                 {ArrowSvg}
               </span>
               <span className="postCard__text">
-                <span className="font-XS">{p.date ? fmt(p.date) : "Tableau"}</span>
+                <span className="font-XS">{p.date ? <Both fr={fmt(p.date)} en={fmt(p.date, "en-GB")} /> : <T k="actualites.journal.tableau" />}</span>
                 <span className="postCard__title">
-                  {NAMES[p.network]} : {p.date ? fmt(p.date) : p.board}
+                  {p.date ? (
+                    <Both fr={`${NAMES[p.network]} : ${fmt(p.date)}`} en={`${NAMES[p.network]}: ${fmt(p.date, "en-GB")}`} />
+                  ) : (
+                    <Both fr={`${NAMES[p.network]} : ${p.board}`} en={`${NAMES[p.network]}: ${p.board}`} />
+                  )}
                 </span>
               </span>
             </a>

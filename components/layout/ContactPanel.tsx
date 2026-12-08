@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useContactPanel } from "@/components/providers/ContactPanelProvider";
 import Script from "next/script";
 import { headerStrings } from "@/lib/strings";
+import T from "@/components/i18n/T";
+import { useT } from "@/lib/i18n/useT";
 
 const { contactPanel: strings } = headerStrings;
 
@@ -21,6 +23,7 @@ interface Props {
 export default function ContactPanel({ isOpen, onClose }: Props) {
   // Photo déjà affichée par le menu ouvert dessous : seul le bloc sombre s'anime (cf. globals.css).
   const { keepPhoto } = useContactPanel();
+  const t = useT();
   const formSide = (
     <div className="joro-contact__form-wrap">
 
@@ -59,7 +62,7 @@ export default function ContactPanel({ isOpen, onClose }: Props) {
         className={`joro-contact${keepPhoto ? " joro-contact--keep-photo" : ""}${isOpen ? " is-open" : ""}`}
         role="dialog"
         aria-modal="true"
-        aria-label={strings.dialogAriaLabel}
+        aria-label={t("contact_panel.dialog_aria", strings.dialogAriaLabel)}
       >
         {/* Bouton de fermeture : même texte, même style, mêmes marges et même position (haut droite)
             que « Fermer » du menu ouvert (cf. FullscreenMenu.tsx) : 16 / 32 / 40 px, haut 24 px. */}
@@ -68,10 +71,10 @@ export default function ContactPanel({ isOpen, onClose }: Props) {
             <button
               type="button"
               onClick={onClose}
-              aria-label={strings.closeAriaLabel}
+              aria-label={t("contact_panel.fermer_aria", strings.closeAriaLabel)}
               className="bg-transparent border-0 p-0 cursor-pointer text-[13px] font-semibold uppercase tracking-[0.08em] text-cream transition-opacity hover:opacity-60"
             >
-              Fermer
+              <T k="contact_panel.fermer" />
             </button>
           </div>
         </div>

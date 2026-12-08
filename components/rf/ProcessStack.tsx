@@ -3,6 +3,8 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import { processPhases } from "@/data/missions";
+import T from "@/components/i18n/T";
+import { tr } from "@/lib/i18n/dict";
 
 // Photo qui suit la souris au survol de chaque carte (déc. 2026, choisie parmi 3 démos ; souris uniquement, rien sur
 // écran tactile). Une photo par phase — choix À FAIRE VALIDER.
@@ -99,7 +101,7 @@ export default function ProcessStack() {
       {/* Titre allongé (déc. 2026), d'après la méthode de la plaquette V5 p. 13 (« De l'audit à la mise en exploitation ») et
           les livrables de chaque phase — À FAIRE VALIDER. Avant : « Notre processus ». */}
       <h2 className="pst__intro font-L">
-        Notre processus, de l’audit à la mise en exploitation : quatre phases, un livrable à chaque étape.
+        <T k="missions.page.processTitle" />
       </h2>
 
       <div className="pst__stack" style={{ "--n": processPhases.length } as CSSProperties}>
@@ -109,21 +111,26 @@ export default function ProcessStack() {
               <div className="pst__left">
                 <div className="pst__head">
                   <span className="pst__num">{p.n}</span>
-                  <h3 className="pst__title">{p.title}</h3>
+                  <h3 className="pst__title"><T k={`missions.processPhases.${i}.title`} fallback={p.title} /></h3>
                 </div>
                 <div className="pst__body">
-                  <div className="pst__tag">[ Livrable ]</div>
+                  <div className="pst__tag"><T k="missions.page.livrableTag" /></div>
+                  {/* Les deux langues rendues, la langue inactive masquée en CSS (comme <T>), pour garder les retours « \n ». */}
                   <p className="pst__list">
-                    {p.deliverable.split("\n").map((line, k) => (
-                      <span key={k}>
-                        {k > 0 && <br />}
-                        {line}
+                    {(["fr", "en"] as const).map((lang) => (
+                      <span key={lang} data-l={lang} lang={lang}>
+                        {tr(`missions.processPhases.${i}.deliverable`, lang, p.deliverable).split("\n").map((line, k) => (
+                          <span key={k}>
+                            {k > 0 && <br />}
+                            {line}
+                          </span>
+                        ))}
                       </span>
                     ))}
                   </p>
                 </div>
               </div>
-              <p className="pst__desc">{p.text}</p>
+              <p className="pst__desc"><T k={`missions.processPhases.${i}.text`} fallback={p.text} /></p>
             </article>
           </div>
         ))}

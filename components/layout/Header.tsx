@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { headerStrings } from "@/lib/strings";
+import { useT } from "@/lib/i18n/useT";
 import FullscreenMenu from "@/components/layout/FullscreenMenu";
 import MissionsMenu from "@/components/layout/MissionsMenu";
 import ContactPanel from "@/components/layout/ContactPanel";
@@ -28,14 +29,15 @@ interface NavContentProps {
 function NavContent({ dark, menuOpen, onToggleMenu }: NavContentProps) {
   const color = dark ? "#F3F2ED" : "#1C2626";
   const isProject = /^\/realisations\/[^/]+/.test(usePathname() ?? "");
+  const t = useT();
   return (
     <div className="flex items-center justify-between pt-[24px] pb-[24px] px-[16px] min-[835px]:px-[32px]" style={{ color }}>
-      <Link href="/" aria-label={headerStrings.logoAriaLabel} className="joro-nav__hide joro-nav__logo justify-self-start" tabIndex={menuOpen ? -1 : undefined}>
+      <Link href="/" aria-label={t("header.logo_aria", headerStrings.logoAriaLabel)} className="joro-nav__hide joro-nav__logo justify-self-start" tabIndex={menuOpen ? -1 : undefined}>
         {/* Logo recadré : la baseline « conseil · architecture · travaux » (sous y=227 sur 330) est masquée. */}
         <div className="relative hidden aspect-[1395/227] w-[150px] overflow-hidden md:block min-[835px]:w-[185px]">
           <Image
             src="/images/logos/joro-studio-conseil-architecture-travaux.webp"
-            alt={headerStrings.logoAlt}
+            alt={t("header.logo_alt", headerStrings.logoAlt)}
             fill
             priority
             sizes="260px"
@@ -46,7 +48,7 @@ function NavContent({ dark, menuOpen, onToggleMenu }: NavContentProps) {
         {/* Mobile (< 768 px, déc. 2026) : monogramme « JS. » à la place du logo, même hauteur que le bouton Menu (34 px). */}
         <Image
           src="/images/logos/monograme.svg"
-          alt={headerStrings.logoAlt}
+          alt={t("header.logo_alt", headerStrings.logoAlt)}
           width={177}
           height={113}
           priority

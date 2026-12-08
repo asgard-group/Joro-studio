@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { buildMetadata } from "@/lib/metadata";
 import { ButtonArrow, Ph, ScrollDown } from "@/components/rf/Rf";
 import RfEffects from "@/components/rf/RfEffects";
+import T from "@/components/i18n/T";
 
 // Contenu : plaquette Jöro Studio V5, p. 18 et 19 (« La performance durable, dès l'amont », engagements).
 export const metadata: Metadata = buildMetadata({
@@ -34,10 +35,10 @@ export default function EngagementPage() {
         <div className="headerGeneral__content">
           <div className="headerGeneral__highlight">
             <Ph src="/images/engagement/visuel-header.webp" alt="Échanges entre participants devant un kakémono 1% for the Planet" sizes="(min-width: 992px) 30vw, 60vw" priority />
-            <span className="font-S">Tenir ce qui a été promis.</span>
+            <span className="font-S"><T k="engagement.header.surtitre" /></span>
           </div>
           <div className="headerGeneral__title">
-            <h1 className="font-3XL">Engagement</h1>
+            <h1 className="font-3XL"><T k="engagement.header.titre" /></h1>
           </div>
           <div className="headerGeneral__button">
             <ScrollDown />
@@ -50,26 +51,19 @@ export default function EngagementPage() {
 
       <section className="introDouble g">
         <div className="introDouble__header font-S">
-          <span className="introDouble__tab">La performance durable, dès l’amont</span>
+          <span className="introDouble__tab"><T k="engagement.intro.onglet" /></span>
         </div>
         <div className="introDouble__wrap">
           {/* Titre allongé sur 3 lignes (déc. 2026), phrases de la plaquette V5 (p. 5 et p. 19) — À FAIRE VALIDER.
               Avant : « Rénover pour consommer moins. Repenser sans effacer : parquets, bétons cirés et bois sont conservés. » */}
           <h2 className="introDouble__intro font-L">
-            Rénover pour consommer moins. Repenser sans effacer : parquets, bétons cirés et bois sont conservés, car élégance
-            et performance ne s’opposent pas.
+            <T k="engagement.intro.titre" />
           </h2>
           {/* Texte composé des sept engagements de la plaquette V5 (p. 18), sans ajout. */}
           <p className="introDouble__main">
-            L’usage d’abord : chaque décision de conception part de ceux qui vivront les lieux. L’exigence environnementale est
-            intégrée dès la conception, pas ajoutée à la fin. Nous tenons les coûts, les délais et la qualité : un directeur de
-            projet identifié et un suivi chaque semaine. La transparence guide chaque étape : les travaux supplémentaires sont
-            validés par écrit avant toute intervention, et nous travaillons à livre ouvert, avec une maîtrise totale du budget et
-            de la gestion des achats. Un interlocuteur unique vous accompagne de la première esquisse à l’exploitation. Enfin,
-            nous défendons le savoir-faire artisanal : des artisans locaux, un mobilier made in France ou Europe, du sur-mesure.
+            <T k="engagement.intro.texte" />
             {/* Ajout déc. 2026 : les trois points de la plaquette V5 (p. 19), reformulés en phrase — À FAIRE VALIDER. */}
-            {" "}Pour une performance durable, nous sécurisons la conformité (décret tertiaire, taxonomie européenne), visons la
-            bonne certification (BREEAM, HQE, WELL) et choisissons concret : matériaux biosourcés, réemploi, circuit court.
+            {" "}<T k="engagement.intro.texte_perf" />
           </p>
         </div>
       </section>
@@ -89,7 +83,7 @@ export default function EngagementPage() {
       </div>
 
       <section className="generalCta g">
-        <p className="generalCta__text font-L">Parlons de votre actif</p>
+        <p className="generalCta__text font-L"><T k="engagement.cta" /></p>
         <div className="generalCta__button">
           <ButtonArrow href="/contact">Contact</ButtonArrow>
         </div>

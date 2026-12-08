@@ -38,6 +38,12 @@ export default function RootLayout({
       <head>
         {/* `js` sur <html> : active les états de départ des animations (sans JS, tout reste visible). */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Langue choisie (bouton Fr / En, mémorisée dans le navigateur) posée avant l'affichage : pas de clignotement. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(localStorage.getItem('joro-lang')==='en'){var h=document.documentElement;h.dataset.lang='en';h.lang='en'}}catch(e){}",
+          }}
+        />
       </head>
       <body className="flex min-h-screen flex-col">
         <ConsentProvider>

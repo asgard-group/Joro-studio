@@ -3,6 +3,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { realisationsProjects, usages } from "@/data/realisationsProjects";
 import { Filters, Ph, ProjectLayouts, ScrollDown, slug } from "@/components/rf/Rf";
 import RfEffects from "@/components/rf/RfEffects";
+import T from "@/components/i18n/T";
 
 export const metadata: Metadata = buildMetadata({
   title: "Nos réalisations",
@@ -19,7 +20,7 @@ export default function RealisationsPage() {
   // (Hôtellerie) non affiché ici.
   const filters = usages
     .filter((u) => u.tag && counts.has(u.tag))
-    .map((u) => ({ key: slug(u.tag!), label: u.label, count: counts.get(u.tag!) }));
+    .map((u) => ({ key: slug(u.tag!), label: <T k={`realisations.usages.${slug(u.label)}`} fallback={u.label} />, count: counts.get(u.tag!) }));
 
   return (
     <main className="rf">
@@ -29,10 +30,10 @@ export default function RealisationsPage() {
           <Ph src="/images/realisations.webp" priority />
         </div>
         <div className="headerPortfolio__content">
-          <span className="headerPortfolio__left font-S">Nos réalisations</span>
-          <span className="headerPortfolio__right font-S">Vue d’ensemble</span>
+          <span className="headerPortfolio__left font-S"><T k="realisations.header.left" /></span>
+          <span className="headerPortfolio__right font-S"><T k="realisations.header.right" /></span>
           <div className="headerPortfolio__title">
-            <h1 className="font-3XL">Portfolio</h1>
+            <h1 className="font-3XL"><T k="realisations.header.title" /></h1>
           </div>
           <div className="headerPortfolio__button">
             <ScrollDown />
@@ -45,8 +46,8 @@ export default function RealisationsPage() {
           {/* En-tête comme Actualités (déc. 2026). Titre repris de la plaquette (p. 14) ; libellé « Nos projets » À FAIRE VALIDER.
               Avant : « Bureaux, événementiel, hôtellerie, résidentiel ou lieux hybrides. » */}
           <div className="filterApi__header">
-            <div className="filterApi__tagline font-XS">Nos projets</div>
-            <h2 className="filterApi__intro font-L">Un même savoir-faire, tous les usages</h2>
+            <div className="filterApi__tagline font-XS"><T k="realisations.liste.tagline" /></div>
+            <h2 className="filterApi__intro font-L"><T k="realisations.liste.intro" /></h2>
           </div>
           <Filters items={filters} />
         </div>

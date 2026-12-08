@@ -1,6 +1,7 @@
 "use client";
 
 import { useConsent } from "@/components/providers/ConsentProvider";
+import T from "@/components/i18n/T";
 
 // Bandeau cookies : fond charbon, texte crème, collé au bas de la page et aux deux côtés. Mobile : paragraphe puis boutons
 // pleine largeur (20px d'écart). Desktop : barre, paragraphe à gauche et boutons à droite (32px
@@ -19,10 +20,9 @@ export default function CookieBanner() {
     >
       <div className="mx-auto flex max-w-[1100px] flex-col gap-[20px] p-[16px] min-[768px]:flex-row min-[768px]:items-center min-[768px]:justify-between min-[768px]:gap-[32px] min-[768px]:px-[24px]">
         <div className="text-[12px] leading-[1.5] text-cream min-[768px]:text-[13px]">
-          Nous utilisons des cookies pour améliorer la navigation sur le site, analyser son utilisation et
-          contribuer à nos efforts de marketing.
+          <T k="cookies.texte" />
           <a href="/privacy" className="mt-[2px] block w-fit underline underline-offset-2 transition-opacity hover:opacity-60">
-            En savoir plus
+            <T k="cookies.en_savoir_plus" />
           </a>
         </div>
         <div className="flex shrink-0 gap-[10px] max-[767px]:w-full">
@@ -31,14 +31,14 @@ export default function CookieBanner() {
             onClick={deny}
             className="px-[10px] py-[8px] text-[12px] font-medium uppercase leading-none tracking-[0.06em] text-[#BAB6AA] transition-opacity hover:opacity-70 max-[767px]:flex-1"
           >
-            Refuser
+            <T k="cookies.refuser" />
           </button>
           <button
             type="button"
             onClick={grant}
             className="bg-[#EAE7E3] px-[10px] py-[8px] text-[12px] font-medium uppercase leading-none tracking-[0.06em] text-[#1C2626] transition-opacity hover:opacity-80 max-[767px]:flex-1"
           >
-            Accepter
+            <T k="cookies.accepter" />
           </button>
         </div>
       </div>

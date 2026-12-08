@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import T from "@/components/i18n/T";
+import { useT } from "@/lib/i18n/useT";
 
 // Bouton « Menu » / « Fermer » d'après la référence fournie (menu-button-lpas.html) : pastille sombre translucide
 // avec deux traits ; menu ouvert, il passe en clair (fond blanc, texte noir) et les traits se changent en croix.
@@ -14,6 +16,7 @@ const CLOSE = { dur: 300, ease: (t: number) => 1 - Math.cos((t * Math.PI) / 2) }
 // à cette page (le menu ne s'ouvre pas depuis une fiche projet).
 // light : la navbar est sur un fond clair (cercle gris clair, traits foncés) ; sinon sur photo / fond sombre.
 export default function MenuButton({ open, onClick, closeHref, light }: { open: boolean; onClick: () => void; closeHref?: string; light?: boolean }) {
+  const t = useT();
   const svgRef = useRef<SVGSVGElement>(null);
   const p = useRef(0);
 
@@ -62,7 +65,7 @@ export default function MenuButton({ open, onClick, closeHref, light }: { open: 
       </g>
     </svg>
   );
-  const label = open ? "Fermer le menu" : "Ouvrir le menu";
+  const label = open ? t("menu_bouton.fermer") : t("menu_bouton.ouvrir");
 
   // Deux blocs séparés (UI déc. 2026) : « Prendre RDV » (lien vers /contact ; ferme le menu s'il est ouvert) et carré
   // qui ouvre / ferme le menu (traits ↔ croix). Avant : libellé « Menu » / « Fermer » qui ouvrait le menu ; sur les fiches
@@ -70,10 +73,10 @@ export default function MenuButton({ open, onClick, closeHref, light }: { open: 
   return (
     <div className="buttonMenu" data-open={open ? "true" : "false"} data-light={light && !open ? "true" : undefined}>
       <Link href="/contact" onClick={() => open && onClick()} className="buttonMenu__text">
-        Prendre RDV
+        <T k="menu_bouton.rdv" />
       </Link>
       {closeHref ? (
-        <Link href={closeHref} className="buttonMenu__icon" aria-label="Fermer le projet et revenir aux réalisations">
+        <Link href={closeHref} className="buttonMenu__icon" aria-label={t("menu_bouton.fermer_projet")}>
           {icon}
         </Link>
       ) : (

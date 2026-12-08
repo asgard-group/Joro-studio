@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { RealisationProject } from "@/data/realisationsProjects";
+import T from "@/components/i18n/T";
 
 // Briques communes des pages intérieures (classes de la référence « site 2 », styles dans app/rf.css).
 
@@ -65,7 +66,15 @@ export const slug = (s: string) =>
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]+/g, "-");
 
-const caption = (p: RealisationProject) => [p.tagLeft, p.location, p.surface].filter(Boolean).join(" · ");
+// Légende des cartes : typologie et surface traduites (locales/realisations.yml, projets.<id>.*), lieu tel quel.
+const caption = (p: RealisationProject) =>
+  [
+    p.tagLeft && <T key="t" k={`projets.${p.id}.tagLeft`} fallback={p.tagLeft} />,
+    p.location,
+    p.surface && <T key="s" k={`projets.${p.id}.surface`} fallback={p.surface} />,
+  ]
+    .filter(Boolean)
+    .flatMap((x, i) => (i ? [" · ", x] : [x]));
 
 export function ImageCard({ project, large, href }: { project: RealisationProject; large?: boolean; href?: string }) {
   const inner = (
@@ -149,12 +158,12 @@ export function ProjectLayouts({ projects, href }: { projects: RealisationProjec
   return <>{out}</>;
 }
 
-export function Filters({ items, all = true }: { items: { key: string; label: string; count?: number }[]; all?: boolean }) {
+export function Filters({ items, all = true }: { items: { key: string; label: ReactNode; count?: number }[]; all?: boolean }) {
   return (
     <div className="filterApi__filters">
       {all && (
         <button type="button" className="filterApi__item" aria-pressed="true" data-filter="all">
-          Tout
+          <T k="rf.filtres.tout" />
         </button>
       )}
       {items.map((f) => (

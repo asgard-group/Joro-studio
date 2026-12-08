@@ -1,0 +1,150 @@
+# Textes communs à tout le site : menu, en-tête, pied de page, panneaux.
+# Format : chaque texte a une version « fr » et une version « en ».
+# Les traductions anglaises ont été rédigées par Claude (déc. 2026) — À FAIRE VALIDER.
+# Si « en » est vide ou absent, le site affiche le français.
+
+menu:
+  missions:
+    fr: Nos missions
+    en: Our services
+  studio:
+    fr: Studio
+    en: Studio
+  conseil:
+    fr: Conseil & Pilotage
+    en: Advisory & Project Management
+  moe:
+    fr: Maîtrise D’œuvre
+    en: Design & Construction Management
+  cg:
+    fr: Contractant Général
+    en: General Contracting
+  mobilier:
+    fr: Mobilier & FF&E
+    en: Furniture & FF&E
+  realisations:
+    fr: Réalisations
+    en: Projects
+  actualites:
+    fr: Actualités
+    en: News
+  a_propos:
+    fr: À propos
+    en: About
+  engagement:
+    fr: Engagement
+    en: Commitment
+  contact:
+    fr: Contact
+    en: Contact
+  email:
+    fr: E-mail
+    en: Email
+  aria:
+    fr: Menu principal
+    en: Main menu
+
+# En-tête (logo) — composants/layout/Header.tsx
+header:
+  logo_aria:
+    fr: JÖRO Studio — retour à l'accueil
+    en: JÖRO Studio — back to home
+  logo_alt:
+    fr: JÖRO Studio — Conseil, Architecture & Travaux
+    en: JÖRO Studio — Advisory, Architecture & Construction
+
+# Bouton « Prendre RDV » + carré du menu — MenuButton.tsx
+menu_bouton:
+  rdv:
+    fr: Prendre RDV
+    en: Book a meeting
+  ouvrir:
+    fr: Ouvrir le menu
+    en: Open menu
+  fermer:
+    fr: Fermer le menu
+    en: Close menu
+  fermer_projet:
+    fr: Fermer le projet et revenir aux réalisations
+    en: Close the project and return to projects
+
+# Sélecteur de mission (navbar des pages missions) — MissionsMenu.tsx
+missions_menu:
+  changer:
+    fr: Changer de mission
+    en: Switch service
+
+# Panneau de contact HubSpot — ContactPanel.tsx
+contact_panel:
+  dialog_aria:
+    fr: Formulaire de contact
+    en: Contact form
+  fermer_aria:
+    fr: Fermer le formulaire de contact
+    en: Close the contact form
+  fermer:
+    fr: Fermer
+    en: Close
+
+# Loader d'entrée — Loader.tsx
+loader:
+  tagline:
+    fr: CONSEIL • ARCHITECTURE • TRAVAUX
+    en: ADVISORY • ARCHITECTURE • CONSTRUCTION
+  chargement:
+    fr: Chargement
+    en: Loading
+
+# Pied de page — Footer.tsx (liens des pages : clés « menu » ci-dessus)
+footer:
+  localisation:
+    fr: Localisation
+    en: Location
+  clotilde:
+    fr: Clotilde Canon, directrice générale
+    en: Clotilde Canon, Managing Director
+  haut:
+    fr: Retour en haut
+    en: Back to top
+  droits:
+    fr: Tous droits réservés.
+    en: All rights reserved.
+  mentions:
+    fr: Mentions légales
+    en: Legal notice
+  cookies:
+    fr: Cookies
+    en: Cookies
+  confidentialite:
+    fr: Politique de confidentialité
+    en: Privacy policy
+
+# Bandeau cookies — CookieBanner.tsx
+cookies:
+  texte:
+    fr: Nous utilisons des cookies pour améliorer la navigation sur le site, analyser son utilisation et contribuer à nos efforts de marketing.
+    en: We use cookies to improve navigation on the site, analyse its use and support our marketing efforts.
+  en_savoir_plus:
+    fr: En savoir plus
+    en: Learn more
+  refuser:
+    fr: Refuser
+    en: Decline
+  accepter:
+    fr: Accepter
+    en: Accept
+
+# Page 404 — app/not-found.tsx
+erreur_404:
+  surtitre:
+    fr: Erreur 404
+    en: Error 404
+  titre:
+    fr: Page introuvable
+    en: Page not found
+  texte:
+    fr: La page que vous cherchez n'existe pas ou a été déplacée. Revenez à l'accueil.
+    en: The page you are looking for does not exist or has been moved. Return to the home page.
+  retour:
+    fr: Retour à l'accueil
+    en: Back to home

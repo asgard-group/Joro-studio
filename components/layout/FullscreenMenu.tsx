@@ -3,9 +3,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useRef, useState } from "react";
-import ComingSoonLink from "@/components/ui/ComingSoonLink";
+import LangToggle from "@/components/i18n/LangToggle";
+import T from "@/components/i18n/T";
+import { useT } from "@/lib/i18n/useT";
 
 interface MenuLink {
+  /** Clé de traduction (locales/commun.yml). */
   label: string;
   href: string;
   image: string;
@@ -13,19 +16,19 @@ interface MenuLink {
 
 // Contenu du panneau (d'après la référence « site 2 ») : missions en grand à gauche, autres pages (« Studio ») à droite ; réseaux et coordonnées en bas. Chaque lien a sa photo, affichée au survol dans le panneau photo.
 const missionLinks: MenuLink[] = [
-  { label: "Conseil & Pilotage", href: "/nos-missions/conseil", image: "/images/missions-conseil.webp" },
-  { label: "Maîtrise D’œuvre", href: "/nos-missions/maitrise-oeuvre", image: "/images/missions-conception.webp" },
-  { label: "Contractant Général", href: "/nos-missions/contractant-general", image: "/images/missions-contractant.webp" },
-  { label: "Mobilier & FF&E", href: "/nos-missions/mobilier", image: "/images/missions-mobilier.webp" },
+  { label: "menu.conseil", href: "/nos-missions/conseil", image: "/images/missions-conseil.webp" },
+  { label: "menu.moe", href: "/nos-missions/maitrise-oeuvre", image: "/images/missions-conception.webp" },
+  { label: "menu.cg", href: "/nos-missions/contractant-general", image: "/images/missions-contractant.webp" },
+  { label: "menu.mobilier", href: "/nos-missions/mobilier", image: "/images/missions-mobilier.webp" },
 ];
 // Photos de survol mises à jour (déc. 2026) avec les photos du nouveau site ; avant : realisations.webp,
 // tournelle.webp, a-propos.webp, cta.webp (Contact inchangé : contact.webp).
 const studioLinks: MenuLink[] = [
-  { label: "Réalisations", href: "/realisations", image: "/images/realisations/oberkampf/oberkampf-03.webp" },
-  { label: "Actualités", href: "/actualites", image: "/images/actualites/pin-tournelles.webp" },
-  { label: "À propos", href: "/a-propos", image: "/images/equipe/studio-equipe.webp" },
-  { label: "Engagement", href: "/engagement", image: "/images/engagement/header-3.webp" },
-  { label: "Contact", href: "/contact", image: "/images/contact.webp" },
+  { label: "menu.realisations", href: "/realisations", image: "/images/realisations/oberkampf/oberkampf-03.webp" },
+  { label: "menu.actualites", href: "/actualites", image: "/images/actualites/pin-tournelles.webp" },
+  { label: "menu.a_propos", href: "/a-propos", image: "/images/equipe/studio-equipe.webp" },
+  { label: "menu.engagement", href: "/engagement", image: "/images/engagement/header-3.webp" },
+  { label: "menu.contact", href: "/contact", image: "/images/contact.webp" },
 ];
 // Liste à plat (index des photos).
 const menuLinks: MenuLink[] = [...missionLinks, ...studioLinks];
@@ -43,6 +46,7 @@ interface Props {
 }
 
 export default function FullscreenMenu({ isOpen, onClose }: Props) {
+  const t = useT();
   // Enchaînement des photos (d'après « menu-split-animation.html ») : chaque survol crée une NOUVELLE
   // couche qui balaie de bas en haut (rognage 100 % → 0 en 1 s) avec un dézoom 1,1 → 1 (1,1 s). Un
   // balayage en cours n'est jamais interrompu (pas de saut) ; les couches du dessous ne sont retirées
@@ -76,7 +80,7 @@ export default function FullscreenMenu({ isOpen, onClose }: Props) {
       <li key={link.href}>
         {/* « Contact » mène à la nouvelle page /contact (déc. 2026) ; avant : ouvrait le panneau HubSpot. */}
         <Link href={link.href} onClick={onClose} onMouseEnter={() => activate(index)} onFocus={() => activate(index)} className="joro-menu__nav-link">
-          {link.label}
+          <T k={link.label} />
         </Link>
       </li>
     );
@@ -89,7 +93,7 @@ export default function FullscreenMenu({ isOpen, onClose }: Props) {
           langue) : le panneau s'ouvre donc depuis la droite — on réutilise la classe
           d'animation `.joro-contact` (balayage droite → gauche), qui n'a rien à voir
           avec le panneau de contact lui-même, seulement avec son sens d'ouverture. */}
-      <div className={`joro-contact joro-menu-panel${isOpen ? " is-open" : ""}`} role="dialog" aria-modal="true" aria-label="Menu principal">
+      <div className={`joro-contact joro-menu-panel${isOpen ? " is-open" : ""}`} role="dialog" aria-modal="true" aria-label={t("menu.aria")}>
         {/* Top bar — bouton de fermeture uniquement (le sélecteur FR/EN vit dans le
             panneau de droite, cf. .joro-menu__left, pour rester sur le fond sombre
             et ne jamais chevaucher la photo à gauche). */}
@@ -133,20 +137,17 @@ export default function FullscreenMenu({ isOpen, onClose }: Props) {
                 breakpoint (cf. globals.css) — cumulé au pt-[40px] ça décalait FR/EN
                 sous la ligne du bouton Fermer au lieu de s'aligner avec lui. */}
             <div className="pt-[24px]">
-              <ComingSoonLink className="joro-menu__lang">
-                <strong>Fr</strong>
-                <span className="joro-menu__langOff">&nbsp;/ En</span>
-              </ComingSoonLink>
+              <LangToggle />
             </div>
-            <nav aria-label="Menu principal" className="joro-menu__grid">
+            <nav aria-label={t("menu.aria")} className="joro-menu__grid">
               {/* Gauche : les missions, en grand. */}
               <div className="joro-menu__col">
-                <span className="joro-menu__label">Nos missions</span>
+                <span className="joro-menu__label"><T k="menu.missions" /></span>
                 <ul className="joro-menu__nav joro-menu__nav--big">{missionLinks.map((l) => item(l))}</ul>
               </div>
               {/* Droite : les autres pages. */}
               <div className="joro-menu__col">
-                <span className="joro-menu__label">Studio</span>
+                <span className="joro-menu__label"><T k="menu.studio" /></span>
                 <ul className="joro-menu__nav joro-menu__nav--small">{studioLinks.map((l) => item(l))}</ul>
               </div>
             </nav>
@@ -167,7 +168,7 @@ export default function FullscreenMenu({ isOpen, onClose }: Props) {
                 <span>15bis rue Jean-Baptiste Pigalle, 75009&nbsp;Paris</span>
                 <a href="tel:+33145000009">+33 (0)1 45 00 00 09</a>
                 <a href="mailto:hello@joro-studio.fr" className="joro-menu__line">
-                  E-mail
+                  <T k="menu.email" />
                 </a>
               </div>
             </div>

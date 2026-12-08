@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { animate, stagger } from "framer-motion";
 import { headerStrings } from "@/lib/strings";
+import T from "@/components/i18n/T";
 
 // Loader d'entrée (d'après « loader-demo.html », aux couleurs de JÖRO Studio : fond charbon, logo
 // crème) : le logo, découpé lettre par lettre, défile vers le haut en cascade pendant qu'un
@@ -344,14 +345,14 @@ export default function Loader() {
       >
         <div className="col-span-4 max-[767px]:col-span-12">
           <div className="overflow-hidden"><span ref={addLine} className="block" style={hidden("100%")}>Jöro Studio</span></div>
-          <div className="overflow-hidden"><span ref={addLine} className="block" style={hidden("100%")}>{headerStrings.tagline}</span></div>
+          <div className="overflow-hidden"><span ref={addLine} className="block" style={hidden("100%")}><T k="loader.tagline" fallback={headerStrings.tagline} /></span></div>
         </div>
         <div className="col-span-4 max-[767px]:col-span-6 max-[767px]:row-start-2 max-[767px]:self-end">
           <div className="overflow-hidden"><span ref={addLine} className="block" style={hidden("100%")}>Paris</span></div>
           <div className="overflow-hidden"><span ref={addLine} className="block" style={hidden("100%")}>France</span></div>
         </div>
         <div className="col-span-3 col-start-10 flex flex-col items-end max-[767px]:col-span-6 max-[767px]:col-start-7 max-[767px]:row-start-2 max-[767px]:self-end">
-          <div className="overflow-hidden"><span ref={addMeta} className="block" style={hidden("100%")}>Chargement</span></div>
+          <div className="overflow-hidden"><span ref={addMeta} className="block" style={hidden("100%")}><T k="loader.chargement" /></span></div>
           <div className="overflow-hidden"><span ref={addMeta} className="block tabular-nums" style={hidden("100%")}><span ref={counterRef}>0%</span></span></div>
         </div>
       </div>
