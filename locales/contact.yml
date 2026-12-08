@@ -7,6 +7,11 @@ contact:
   titre:
     fr: Rencontrons-nous
     en: Let’s meet
+  # Titre au-dessus du formulaire (déc. 2026) — À FAIRE VALIDER.
+  formulaire_titre:
+    intro:
+      fr: "Contactez Jöro Studio via notre formulaire<br>ou nos coordonnées ci-contre."
+      en: "Contact Jöro Studio via our form<br>or the details opposite."
   projets:
     fr: "Projets et appels d’offres :"
     en: "Projects and tenders:"

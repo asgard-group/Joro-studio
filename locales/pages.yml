@@ -189,13 +189,17 @@ mentions:
   titre:
     fr: Mentions légales
     en: Legal notice
+  # Libellé lu par les lecteurs d'écran pour les onglets des pages légales (déc. 2026) — À FAIRE VALIDER.
+  onglets_aria:
+    fr: Pages légales
+    en: Legal pages
   intro:
     fr: "Informations légales relatives au site <strong>joro-studio.fr</strong>. Pour la gestion des données personnelles et des cookies, consultez la <a href=\"/privacy\" class=\"text-taupe underline\">politique de confidentialité</a>."
     en: "Legal information relating to the <strong>joro-studio.fr</strong> website. For information on how personal data and cookies are handled, please see the <a href=\"/privacy\" class=\"text-taupe underline\">privacy policy</a>."
   editeur:
     titre:
-      fr: 1. Éditeur du site
-      en: 1. Website publisher
+      fr: Éditeur du site
+      en: Website publisher
     texte:
       fr: "Le site <strong>joro-studio.fr</strong> est édité par la société <strong>JÖRO Studio SAS</strong>, immatriculée au Registre du Commerce et des Sociétés de Paris."
       en: "The <strong>joro-studio.fr</strong> website is published by <strong>JÖRO Studio SAS</strong>, registered with the Paris Trade and Companies Register (RCS)."
@@ -231,29 +235,29 @@ mentions:
       en: "Telephone:"
   hebergeur:
     titre:
-      fr: 2. Hébergeur
-      en: 2. Hosting provider
+      fr: Hébergeur
+      en: Hosting provider
     texte:
       fr: "Le site est hébergé par <strong>Netlify, Inc.</strong>, 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis."
       en: "The website is hosted by <strong>Netlify, Inc.</strong>, 512 2nd Street, Suite 200, San Francisco, CA 94107, United States."
   propriete:
     titre:
-      fr: 3. Propriété intellectuelle
-      en: 3. Intellectual property
+      fr: Propriété intellectuelle
+      en: Intellectual property
     texte:
       fr: "L'ensemble du contenu de ce site (textes, images, graphismes, logo, icônes) est la propriété exclusive de JÖRO Studio ou fait l'objet d'une autorisation d'utilisation. Toute reproduction, même partielle, est interdite sans accord préalable écrit."
       en: "All content on this website (text, images, graphics, logo, icons) is the exclusive property of JÖRO Studio or is used with permission. Any reproduction, even partial, is prohibited without prior written consent."
   responsabilite:
     titre:
-      fr: 4. Limitation de responsabilité
-      en: 4. Limitation of liability
+      fr: Limitation de responsabilité
+      en: Limitation of liability
     texte:
       fr: "JÖRO Studio s'efforce de maintenir les informations publiées sur ce site à jour et exactes, mais ne peut garantir leur exhaustivité. La société ne saurait être tenue responsable des erreurs, omissions ou résultats obtenus par mauvaise utilisation des informations publiées."
       en: "JÖRO Studio endeavours to keep the information published on this website accurate and up to date, but cannot guarantee that it is complete. The company cannot be held liable for any errors, omissions or results arising from misuse of the information published."
   droit:
     titre:
-      fr: 5. Droit applicable
-      en: 5. Governing law
+      fr: Droit applicable
+      en: Governing law
     texte:
       fr: "Les présentes mentions légales sont soumises au droit français. Tout litige relatif à l'utilisation du site relève de la compétence exclusive des tribunaux français."
       en: "This legal notice is governed by French law. Any dispute relating to the use of this website falls under the exclusive jurisdiction of the French courts."
@@ -268,8 +272,8 @@ privacy:
     en: "Legal information about the publisher and the hosting provider can be found in the <a href=\"/mentions-legales\" class=\"text-taupe underline\">legal notice</a>."
   rgpd:
     titre:
-      fr: 1. Protection des données personnelles (RGPD)
-      en: 1. Personal data protection (GDPR)
+      fr: Protection des données personnelles (RGPD)
+      en: Personal data protection (GDPR)
     p1:
       fr: "Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi Informatique et Libertés, vous disposez des droits suivants concernant vos données personnelles : droit d'accès, de rectification, de suppression, d'opposition et de portabilité."
       en: "In accordance with the General Data Protection Regulation (GDPR) and the French Data Protection Act (loi Informatique et Libertés), you have the following rights regarding your personal data: the right of access, rectification, erasure, objection and portability."
@@ -281,8 +285,8 @@ privacy:
       en: "To exercise your rights or for any question regarding your personal data, please contact us at:"
   cookies:
     titre:
-      fr: 2. Cookies
-      en: 2. Cookies
+      fr: Cookies
+      en: Cookies
     texte:
       fr: "Ce site utilise uniquement des cookies techniques nécessaires à son bon fonctionnement. Aucun cookie publicitaire ou de tracking tiers n'est déposé sans votre consentement explicite. Vous pouvez configurer votre navigateur pour refuser les cookies, sans que cela n'affecte la navigation principale."
       en: "This website only uses technical cookies that are necessary for it to function properly. No advertising or third-party tracking cookies are placed without your explicit consent. You can set your browser to refuse cookies without affecting the main browsing experience."
