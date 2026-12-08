@@ -1,0 +1,121 @@
+# Textes de la page d'accueil (app/page.tsx et ses sections).
+# Format : chaque texte a une version « fr » et une version « en ».
+# Les traductions anglaises ont été rédigées par Claude (déc. 2026) — À FAIRE VALIDER.
+# Si « en » est vide ou absent, le site affiche le français.
+# Textes des missions (cartes du hero) : locales/missions.yml ; typologies des projets : espace « projets.* ».
+
+accueil:
+  hero:
+    # « | » : retour à la ligne sur mobile seulement ; mots entre * en light italic (cf. Hero.tsx).
+    titre_1:
+      fr: "Concevoir|l’expérience"
+      en: "Designing|the experience"
+    titre_2:
+      fr: "des lieux de|demain"
+      en: "of tomorrow’s|places"
+    detail_un:
+      fr: Conseil + Architecture + Travaux
+      en: Advisory + Architecture + Construction
+    detail_deux:
+      fr: Investisseurs et propriétaires
+      en: Investors and owners
+    defiler:
+      fr: Faire défiler
+      en: Scroll
+    ouvrir:
+      fr: Ouvrir
+      en: Open
+
+  intro:
+    label:
+      fr: Qui sommes-nous
+      en: Who we are
+    titre:
+      fr: 'Créé en 2022, JÖRO STUDIO accompagne <br class="bi__br">investisseurs, propriétaires et utilisateurs dans <br class="bi__br">la transformation de leurs actifs immobiliers.'
+      en: 'Founded in 2022, JÖRO STUDIO supports <br class="bi__br">investors, owners and occupiers in <br class="bi__br">the transformation of their real estate assets.'
+    stat_a:
+      fr: "Projets réalisés : bureaux, hôtellerie, résidentiel et lieux hybrides."
+      en: "Completed projects: offices, hospitality, residential and hybrid spaces."
+    stat_b:
+      fr: "Chiffre d’affaires hors taxes 2026,<br>quatre ans après la création du studio."
+      en: "2026 revenue excluding VAT,<br>four years after the studio was founded."
+    stat_c:
+      fr: "Mètres carrés transformés, du bureau<br>de 100 m² au plateau de 5 000 m²."
+      en: "Square metres transformed, from a 100 m²<br>office to a 5,000 m² office floor."
+    texte:
+      fr: "Du conseil à la réalisation, jusqu’au mobilier, notre approche garantit une continuité entre les ambitions du projet et sa réalité."
+      en: "From advisory to delivery, right through to furniture, our approach ensures continuity between a project’s ambitions and its reality."
+    en_savoir_plus:
+      fr: En savoir plus
+      en: Find out more
+    photo_alt:
+      fr: Salle de réunion aménagée par JÖRO STUDIO
+      en: Meeting room fitted out by JÖRO STUDIO
+
+  confiance:
+    surtitre:
+      fr: Ils nous font confiance
+      en: They trust us
+    titre:
+      fr: "Investisseurs, propriétaires\net utilisateurs"
+      en: "Investors, owners\nand occupiers"
+    intro:
+      fr: "Investisseurs, foncières, propriétaires, marchands de biens, preneurs : un conseil approfondi, puis une exécution clé en main pour optimiser la valeur de sortie ou exploiter vos lieux."
+      en: "Investors, property companies, owners, property dealers, tenants: in-depth advice, followed by turnkey delivery to optimise exit value or operate your spaces."
+    investisseurs:
+      fr: Investisseurs
+      en: Investors
+    proprietaires:
+      fr: Propriétaires
+      en: Owners
+    utilisateurs:
+      fr: Utilisateurs
+      en: Occupiers
+
+  projets:
+    titre:
+      fr: Sélection de nos projets
+      en: A selection of our projects
+    tous:
+      fr: Tous les projets
+      en: All projects
+    usages:
+      fr: Bureaux, événementiel, hôtellerie, résidentiel ou lieux hybrides
+      en: Offices, events, hospitality, residential or hybrid spaces
+
+  groupe:
+    label:
+      fr: Le groupe Asgard
+      en: The Asgard group
+    titre:
+      fr: Un seul interlocuteur
+      en: A single point of contact
+    photo_alt:
+      fr: L’équipe JÖRO Studio sur le chantier des Tournelles
+      en: The JÖRO Studio team on the Tournelles worksite
+    asgard_group:
+      fr: "Société mère, ASGARD GROUP réunit en interne toute la chaîne de valeur, de l’investissement à l’exploitation."
+      en: "As the parent company, ASGARD GROUP brings the entire value chain in-house, from investment to operation."
+    joro_studio:
+      fr: "Conseil, pilotage de projets, maîtrise d’œuvre, contractant général, mobilier et FF&E."
+      en: "Advisory, project management, design & construction management, general contracting, furniture and FF&E."
+    asgard_reim:
+      fr: "Investissement, acquisition, cession — Asset et property management."
+      en: "Investment, acquisition, disposal — asset and property management."
+    joro:
+      fr: "Exploitation : plateforme de services immobiliers."
+      en: "Operations: real estate services platform."
+    atelier_vidar:
+      fr: Conception et agencements sur-mesure.
+      en: Design and bespoke fit-outs.
+
+  actualites:
+    titre:
+      fr: Dernières actualités
+      en: Latest news
+    toutes:
+      fr: Toutes les actualités
+      en: All news
+    nouvel_onglet:
+      fr: (nouvel onglet)
+      en: (new tab)

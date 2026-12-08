@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { gsap } from "@/lib/gsap";
+import T from "@/components/i18n/T";
+import { useT } from "@/lib/i18n/useT";
 
 // Intro « À propos » (essai maquette déc. 2026) : libellé + filet, grande phrase, puis grille de chiffres en damier,
 // case texte sombre avec « En savoir plus » et photo.
@@ -32,6 +34,7 @@ const ARROW = (
 
 export default function Intro() {
   const ref = useRef<HTMLElement>(null);
+  const t = useT();
 
   useEffect(() => {
     const el = ref.current;
@@ -59,24 +62,17 @@ export default function Intro() {
 
   return (
     <section ref={ref} data-navbar-theme="light" className="bi">
-      <p className="bi__label">Qui sommes-nous</p>
+      <p className="bi__label"><T k="accueil.intro.label" /></p>
       {/* 3 lignes imposées sur ordinateur (maquette) ; retour à la ligne libre en dessous de 992 px. */}
       <h2 className="bi__title">
-        Créé en 2022, JÖRO STUDIO accompagne <br className="bi__br" />
-        investisseurs, propriétaires et utilisateurs dans <br className="bi__br" />
-        la transformation de leurs actifs immobiliers.
+        <T k="accueil.intro.titre" />
       </h2>
       <div className="bi__grid">
         {STATS.map((s) => (
           <div key={s.key} className={`bi__cell bi__stat bi__stat--${s.key}`}>
             <p className="bi__statLabel">
-              {/* « \n » dans un libellé = retour à la ligne voulu. */}
-              {s.label.split("\n").map((line, i) => (
-                <span key={i}>
-                  {i > 0 && <br />}
-                  {line}
-                </span>
-              ))}
+              {/* « \n » dans un libellé = retour à la ligne voulu (dans locales/accueil.yml : <br>). */}
+              <T k={`accueil.intro.stat_${s.key}`} fallback={s.label.replace(/\n/g, "<br>")} />
             </p>
             {/* <div> et non <p> : la règle globale « p, li { font-size: 14px } » sur mobile écrasait la taille. */}
             <div className="bi__statValue">
@@ -88,9 +84,9 @@ export default function Intro() {
           </div>
         ))}
         <div className="bi__cell bi__dark">
-          <p className="bi__text">{TEXT}</p>
+          <p className="bi__text"><T k="accueil.intro.texte" fallback={TEXT} /></p>
           <Link href="/a-propos" className="intro-link">
-            <span className="intro-link__t">En savoir plus</span>
+            <span className="intro-link__t"><T k="accueil.intro.en_savoir_plus" /></span>
             <span className="intro-link__a" aria-hidden="true">
               {ARROW}
               {ARROW}
@@ -100,7 +96,7 @@ export default function Intro() {
         <figure className="bi__cell bi__photo">
           <Image
             src="/images/actualites/pin-30-marceau.webp"
-            alt="Salle de réunion aménagée par JÖRO STUDIO"
+            alt={t("accueil.intro.photo_alt", "Salle de réunion aménagée par JÖRO STUDIO")}
             fill
             sizes="(min-width: 992px) 25vw, 100vw"
             style={{ objectFit: "cover" }}

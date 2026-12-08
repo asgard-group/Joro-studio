@@ -1076,3 +1076,6 @@ html.js .rf .headerMarkets__label,html.js .rf .headerMarkets__subtitle,html.js .
 .rf.ctf .ctf__arrow svg{width:11px;height:11px;transform:rotate(45deg)}
 .rf.ctf .ctf__mail:hover{color:var(--grey)}
 .rf.ctf .ctf__sep{border-top-color:var(--slate)}
+/* Case « communications » du formulaire Contact (consentement RGPD, déc. 2026) : même style que les boutons radio. */
+.rf.ctf .ctf__check{font-size:16px;align-items:flex-start;min-height:0}
+.rf.ctf .ctf__check input{flex:none;margin-top:1px}

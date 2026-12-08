@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import T from "@/components/i18n/T";
+import { useT } from "@/lib/i18n/useT";
 
 // Section « Conseil 360° » (accueil, test déc. 2026) : présente la chaîne de valeur d'Asgard Group (plaquette V5, p. 4).
 // Mise en page d'après la référence « Why choose us » : en-tête (libellé, titre, chapô), grande photo à gauche,
@@ -30,21 +32,31 @@ export const items: { title: string; lines: string[]; extra?: string }[] = [
   { title: "Atelier Vidar", lines: ["Conception et agencements sur-mesure."] },
 ];
 
+// Clés de traduction des textes (locales/accueil.yml, accueil.groupe.*) ; les noms des sociétés ne se traduisent pas.
+const ids: Record<string, string> = {
+  "Asgard Group": "asgard_group",
+  "Jöro Studio": "joro_studio",
+  "Asgard REIM": "asgard_reim",
+  "Jöro": "joro",
+  "Atelier Vidar": "atelier_vidar",
+};
+
 export default function AboutAccordion() {
   const [open, setOpen] = useState(0); // Asgard Group ouvert par défaut
+  const t = useT();
 
   return (
     <section data-navbar-theme="light" className="aac">
       <div className="aac__inner">
         {/* div et non p : sur mobile, une règle globale force tous les p à 14 px. */}
-        <div className="secLabel">Le groupe Asgard</div>
-        <h2 className="secTitle">Un seul interlocuteur</h2>
+        <div className="secLabel"><T k="accueil.groupe.label" /></div>
+        <h2 className="secTitle"><T k="accueil.groupe.titre" /></h2>
 
         <div className="aac__grid">
           {/* Photo d'équipe posée ; au survol, la version qui rit apparaît en fondu (« 26-04-Joro Asgard Tournelles1074-V1 »
               et « …1082-V1 », réduites à 2000 px en webp). */}
           <div className="aac__photo">
-            <Image src="/images/equipe/equipe-tournelles-pose.webp" alt="L’équipe JÖRO Studio sur le chantier des Tournelles" fill sizes="(min-width: 992px) 55vw, 100vw" className="object-cover" />
+            <Image src="/images/equipe/equipe-tournelles-pose.webp" alt={t("accueil.groupe.photo_alt", "L’équipe JÖRO Studio sur le chantier des Tournelles")} fill sizes="(min-width: 992px) 55vw, 100vw" className="object-cover" />
             <Image src="/images/equipe/equipe-tournelles-rires.webp" alt="" aria-hidden="true" fill sizes="(min-width: 992px) 55vw, 100vw" loading="eager" className="object-cover aac__photoHover" />
           </div>
 
@@ -70,8 +82,8 @@ export default function AboutAccordion() {
                       <div className="aac__panelInner">
                         <div className="aac__body">
                           <div>
-                            {it.lines.map((l) => (
-                              <div key={l}>{l}</div>
+                            {it.lines.map((l, j) => (
+                              <div key={l}>{ids[it.title] ? <T k={`accueil.groupe.${ids[it.title]}${j ? `_${j + 1}` : ""}`} fallback={l} /> : l}</div>
                             ))}
                           </div>
                           {it.extra && <div className="aac__extra">{it.extra}</div>}

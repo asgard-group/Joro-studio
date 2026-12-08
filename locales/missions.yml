@@ -1,0 +1,425 @@
+# Textes des missions : data/missions.ts (missions, processPhases, valueWays) et pages /nos-missions/[slug].
+# Clés : missions.<slug>.<champ> (champ = nom du champ dans data/missions.ts ; listes : .<index>, à partir de 0).
+# Format : chaque texte a une version « fr » (copie exacte de data/missions.ts) et une version « en ».
+# Les traductions anglaises ont été rédigées par Claude (déc. 2026) — À FAIRE VALIDER.
+# Listes « bullets » / « deliverables » : en français « Intitulé : Description » ; en anglais « Title: Description »
+# (ScrollCards sépare l'intitulé au premier « : » ou « : »).
+
+missions:
+  # Textes propres à la page mission (hors data/missions.ts).
+  page:
+    nosMissions:
+      fr: "Nos missions"
+      en: "Our services"
+    livrables:
+      fr: "Livrables"
+      en: "Deliverables"
+    processTitle:
+      fr: "Notre processus, de l’audit à la mise en exploitation : quatre phases, un livrable à chaque étape."
+      en: "Our process, from audit to operation: four phases, a deliverable at every stage."
+    livrableTag:
+      fr: "[ Livrable ]"
+      en: "[ Deliverable ]"
+
+  conseil:
+    detail:
+      missionsTagline:
+        fr: "Étudier avant de concevoir"
+        en: "Study before designing"
+      missionsTitle:
+        fr: "Nos missions de conseil\net de pilotage"
+        en: "Our advisory and\nproject management services"
+      deliverablesTagline:
+        fr: "Du premier audit à la mise en exploitation"
+        en: "From the first audit to operation"
+      deliverablesTitle:
+        fr: "Ce que nous vous remettons"
+        en: "What we deliver to you"
+      intro:
+        fr: "Du premier audit à la mise en exploitation, nous accompagnons investisseurs, propriétaires et utilisateurs là où se décide la valeur d’un actif. Nos missions sont mobilisables séparément ou en continuité, avec un interlocuteur unique et des livrables remis à chaque étape."
+        en: "From the first audit to operation, we support investors, owners and occupiers where the value of an asset is decided. Our services can be engaged separately or in continuity, with a single point of contact and deliverables handed over at every stage."
+    title:
+      fr: "Conseil & pilotage de projet"
+      en: "Advisory & project management"
+    lead:
+      fr: "Intervenir en amont, là où se décide la valeur d’un actif, puis représenter le maître d’ouvrage et sécuriser chaque étape."
+      en: "Stepping in early, where the value of an asset is decided, then representing the client and securing every stage."
+    bullets:
+      "0":
+        fr: "Due diligence technique : À l’acquisition ou à la cession, nous analysons l’actif là où se prennent les décisions qui engagent sa valeur."
+        en: "Technical due diligence: On acquisition or disposal, we analyse the asset where the decisions that determine its value are made."
+      "1":
+        fr: "Audit de l’existant : Audit technique et réglementaire : état des lieux, structure, CVC, accessibilité et incendie."
+        en: "Existing building audit: Technical and regulatory audit: condition survey, structure, HVAC, accessibility and fire safety."
+      "2":
+        fr: "Faisabilité : Étude capacitaire, vues 3D et budget par ratios : des scénarios chiffrés, confrontés au business plan."
+        en: "Feasibility: Capacity study, 3D views and ratio-based budget: costed scenarios, tested against the business plan."
+      "3":
+        fr: "Stratégie workplace : Diagnostic RSE, décret tertiaire et taxonomie européenne : la conformité de l’actif, dès l’amont."
+        en: "Workplace strategy: CSR assessment, French tertiary decree and EU taxonomy: the asset’s compliance, from the outset."
+      "4":
+        fr: "Pilotage de projet : Nous représentons le maître d’ouvrage : planning, budget, reporting et interfaces preneur / bailleur."
+        en: "Project management: We represent the client: schedule, budget, reporting and tenant / landlord interfaces."
+      "5":
+        fr: "Préparation à l’exploitation : État des lieux, inventaire et contrats de maintenance, pour préparer la mise en exploitation du lieu."
+        en: "Operational readiness: Condition survey, inventory and maintenance contracts, to prepare the space for operation."
+    deliverables:
+      "0":
+        fr: "En amont : Audit, faisabilité, scénarios chiffrés et programme."
+        en: "Upstream: Audit, feasibility, costed scenarios and brief."
+      "1":
+        fr: "Pilotage : Reporting, aide à la décision et dossiers techniques."
+        en: "Project management: Reporting, decision support and technical files."
+    deliverablesText:
+      fr: "Audit, faisabilité, scénarios chiffrés et programme en amont, puis reporting et dossiers techniques."
+      en: "Audit, feasibility, costed scenarios and brief upstream, then reporting and technical files."
+    homeTitle:
+      fr: "Conseil & Pilotage"
+      en: "Advisory & Project Management"
+    homeTags:
+      fr: "Audit • Faisabilité • Management de projet"
+      en: "Audit • Feasibility • Project management"
+    homeText:
+      fr: "Due diligence technique à l’acquisition ou à la cession, audit technique et réglementaire de l’existant, faisabilité et scénarios d’usage chiffrés : nous étudions avant de concevoir, pour éclairer vos décisions et les confronter au business plan. Nous représentons ensuite le maître d’ouvrage : planning, budget, reporting et interfaces preneur / bailleur, jusqu’à la préparation à l’exploitation. Un actif se valorise quand ses dimensions financière, technique et opérationnelle sont pensées ensemble : c’est le sens de notre accompagnement, au sein du groupe ASGARD."
+      en: "Technical due diligence on acquisition or disposal, technical and regulatory audit of the existing building, feasibility and costed use scenarios: we study before we design, to inform your decisions and test them against the business plan. We then represent the client: schedule, budget, reporting and tenant / landlord interfaces, through to operational readiness. An asset gains value when its financial, technical and operational dimensions are considered together: that is the purpose of our support, within the ASGARD group."
+    intro:
+      label:
+        fr: "Éclairer les décisions qui engagent la valeur d’un actif"
+        en: "Informing the decisions that determine an asset’s value"
+      lead:
+        fr: "Intervenir en amont, là où se prennent les décisions qui engagent la valeur d’un actif, puis représenter le maître d’ouvrage et sécuriser chaque étape, du premier audit à la mise en exploitation."
+        en: "Stepping in early, where the decisions that determine an asset’s value are made, then representing the client and securing every stage, from the first audit to operation."
+    sigles:
+      fr: "Audit · TDD · Faisabilité · AMO · Management de projet"
+      en: "Audit · TDD · Feasibility · Owner’s representative · Project management"
+
+  maitrise-oeuvre:
+    detail:
+      missionsTagline:
+        fr: "Architecture intérieure · Design · Direction de travaux"
+        en: "Interior architecture · Design · Construction management"
+      missionsTitle:
+        fr: "Nos missions de maîtrise d’œuvre"
+        en: "Our design & construction management services"
+      deliverablesTagline:
+        fr: "Tenir ce qui a été promis"
+        en: "Delivering on what was promised"
+      deliverablesTitle:
+        fr: "Ce que nous vous remettons"
+        en: "What we deliver to you"
+      intro:
+        fr: "De l’esquisse à la réception, nous concevons des lieux pensés pour être exploités, puis tenons ce qui a été promis sur le chantier. Nos missions sont mobilisables séparément ou en continuité, avec un directeur de projet identifié et des livrables remis à chaque étape."
+        en: "From sketch design to handover, we design spaces conceived to be operated, then deliver on what was promised on the worksite. Our services can be engaged separately or in continuity, with a dedicated project director and deliverables handed over at every stage."
+    title:
+      fr: "Maîtrise d’œuvre conception & exécution"
+      en: "Design & construction management"
+    lead:
+      fr: "Donner une identité aux lieux, traduire les usages en espaces, puis tenir ce qui a été promis : délais, budget, qualité."
+      en: "Giving spaces an identity, translating uses into spaces, then delivering on what was promised: time, budget, quality."
+    bullets:
+      "0":
+        fr: "Conception : Programmation, space planning, esquisse, APS et APD : nous traduisons les usages en espaces."
+        en: "Design: Briefing, space planning, sketch, preliminary and detailed design: we translate uses into spaces."
+      "1":
+        fr: "FF&E et mobilier : Mobilier made in France ou Europe, réemploi et sur-mesure, avec des artisans locaux."
+        en: "FF&E and furniture: Furniture made in France or Europe, reuse and bespoke pieces, with local craftspeople."
+      "2":
+        fr: "Consultation : Achats à livre ouvert et suivi budgétaire, pour une maîtrise totale du budget."
+        en: "Tendering: Open-book procurement and budget monitoring, for full control of the budget."
+      "3":
+        fr: "Exécution : Direction de l’exécution des travaux et OPC, avec un directeur de projet identifié et un suivi chaque semaine."
+        en: "Construction: Works supervision and scheduling & coordination, with a dedicated project director and weekly monitoring."
+      "4":
+        fr: "Réception : Réception, levée des réserves et garantie de parfait achèvement : tenir délais, budget et qualité."
+        en: "Handover: Handover, snagging and one-year defects warranty: delivering on time, budget and quality."
+    deliverables:
+      "0":
+        fr: "Conception : Dossiers APS et APD."
+        en: "Design: Preliminary and detailed design packages."
+      "1":
+        fr: "Consultation : DCE et achats à livre ouvert."
+        en: "Tendering: Tender documents and open-book procurement."
+      "2":
+        fr: "Réception : DOE remis en fin de chantier."
+        en: "Handover: As-built documentation handed over at the end of the works."
+    deliverablesText:
+      fr: "Dossiers APS et APD, DCE pour des achats à livre ouvert, puis DOE remis en fin de chantier."
+      en: "Preliminary and detailed design packages, tender documents for open-book procurement, then as-built documentation handed over at the end of the works."
+    homeTitle:
+      fr: "Maîtrise D’œuvre"
+      en: "Design & Construction Management"
+    homeTags:
+      fr: "Architecture intérieure • Direction de travaux • Réception"
+      en: "Interior architecture • Construction management • Handover"
+    homeText:
+      fr: "De la programmation et du space planning à l’esquisse, l’APS et l’APD, chaque décision de conception part de ceux qui vivront les lieux. Nous consultons les entreprises et gérons les achats à livre ouvert, avec une maîtrise totale du budget. Sur le chantier, un directeur de projet identifié assure la direction de l’exécution des travaux et l’OPC, avec un suivi chaque semaine ; aucun travail supplémentaire n’est engagé sans validation écrite. Nous menons le projet jusqu’à la réception, la levée des réserves et la garantie de parfait achèvement."
+      en: "From briefing and space planning to sketch, preliminary and detailed design, every design decision starts from the people who will use the space. We tender to contractors and manage open-book procurement, with full control of the budget. On the worksite, a dedicated project director handles works supervision and scheduling & coordination, with weekly monitoring; no additional work is undertaken without written approval. We see the project through to handover, snagging and the one-year defects warranty."
+    intro:
+      label:
+        fr: "Des lieux pensés pour ceux qui les vivront"
+        en: "Spaces designed for the people who will use them"
+      lead:
+        fr: "Donner une identité aux lieux et traduire les usages en espaces, puis tenir ce qui a été promis : délais, budget, qualité. Les décisions prises en amont sont celles que nous savons tenir sur le chantier, puis dans l’exploitation."
+        en: "Giving spaces an identity and translating uses into spaces, then delivering on what was promised: time, budget, quality. The decisions made upstream are the ones we know how to uphold on the worksite, and then in operation."
+    sigles:
+      fr: "ESQ · APS · APD · FF&E · DET · AOR"
+      en: "Sketch · Preliminary design · Detailed design · FF&E · Works supervision · Handover"
+
+  contractant-general:
+    detail:
+      missionsTagline:
+        fr: "Un contrat unique, prix et délais engagés"
+        en: "A single contract, guaranteed price and timeline"
+      missionsTitle:
+        fr: "Nos missions de contractant général"
+        en: "Our general contracting services"
+      deliverablesTagline:
+        fr: "Un interlocuteur unique"
+        en: "A single point of contact"
+      deliverablesTitle:
+        fr: "Ce que nous vous remettons"
+        en: "What we deliver to you"
+      intro:
+        fr: "Un seul contrat, un seul interlocuteur : conception, travaux et FF&E sont réunis, avec des prix et des délais engagés. Voici ce que recouvre notre mission de contractant général, et ce que nous vous remettons jusqu’à la livraison clés en main."
+        en: "One contract, one point of contact: design, construction and FF&E are brought together, with guaranteed prices and timelines. Here is what our general contracting service covers, and what we deliver to you through to turnkey handover."
+    title:
+      fr: "Contractant général"
+      en: "General contracting"
+    lead:
+      fr: "Un interlocuteur unique, de la conception à la livraison clés en main."
+      en: "A single point of contact, from design to turnkey handover."
+    bullets:
+      "0":
+        fr: "Un seul contrat : Conception et réalisation réunies dans un contrat unique, de la conception jusqu’au FF&E."
+        en: "One contract: Design and construction brought together in a single contract, from design through to FF&E."
+      "1":
+        fr: "Engagement : Prix et délais engagés, sur le budget, le planning et le niveau de prestation."
+        en: "Commitment: Guaranteed price and timeline, covering budget, schedule and level of specification."
+      "2":
+        fr: "Pilotage : Entreprises et achats, mobilier et équipements compris. Aucun avenant sans validation écrite du client."
+        en: "Management: Contractors and procurement, furniture and equipment included. No variation without the client’s written approval."
+      "3":
+        fr: "Livraison clés en main : Réception et levée des réserves, avec un interlocuteur unique jusqu’à l’exploitation."
+        en: "Turnkey handover: Handover and snagging, with a single point of contact through to operation."
+    deliverables:
+      "0":
+        fr: "Engagements : Budget, programme et planning."
+        en: "Commitments: Budget, brief and schedule."
+      "1":
+        fr: "Livraison : Clé en main, mobilier compris."
+        en: "Handover: Turnkey, furniture included."
+    deliverablesText:
+      fr: "Un budget, un programme et un planning engagés, pour un projet livré clé en main, mobilier compris."
+      en: "A guaranteed budget, brief and schedule, for a project delivered turnkey, furniture included."
+    homeTitle:
+      fr: "Contractant Général"
+      en: "General Contracting"
+    homeTags:
+      fr: "Conception • Travaux • Livraison"
+      en: "Design • Construction • Handover"
+    homeText:
+      fr: "Conception et réalisation sont réunies dans un seul contrat, avec un engagement sur le budget, le planning et le niveau de prestation. Nous pilotons les entreprises et les achats, mobilier et équipements compris, avec un directeur de projet identifié et un suivi chaque semaine. Aucun avenant n’est engagé sans validation écrite du client. De la première esquisse à la livraison clés en main, la continuité est notre différence : les décisions prises en amont sont celles que nous savons tenir sur le chantier, puis dans l’exploitation."
+      en: "Design and construction are brought together in a single contract, with a commitment on budget, schedule and level of specification. We manage contractors and procurement, furniture and equipment included, with a dedicated project director and weekly monitoring. No variation is undertaken without the client’s written approval. From the first sketch to turnkey handover, continuity is what sets us apart: the decisions made upstream are the ones we know how to uphold on the worksite, and then in operation."
+    intro:
+      label:
+        fr: "Un seul contrat, de la conception à la livraison"
+        en: "One contract, from design to handover"
+      lead:
+        fr: "Un interlocuteur unique et un contrat unique, prix et délais engagés, de la conception jusqu’au FF&E : nous pilotons les entreprises et les achats jusqu’à la livraison clés en main."
+        en: "A single point of contact and a single contract, with guaranteed price and timeline, from design through to FF&E: we manage contractors and procurement through to turnkey handover."
+    sigles:
+      fr: "Conception · Travaux · FF&E · Livraison"
+      en: "Design · Construction · FF&E · Handover"
+
+  mobilier:
+    detail:
+      missionsTagline:
+        fr: "Conception · Budget · Installation"
+        en: "Design · Budget · Installation"
+      missionsTitle:
+        fr: "Nos missions mobilier et FF&E"
+        en: "Our furniture and FF&E services"
+      deliverablesTagline:
+        fr: "Le savoir-faire artisanal"
+        en: "Craftsmanship"
+      deliverablesTitle:
+        fr: "Ce que nous vous remettons"
+        en: "What we deliver to you"
+      intro:
+        fr: "Intégré dès l’amont, le mobilier est arbitré globalement : esthétique, usages, budget, délais, RSE. Une mission flexible, de quelques jours à la mission complète, de la prescription à l’installation."
+        en: "Integrated from the outset, furniture is decided as a whole: aesthetics, uses, budget, timelines, CSR. A flexible engagement, from a few days to a full assignment, from specification to installation."
+    title:
+      fr: "Mobilier et FF&E"
+      en: "Furniture and FF&E"
+    lead:
+      fr: "Prolonger le concept architectural par le mobilier, de la sélection à l’installation, avec la même exigence que le reste du projet."
+      en: "Extending the architectural concept through furniture, from selection to installation, with the same high standards as the rest of the project."
+    bullets:
+      "0":
+        fr: "Conception : Recherche, storytelling, faisabilité et prescription mobilier, dans la continuité du concept architectural."
+        en: "Design: Research, storytelling, feasibility and furniture specification, in continuity with the architectural concept."
+      "1":
+        fr: "Budget : Offre à coûts optimisés, budget et monitoring à chaque phase du projet."
+        en: "Budget: Cost-optimised proposal, budget and monitoring at every phase of the project."
+      "2":
+        fr: "Consultations : Consultation des fournisseurs, analyse des offres et achats à livre ouvert."
+        en: "Tendering: Supplier tendering, bid analysis and open-book procurement."
+      "3":
+        fr: "Exécution : Coordination, suivi des commandes et de l’installation, puis service après-vente."
+        en: "Delivery: Coordination, monitoring of orders and installation, then after-sales service."
+    deliverables:
+      "0":
+        fr: "Conception : Cahier de prescription."
+        en: "Design: Specification book."
+      "1":
+        fr: "Budget : Budget FF&E suivi à chaque phase."
+        en: "Budget: FF&E budget monitored at every phase."
+      "2":
+        fr: "Consultations : Analyse des offres fournisseurs."
+        en: "Tendering: Analysis of supplier bids."
+      "3":
+        fr: "Exécution : Planning de livraison et d’installation."
+        en: "Delivery: Delivery and installation schedule."
+    deliverablesText:
+      fr: "Cahier de prescription, budget FF&E suivi, analyse des offres, planning de livraison et d’installation."
+      en: "Specification book, monitored FF&E budget, bid analysis, delivery and installation schedule."
+    homeTitle:
+      fr: "Mobilier & FF&E"
+      en: "Furniture & FF&E"
+    homeTags:
+      fr: "Conception • Budget • Installation"
+      en: "Design • Budget • Installation"
+    homeText:
+      fr: "De la recherche et du storytelling à la prescription, nous concevons le mobilier dans la continuité du projet architectural. Nous construisons une offre à coûts optimisés et suivons le budget à chaque phase, consultons les fournisseurs, analysons les offres et gérons les achats à livre ouvert. Mobilier made in France ou Europe, réemploi, sur-mesure, artisans locaux : chaque choix est arbitré entre esthétique, usages, budget, délais et RSE. Une mission flexible, de quelques jours à la mission complète, jusqu’à la coordination de l’installation et au SAV."
+      en: "From research and storytelling to specification, we design furniture in continuity with the architectural project. We build a cost-optimised proposal and monitor the budget at every phase, tender to suppliers, analyse bids and manage open-book procurement. Furniture made in France or Europe, reuse, bespoke pieces, local craftspeople: every choice is weighed between aesthetics, uses, budget, timelines and CSR. A flexible engagement, from a few days to a full assignment, through to installation coordination and after-sales service."
+    intro:
+      label:
+        fr: "Le mobilier, dans la continuité du projet"
+        en: "Furniture, in continuity with the project"
+      lead:
+        fr: "Prolonger le concept architectural par le mobilier, de la sélection à l’installation, avec la même exigence que le reste du projet. Intégré dès l’amont, le mobilier est arbitré globalement."
+        en: "Extending the architectural concept through furniture, from selection to installation, with the same high standards as the rest of the project. Integrated from the outset, furniture is decided as a whole."
+    sigles:
+      fr: "Prescription · Budget · Achats · Installation"
+      en: "Specification · Budget · Procurement · Installation"
+
+  # processPhases (data/missions.ts) : « Notre processus » de la page Conseil (ProcessStack).
+  processPhases:
+    "0":
+      label:
+        fr: "Phase 1"
+        en: "Phase 1"
+      title:
+        fr: "Audit technique"
+        en: "Technical audit"
+      text:
+        fr: "État des lieux, structure, CVC, accessibilité, incendie."
+        en: "Condition survey, structure, HVAC, accessibility, fire safety."
+      deliverable:
+        fr: "Rapport\nd’audit"
+        en: "Audit\nreport"
+    "1":
+      label:
+        fr: "Phase 2"
+        en: "Phase 2"
+      title:
+        fr: "Programme"
+        en: "Brief"
+      text:
+        fr: "Besoins, usages, effectifs, typologies d’espaces."
+        en: "Needs, uses, headcount, space types."
+      deliverable:
+        fr: "Programme\nfonctionnel"
+        en: "Functional\nbrief"
+    "2":
+      label:
+        fr: "Phase 3"
+        en: "Phase 3"
+      title:
+        fr: "Faisabilité"
+        en: "Feasibility"
+      text:
+        fr: "Plans, vues 3D, étude capacitaire, budget travaux par ratios."
+        en: "Plans, 3D views, capacity study, ratio-based works budget."
+      deliverable:
+        fr: "Dossier de\nfaisabilité"
+        en: "Feasibility\nreport"
+    "3":
+      label:
+        fr: "Phase 4"
+        en: "Phase 4"
+      title:
+        fr: "Réalisation"
+        en: "Delivery"
+      text:
+        fr: "Conception, travaux, réception, exploitation."
+        en: "Design, construction, handover, operation."
+      deliverable:
+        fr: "Dossier des ouvrages\nexécutés"
+        en: "As-built\ndocumentation"
+
+  # valueWays (data/missions.ts) : « Quatre façons de créer de la valeur », page À propos (texte des cartes
+  # « Intitulé : Description » assemblé par la page À propos).
+  valueWays:
+    "0":
+      title:
+        fr: "Décider"
+        en: "Decide"
+      text:
+        fr: "Due diligence, audit, scénarios d’usage chiffrés, confrontés au business plan."
+        en: "Due diligence, audit, costed use scenarios, tested against the business plan."
+    "1":
+      title:
+        fr: "Transformer"
+        en: "Transform"
+      text:
+        fr: "Conception, travaux et FF&E, en maîtrise d’œuvre ou en contractant général."
+        en: "Design, construction and FF&E, as design & construction manager or as general contractor."
+    "2":
+      title:
+        fr: "Attendre"
+        en: "Wait"
+      text:
+        fr: "Occupation temporaire pour les actifs en attente de travaux ou d’autorisations."
+        en: "Temporary occupation for assets awaiting works or permits."
+    "3":
+      title:
+        fr: "Déléguer"
+        en: "Delegate"
+      text:
+        fr: "Contrat de management : vous gardez l’actif, JÖRO le transforme et l’exploite."
+        en: "Management contract: you keep the asset, JÖRO transforms and operates it."
+
+  # EightSteps (page À propos) : « De la recherche de locaux à leur gestion au quotidien ».
+  eightSteps:
+    eyebrow:
+      fr: "Nos services"
+      en: "Our services"
+    title:
+      fr: "De la recherche de locaux à <br />leur gestion au quotidien"
+      en: "From finding premises to <br />managing them day to day"
+    steps:
+      "0":
+        fr: "Sourcing"
+        en: "Sourcing"
+      "1":
+        fr: "Conseil à l’acquisition ou à la prise à bail de vos locaux"
+        en: "Advice on acquiring or leasing your premises"
+      "2":
+        fr: "Conception architecturale"
+        en: "Architectural design"
+      "3":
+        fr: "Suivi des travaux"
+        en: "Construction monitoring"
+      "4":
+        fr: "Aménagements"
+        en: "Fit-out"
+      "5":
+        fr: "Conformité"
+        en: "Compliance"
+      "6":
+        fr: "Gestion des locaux"
+        en: "Premises management"
+      "7":
+        fr: "Suivi financier et administratif"
+        en: "Financial and administrative monitoring"

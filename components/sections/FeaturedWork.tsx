@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { makeSticky, observeImageAnimate } from "@/lib/reveal";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
+import T from "@/components/i18n/T";
 import { realisationsProjects, type RealisationProject } from "@/data/realisationsProjects";
 
 
@@ -26,7 +27,15 @@ const ARROW = (
 // ronde (comme .layoutFive de « Projets à la une ») ; sur mobile, légende sous la photo.
 function Card({ project, large, overlay }: { project: RealisationProject; large?: boolean; overlay?: boolean }) {
   // Légende (déc. 2026) : nom seul en noir (précision « Bureaux, Events… » retirée), puis « lieu · typologie » en gris dessous.
-  const caption = [project.location, project.tagLeft].filter(Boolean).join(" · ");
+  // Bilingue : lieu (nom propre) tel quel, typologie traduite (clé projets.<id>.tagLeft, locales du groupe Réalisations).
+  const caption = (
+    <>
+      {project.location}
+      {project.location && project.tagLeft && " · "}
+      {project.tagLeft && <T k={`projets.${project.id}.tagLeft`} fallback={project.tagLeft} />}
+    </>
+  );
+  const hasCaption = Boolean(project.location || project.tagLeft);
   return (
     <Link href="/realisations" className={`bp__card${overlay ? " bp__card--overlay" : ""}`} data-large={large ? "" : undefined}>
       <span className="bp__wrap" data-imageanimate>
@@ -46,7 +55,7 @@ function Card({ project, large, overlay }: { project: RealisationProject; large?
           </span>
         )}
         <span className="bp__title">{project.title}</span>
-        {caption && <span className="bp__loc">{caption}</span>}
+        {hasCaption && <span className="bp__loc">{caption}</span>}
       </span>
     </Link>
   );
@@ -78,10 +87,10 @@ export default function FeaturedWork() {
       <div className="bp__header">
         <div className="bp__headerTitle">
           {/* Label « Réalisations » retiré (déc. 2026). */}
-          <h2 className="secTitle">Sélection de nos projets</h2>
+          <h2 className="secTitle"><T k="accueil.projets.titre" /></h2>
         </div>
         <Link href="/realisations" className="intro-link bp__all">
-          <span className="intro-link__t">Tous les projets</span>
+          <span className="intro-link__t"><T k="accueil.projets.tous" /></span>
           <span className="intro-link__a" aria-hidden="true">
             <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1">
               <path d="M1 6h10M7 2l4 4-4 4" />
@@ -93,7 +102,7 @@ export default function FeaturedWork() {
         </Link>
         {/* Phrase des usages (déc. 2026), texte simple sans lien, à la place des filtres « Nos projets phares · Bureaux² · … »
             (voir l'historique git). */}
-        <p className="bp__filter bp__usages">Bureaux, événementiel, hôtellerie, résidentiel ou lieux hybrides</p>
+        <p className="bp__filter bp__usages"><T k="accueil.projets.usages" /></p>
       </div>
 
       <div className="bp__layout">

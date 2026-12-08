@@ -8,6 +8,7 @@ import LogoCards from "@/components/sections/LogoCards";
 import FeaturedWork from "@/components/sections/FeaturedWork";
 import AboutAccordion from "@/components/sections/AboutAccordion";
 import News from "@/components/sections/News";
+import T from "@/components/i18n/T";
 
 export const metadata: Metadata = buildMetadata({
   title: "JÖRO Studio — Conseil, Architecture & Travaux",
@@ -24,6 +25,7 @@ const heroCards: HeroCard[] = missions.map((m, i) => ({
   ...missionColors[i],
   slot: `Photo ${m.homeTitle}`,
   image: m.image,
+  i18n: `missions.${m.slug}`,
 }));
 
 export default function HomePage() {
@@ -32,11 +34,12 @@ export default function HomePage() {
       {/* Hero + missions : hero épinglé, cartes des missions en défilement horizontal (cf. Hero.tsx) */}
       <Hero
         headingLines={homeHeroStrings.headingLines}
+        headingKeys={["accueil.hero.titre_1", "accueil.hero.titre_2"]}
         image="/images/hero.webp"
         video="/videos/hero-web.webm"
-        detailOne={homeHeroStrings.detailOne}
-        detailTwo={homeHeroStrings.detailTwo}
-        scrollLabel={homeHeroStrings.scroll}
+        detailOne={<T k="accueil.hero.detail_un" fallback={homeHeroStrings.detailOne} />}
+        detailTwo={<T k="accueil.hero.detail_deux" fallback={homeHeroStrings.detailTwo} />}
+        scrollLabel={<T k="accueil.hero.defiler" fallback={homeHeroStrings.scroll} />}
         cards={heroCards}
       />
 

@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { missions } from "@/data/missions";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
+import T from "@/components/i18n/T";
 
 // Bloc de fin de l'accueil : bandeau photo plein écran avec deux menus (d'après le bandeau « Our Focus / Explore our »
 // de la référence), avec le traitement des textes du menu ouvert : petits labels au-dessus des listes, liens en grand
@@ -15,7 +16,9 @@ import { useIsDesktop } from "@/hooks/useIsDesktop";
 // dézoom 1,1 → 1 (mêmes animations que le menu) ; les couches recouvertes sont retirées une fois le balayage terminé.
 
 interface Item {
+  /** Clé de traduction (locales/commun.yml) ; `fallback` : texte affiché si la clé manque. */
   label: string;
+  fallback?: string;
   href: string;
   image: string;
 }
@@ -32,18 +35,21 @@ const missionImages: Record<string, string> = {
   "contractant-general": "/images/missions-contractant.webp",
   mobilier: "/images/missions-mobilier.webp",
 };
+// Titres des missions : mêmes libellés que le menu (clés « menu » de locales/commun.yml).
+const missionKey: Record<string, string> = { conseil: "menu.conseil", "maitrise-oeuvre": "menu.moe", "contractant-general": "menu.cg", mobilier: "menu.mobilier" };
 const missionItems: Item[] = missions.map((m) => ({
-  label: m.homeTitle,
+  label: missionKey[m.slug] ?? m.slug,
+  fallback: m.homeTitle,
   href: `/nos-missions/${m.slug}`,
   image: missionImages[m.slug] ?? DEFAULT_IMAGE,
 }));
 // Photos de survol mises à jour (déc. 2026), comme le menu plein écran ; avant : realisations.webp,
 // tournelle.webp, a-propos.webp, cta.webp (Contact inchangé).
 const studioItems: Item[] = [
-  { label: "Réalisations", href: "/realisations", image: "/images/realisations/oberkampf/oberkampf-03.webp" },
-  { label: "Actualités", href: "/actualites", image: "/images/actualites/pin-tournelles.webp" },
-  { label: "À propos", href: "/a-propos", image: "/images/equipe/studio-equipe.webp" },
-  { label: "Engagement", href: "/engagement", image: "/images/engagement/header-3.webp" },
+  { label: "menu.realisations", href: "/realisations", image: "/images/realisations/oberkampf/oberkampf-03.webp" },
+  { label: "menu.actualites", href: "/actualites", image: "/images/actualites/pin-tournelles.webp" },
+  { label: "menu.a_propos", href: "/a-propos", image: "/images/equipe/studio-equipe.webp" },
+  { label: "menu.engagement", href: "/engagement", image: "/images/engagement/header-3.webp" },
 ];
 const CONTACT_IMAGE = "/images/contact.webp";
 
@@ -95,7 +101,7 @@ function CTABlock() {
     <li key={it.href}>
       {/* Survol écouté sur le lien lui-même (pas sur la ligne entière). */}
       <Link href={it.href} onMouseEnter={() => show(it.image)} onFocus={() => show(it.image)}>
-        {it.label}
+        <T k={it.label} fallback={it.fallback} />
       </Link>
     </li>
   );
@@ -133,16 +139,16 @@ function CTABlock() {
 
       <div className="cta2__grid">
         <div className="cta2__group">
-          <p className="cta2__label">Nos missions</p>
+          <p className="cta2__label"><T k="menu.missions" /></p>
           <ul className="cta2__list cta2__list--big">{missionItems.map(link)}</ul>
         </div>
         <div className="cta2__group">
-          <p className="cta2__label">Studio</p>
+          <p className="cta2__label"><T k="menu.studio" /></p>
           <ul className="cta2__list">
             {studioItems.map(link)}
             <li>
               <Link href="/contact" onMouseEnter={() => show(CONTACT_IMAGE)} onFocus={() => show(CONTACT_IMAGE)}>
-                Contact
+                <T k="menu.contact" />
               </Link>
             </li>
           </ul>

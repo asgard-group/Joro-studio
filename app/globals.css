@@ -2142,3 +2142,9 @@ html.js .bp .bp__slot--full [data-imageanimate], html.js .bp .bp__slot--full [da
   .ahz__track { width: 72px; }
   .ahz__name { display: none; } /* place limitée à côté du libellé */
 }
+
+/* Site bilingue (déc. 2026) : chaque texte traduit existe dans les deux langues (composant <T>), la langue inactive est
+   masquée. html[data-lang="en"] est posé par le bouton Fr / En et par le script de <head> (app/layout.tsx). */
+html:not([data-lang="en"]) [data-l="en"],
+html[data-lang="en"] [data-l="fr"] { display: none !important; }
+button.joro-menu__lang { background: none; border: 0; padding: 0; cursor: pointer; }

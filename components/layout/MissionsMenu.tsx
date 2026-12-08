@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { missions, missionColors } from "@/data/missions";
 import { gsap } from "@/lib/gsap";
+import T from "@/components/i18n/T";
+import { useT } from "@/lib/i18n/useT";
 
 // Sélecteur de mission (« marketsMenu » de la référence), dans la navbar des pages missions uniquement :
 // une pastille par mission, à sa couleur ; la mission courante est large et porte son nom, la pastille survolée
@@ -12,9 +14,12 @@ import { gsap } from "@/lib/gsap";
 // Masqué sous 768 px, comme la référence.
 const ACTIVE = "130px";
 const NARROW = "20px";
+// Titres des missions : mêmes libellés que le menu (clés « menu » de locales/commun.yml).
+const missionKey: Record<string, string> = { conseil: "menu.conseil", "maitrise-oeuvre": "menu.moe", "contractant-general": "menu.cg", mobilier: "menu.mobilier" };
 
 export default function MissionsMenu({ dark }: { dark: boolean }) {
   const pathname = usePathname();
+  const t = useT();
   const current = missions.findIndex((m) => pathname === `/nos-missions/${m.slug}`);
   const rootRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -64,7 +69,7 @@ export default function MissionsMenu({ dark }: { dark: boolean }) {
 
   return (
     <div ref={rootRef} className="missionsMenu" style={{ color: dark ? "#fff" : "#1C2626" }}>
-      <span className="missionsMenu__text">Changer de mission</span>
+      <span className="missionsMenu__text"><T k="missions_menu.changer" /></span>
       <div ref={wrapRef} className="missionsMenu__wrapper">
         {missions.map((m, i) => (
           <Link
@@ -73,10 +78,10 @@ export default function MissionsMenu({ dark }: { dark: boolean }) {
             className="missionsMenu__item"
             data-state={i === current ? "active" : "inactive"}
             aria-current={i === current ? "page" : undefined}
-            aria-label={m.homeTitle}
+            aria-label={t(missionKey[m.slug] ?? m.slug, m.homeTitle)}
             style={{ background: missionColors[i].bg, color: missionColors[i].fg }}
           >
-            <span>{m.homeTitle}</span>
+            <span><T k={missionKey[m.slug] ?? m.slug} fallback={m.homeTitle} /></span>
           </Link>
         ))}
       </div>

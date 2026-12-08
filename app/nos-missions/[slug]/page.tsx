@@ -7,6 +7,8 @@ import { Ph, ScrollDown } from "@/components/rf/Rf";
 import RfEffects from "@/components/rf/RfEffects";
 import ScrollCards from "@/components/rf/ScrollCards";
 import ProcessStack from "@/components/rf/ProcessStack";
+import T from "@/components/i18n/T";
+import { tr } from "@/lib/i18n/dict";
 
 // Page mission — mise en page « domaine » de la référence : en-tête coloré + image, double intro,
 // missions et livrables en cartes défilantes (essai), Méthode (Conseil uniquement), puis projets.
@@ -33,6 +35,9 @@ export default function MissionPage({ params }: { params: { slug: string } }) {
   const m = missions[i];
   const c = missionColors[i];
   const dark = c.fg !== "#1C1A18";
+  // Textes de data/missions.ts : clés missions.<slug>.<champ> (locales/missions.yml).
+  const k = (field: string) => `missions.${m.slug}.${field}`;
+  const en = (field: string, fallback: string) => tr(k(field), "en", fallback);
 
   return (
     <main className="rf missionPage">
@@ -44,10 +49,10 @@ export default function MissionPage({ params }: { params: { slug: string } }) {
         style={{ "--m": c.bg, "--mc": c.fg, "--mx": c.bg } as CSSProperties}
       >
         <div className="headerMarkets__content">
-          <span className="headerMarkets__label font-S">{m.n} · Nos missions</span>
-          <span className="headerMarkets__subtitle font-S">{m.sigles}</span>
+          <span className="headerMarkets__label font-S">{m.n} · <T k="missions.page.nosMissions" /></span>
+          <span className="headerMarkets__subtitle font-S"><T k={k("sigles")} fallback={m.sigles} /></span>
           <div className="headerMarkets__title">
-            <h1 className="font-3XL">{m.homeTitle}</h1>
+            <h1 className="font-3XL"><T k={k("homeTitle")} fallback={m.homeTitle} /></h1>
           </div>
           <div className="headerMarkets__button">
             <ScrollDown />
@@ -61,11 +66,11 @@ export default function MissionPage({ params }: { params: { slug: string } }) {
 
       <section className="introDouble g" data-navbar-theme="light">
         <div className="introDouble__header font-S">
-          <span className="introDouble__tab">{m.intro.label}</span>
+          <span className="introDouble__tab"><T k={k("intro.label")} fallback={m.intro.label} /></span>
         </div>
         <div className="introDouble__wrap">
-          <h2 className="introDouble__intro font-L">{m.intro.lead}</h2>
-          <p className="introDouble__main">{m.homeText}</p>
+          <h2 className="introDouble__intro font-L"><T k={k("intro.lead")} fallback={m.intro.lead} /></h2>
+          <p className="introDouble__main"><T k={k("homeText")} fallback={m.homeText} /></p>
         </div>
       </section>
 
@@ -79,13 +84,24 @@ export default function MissionPage({ params }: { params: { slug: string } }) {
         eyebrow={m.detail.missionsTagline}
         title={m.detail.missionsTitle}
         intro={m.detail.intro}
+        eyebrowEn={en("detail.missionsTagline", m.detail.missionsTagline)}
+        titleEn={en("detail.missionsTitle", m.detail.missionsTitle)}
+        introEn={en("detail.intro", m.detail.intro)}
         items={[
           // Pictos sur mesure mis de côté (déc. 2026) : components/rf/missionArts.tsx. Pour les remettre, importer
           // { livrablesArt, missionArts } et ajouter icon: missionArts[`${m.slug}:${text.split(" : ")[0]}`] aux
           // cartes, et icon: livrablesArt à la carte « Livrables ».
-          ...m.bullets.map((text) => ({ text, art: cardArtOverrides[`${m.slug}:${text.split(" : ")[0]}`] })),
+          ...m.bullets.map((text, j) => ({
+            text,
+            textEn: en(`bullets.${j}`, text),
+            art: cardArtOverrides[`${m.slug}:${text.split(" : ")[0]}`],
+          })),
           // Carte « Livrables » : picto « grille et parcours » (rang 2 du jeu de 8), retiré des autres cartes.
-          { text: `Livrables : ${m.deliverablesText}`, art: 2 },
+          {
+            text: `Livrables : ${m.deliverablesText}`,
+            textEn: `${tr("missions.page.livrables", "en")}: ${en("deliverablesText", m.deliverablesText)}`,
+            art: 2,
+          },
         ]}
         // Même mise en page que les cartes de la page À propos : picto en haut à gauche, intitulé et texte en bas.
         layout="stack"

@@ -1,0 +1,80 @@
+# Page Contact (app/contact/page.tsx) et formulaire (components/sections/ContactForm.tsx).
+# Format : chaque texte a une version « fr » et une version « en ».
+# Les traductions anglaises ont été rédigées par Claude (déc. 2026) — À FAIRE VALIDER.
+# Si « en » est vide ou absent, le site affiche le français.
+
+contact:
+  titre:
+    fr: Rencontrons-nous
+    en: Let’s meet
+  projets:
+    fr: "Projets et appels d’offres :"
+    en: "Projects and tenders:"
+  adresse:
+    fr: "Adresse postale :"
+    en: "Postal address:"
+
+  formulaire:
+    vous_etes:
+      fr: Vous êtes
+      en: You are
+    professionnel:
+      fr: Professionnel
+      en: Professional
+    particulier:
+      fr: Particulier
+      en: Private individual
+    nom:
+      fr: Nom*
+      en: Last name*
+    prenom:
+      fr: Prénom*
+      en: First name*
+    mail:
+      fr: E-mail*
+      en: Email*
+    tel:
+      fr: Téléphone*
+      en: Phone*
+    message:
+      fr: Message*
+      en: Message*
+    message_placeholder:
+      fr: Décrivez votre projet (350 caractères maximum).
+      en: Describe your project (350 characters maximum).
+    sensible:
+      fr: Merci de ne pas transmettre d’informations sensibles via ce formulaire.
+      en: Please do not share any sensitive information via this form.
+    captcha:
+      fr: "[Vérification anti-robot]"
+      en: "[Anti-bot verification]"
+    # Consentement RGPD repris du formulaire HubSpot (textes FR copiés tels quels de HubSpot ; EN : À FAIRE VALIDER).
+    communications_intro:
+      fr: En cochant les cases ci-dessous, vous acceptez de recevoir des communications de la part de JORO. Vous pouvez choisir de vous désabonner à tout moment.
+      en: By checking the box below, you agree to receive communications from JORO. You can unsubscribe at any time.
+    communications_case:
+      fr: J'accepte de recevoir d'autres communications de JORO.
+      en: I agree to receive other communications from JORO.
+    traitement:
+      fr: Pour fournir votre service, nous avons besoin de votre autorisation de stocker et de traiter vos données personnelles.
+      en: To provide our service, we need your permission to store and process your personal data.
+    consentement:
+      fr: En envoyant ce formulaire, vous acceptez le traitement de vos données personnelles conformément à notre
+      en: By submitting this form, you agree to the processing of your personal data in accordance with our
+    confidentialite:
+      fr: politique de confidentialité
+      en: privacy policy
+    envoyer:
+      fr: Envoyer
+      en: Send
+    # Messages d'envoi vers HubSpot (déc. 2026) — À FAIRE VALIDER.
+    envoi:
+      en_cours:
+        fr: Envoi en cours…
+        en: Sending…
+      succes:
+        fr: Merci, votre message a bien été envoyé. Nous revenons vers vous rapidement.
+        en: Thank you, your message has been sent. We will get back to you shortly.
+      erreur:
+        fr: "L’envoi n’a pas abouti. Réessayez ou écrivez-nous à hello@joro-studio.fr."
+        en: "Your message could not be sent. Please try again or email us at hello@joro-studio.fr."

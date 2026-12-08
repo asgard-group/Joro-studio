@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import T from "@/components/i18n/T";
 
 // « Huit étapes, un seul interlocuteur » (page À propos, déc. 2026) : schéma de la plaquette (p. 16), animé d'après la
 // référence « our-process.html » : section épinglée pendant le scroll, les traits se tracent un par un et un « + »
@@ -83,17 +84,16 @@ export default function EightSteps() {
               Libellé « Nos services » (déc. 2026 ; avant « Le groupe Asgard »).
               Titre : phrase de la plaquette « De la recherche de locaux à leur gestion au quotidien » (déc. 2026 ;
               avant : « Huit étapes, un seul interlocuteur », avec cette phrase dessous). */}
-          <span className="scs__eyebrow">Nos services</span>
+          <span className="scs__eyebrow"><T k="missions.eightSteps.eyebrow" /></span>
           <h2 className="scs__title es__title">
-            De la recherche de locaux à <br />
-            leur gestion au quotidien
+            <T k="missions.eightSteps.title" />
           </h2>
         </div>
         <ol className="es__grid">
           {STEPS.map((t, i) => (
             <li key={t} className={`es__step${STUDIO.includes(i) ? " es__step--studio" : ""}`}>
               <span className="es__num">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="es__name">{t}</h3>
+              <h3 className="es__name"><T k={`missions.eightSteps.steps.${i}`} fallback={t} /></h3>
               <span className="es__line" aria-hidden="true">
                 <span className="es__bar" />
                 <Plus className="es__plus" />

@@ -6,6 +6,8 @@ import { realisationsProjects, type RealisationProject } from "@/data/realisatio
 import { ArrowSvg, Ph } from "@/components/rf/Rf";
 import RfEffects from "@/components/rf/RfEffects";
 import ProjectTabs from "@/components/rf/ProjectTabs";
+import T from "@/components/i18n/T";
+import { tr } from "@/lib/i18n/dict";
 
 // Fiche projet (modèle « projet-2.html », déc. 2026) : structure complète du modèle pour chaque projet.
 
@@ -27,32 +29,67 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 
 // ⚠ TEXTES PROVISOIRES (demande déc. 2026 : « invente des textes ») — rédigés pour la maquette, à remplacer
 // par les vrais textes validés. Les photos manquantes sont des carrés gris.
+// Textes bilingues dans locales/realisations.yml (realisations.fiche.provisoire.*) ; marqueurs {title} et {location}
+// remplacés ici. Avant : gabarits écrits directement dans ce fichier.
+const P = "realisations.fiche.provisoire";
+
+/** Texte bilingue avec marqueurs {nom} remplacés (même rendu que <T>, qui ne gère pas les variables). */
+function Tv({ k, vars }: { k: string; vars: Record<string, string> }) {
+  const fill = (s: string) => s.replace(/\{(\w+)\}/g, (_, n: string) => vars[n] ?? "");
+  return (
+    <>
+      <span data-l="fr" lang="fr">{fill(tr(k, "fr"))}</span>
+      <span data-l="en" lang="en">{fill(tr(k, "en"))}</span>
+    </>
+  );
+}
+
 const draft = (p: RealisationProject) => ({
-  excerpt: `Un projet pensé pour ceux qui l’occupent au quotidien, entre lumière, matières et usages.`,
-  intro:
-    p.description ??
-    `À ${p.location ?? "Paris"}, ${p.title} a été repensé pour offrir des espaces lisibles, chaleureux et durables, au service des personnes qui y travaillent et y passent.`,
-  main: `Dès les premiers échanges, Jöro Studio a pris le temps d’écouter les usages et les contraintes du lieu. Le projet s’appuie sur l’existant : chaque volume est relu, chaque matériau choisi pour sa tenue dans le temps. L’aménagement organise des espaces de travail, d’échange et de pause, avec une circulation simple et une lumière naturelle préservée. Le mobilier et les finitions prolongent cette intention, dans un registre sobre et durable. Le chantier a été mené en site contraint, avec un calendrier tenu et un interlocuteur unique du début à la fin.`,
-  lead: `La lumière traverse désormais le plateau de part en part ; les matières naturelles, le bois et les tons clairs installent une atmosphère calme, où chacun trouve sa place.`,
-  quote: `« Un accompagnement attentif à chaque étape : le lieu ressemble enfin à la manière dont nous travaillons. »`,
+  excerpt: <T k={`${P}.excerpt`} />,
+  intro: p.description ? (
+    <T k={`projets.${p.id}.description`} fallback={p.description} />
+  ) : (
+    <Tv k={`${P}.intro`} vars={{ location: p.location ?? "Paris", title: p.title }} />
+  ),
+  main: <T k={`${P}.main`} />,
+  lead: <T k={`${P}.lead`} />,
+  quote: <T k={`${P}.quote`} />,
 });
 
+// Champs du projet traduits (projets.<id>.<champ>) ; sans valeur, rien n'est affiché.
+const field = (p: RealisationProject, f: "tagLeft" | "tagRight" | "surface" | "mission") =>
+  p[f] ? <T k={`projets.${p.id}.${f}`} fallback={p[f]} /> : null;
+
+const D = "realisations.fiche.details";
 const detailsOf = (p: RealisationProject) => [
-  { k: "Client", v: "Nom du client (à compléter)" },
-  { k: "Surface", v: p.surface ?? "— m² (à compléter)" },
-  { k: "Lieu", v: p.location ?? "Paris" },
-  { k: "Mission", v: p.mission ?? "À compléter" },
-  { k: "Programme", v: [p.tagLeft, p.tagRight].filter(Boolean).join(" — ") || "À compléter" },
+  { id: "client", k: <T k={`${D}.client`} />, v: <T k={`${D}.client_vide`} /> },
+  { id: "surface", k: <T k={`${D}.surface`} />, v: field(p, "surface") ?? <T k={`${D}.surface_vide`} /> },
+  { id: "lieu", k: <T k={`${D}.lieu`} />, v: p.location ?? "Paris" },
+  { id: "mission", k: <T k={`${D}.mission`} />, v: field(p, "mission") ?? <T k={`${D}.a_completer`} /> },
+  {
+    id: "programme",
+    k: <T k={`${D}.programme`} />,
+    v:
+      p.tagLeft || p.tagRight ? (
+        <>
+          {field(p, "tagLeft")}
+          {p.tagLeft && p.tagRight ? " — " : null}
+          {field(p, "tagRight")}
+        </>
+      ) : (
+        <T k={`${D}.a_completer`} />
+      ),
+  },
 ];
 
 function Details({ p, section }: { p: RealisationProject; section?: boolean }) {
   return (
     <>
       {section && <span className="projectDetails__line" />}
-      <h2 className="projectDetails__title font-M">Détails du projet</h2>
+      <h2 className="projectDetails__title font-M"><T k={`${D}.titre`} /></h2>
       <div className="projectDetails__wrap">
         {detailsOf(p).map((d) => (
-          <div className="projectDetails__item" key={d.k}>
+          <div className="projectDetails__item" key={d.id}>
             <span className="projectDetails__k">{d.k}</span>
             <span className="projectDetails__v">{d.v}</span>
           </div>
@@ -86,14 +123,14 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         <div className="headerProject__overlay" />
         <div className="headerProject__content">
           <nav className="headerProject__crumb font-S" aria-label="Fil d’Ariane">
-            <Link href="/realisations">Réalisations</Link>
+            <Link href="/realisations"><T k="realisations.fiche.fil" /></Link>
             <i />
             <span>{p.title}</span>
           </nav>
           <div className="headerProject__head">
             <div className="headerProject__back">
               <Link className="buttonArrow" href="/realisations">
-                <span className="t">Voir toutes les réalisations</span>
+                <span className="t"><T k="realisations.fiche.voir_tout" /></span>
                 <span className="a" aria-hidden="true">
                   {ArrowSvg}
                   {ArrowSvg}
@@ -103,7 +140,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             <span className="headerProject__excerpt font-M">{t.excerpt}</span>
           </div>
           <div className="headerProject__location font-S">{p.location ?? "Paris"}</div>
-          <div className="headerProject__market font-S">{p.tagLeft ?? p.mission ?? ""}</div>
+          <div className="headerProject__market font-S">{field(p, "tagLeft") ?? field(p, "mission")}</div>
           <div className="headerProject__title">
             <h1 className="font-3XL">{p.title}</h1>
           </div>
@@ -170,7 +207,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         </div>
         <div className="footer__projectsButton">
           <Link className="buttonArrow onDark" href="/realisations">
-            <span className="t">Voir toutes les réalisations</span>
+            <span className="t"><T k="realisations.fiche.voir_tout" /></span>
             <span className="a" aria-hidden="true">
               {ArrowSvg}
               {ArrowSvg}
@@ -178,7 +215,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           </Link>
         </div>
         <Link className="footerProject" href={`/realisations/${next.id}`}>
-          <div className="footerProject__tagline font-S">Projet suivant{next.tagLeft ? ` — ${next.tagLeft}` : ""}</div>
+          <div className="footerProject__tagline font-S"><T k="realisations.fiche.suivant" />{next.tagLeft ? <> — {field(next, "tagLeft")}</> : null}</div>
           <div className="footerProject__button">
             <span className="buttonCircle">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">
@@ -190,7 +227,9 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           <div className="footerProject__title font-L">
             <h2>{next.title}</h2>
           </div>
-          <div className="footerProject__excerpt">{[next.location, next.surface].filter(Boolean).join(" · ")}</div>
+          <div className="footerProject__excerpt">{next.location}
+            {next.location && next.surface ? " · " : null}
+            {field(next, "surface")}</div>
           <div className="footerProject__image">
             <Ph src={next.image} position={next.imagePosition} alt={next.title} sizes="300px" />
           </div>

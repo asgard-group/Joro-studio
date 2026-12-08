@@ -1,0 +1,288 @@
+# Textes des pages À propos, Engagement, Actualités, Mentions légales et Politique de confidentialité.
+# Format : chaque texte a une version « fr » et une version « en ».
+# Les traductions anglaises ont été rédigées par Claude (déc. 2026) — À FAIRE VALIDER.
+# Si « en » est vide ou absent, le site affiche le français.
+
+apropos:
+  header:
+    surtitre:
+      fr: Conseil · Architecture · Travaux
+      en: Advisory · Architecture · Construction
+    intro:
+      fr: Élégance, performance et respect de l’environnement ne s’opposent pas. Chaque projet part des usages de ceux qui l’occuperont.
+      en: Elegance, performance and respect for the environment are not at odds. Every project starts from the needs of those who will occupy it.
+    titre:
+      fr: À propos
+      en: About
+  intro:
+    onglet:
+      fr: À propos de nous
+      en: About us
+    titre:
+      fr: "JÖRO STUDIO est un studio de conception pluridisciplinaire <br class=\"rf-br\" />spécialisé dans la transformation des espaces et des actifs <br class=\"rf-br\" />immobiliers, avec une approche globale, de la stratégie <br class=\"rf-br\" />à la réalisation."
+      en: "JÖRO STUDIO is a multidisciplinary design studio <br class=\"rf-br\" />specialising in the transformation of spaces and real estate <br class=\"rf-br\" />assets, with a comprehensive approach, from strategy <br class=\"rf-br\" />to delivery."
+  texte:
+    p1:
+      fr: Installé à Paris, au sein du groupe ASGARD, JÖRO STUDIO travaille aux côtés d’investisseurs, de propriétaires et d’utilisateurs sur des projets de bureaux, d’événementiel, d’hôtellerie, de résidentiel haut de gamme et de lieux hybrides — des lieux pensés pour être exploités, qui partent des usages de ceux qui les occuperont.
+      en: Based in Paris, within the ASGARD group, JÖRO STUDIO works alongside investors, owners and occupiers on office, events, hospitality, high-end residential and hybrid-space projects — places designed to be operated, which start from the needs of those who will occupy them.
+    p2:
+      fr: Notre approche intégrée réunit conseil, conception et travaux, jusqu’au mobilier, avec un interlocuteur unique de la première esquisse à l’exploitation.
+      en: Our integrated approach brings together advisory, design and construction, right through to furniture, with a single point of contact from the first sketch to operation.
+  # Textes de la section « Quatre façons de créer de la valeur » (ScrollCards) et des filtres de l'équipe (Filters) :
+  # prêts mais PAS ENCORE BRANCHÉS — ces composants n'acceptent que des chaînes (voir le rapport i18n).
+  valeur:
+    eyebrow:
+      fr: Investisseurs et propriétaires
+      en: Investors and owners
+    titre:
+      fr: "Quatre façons de créer\nde la valeur"
+      en: "Four ways to create\nvalue"
+    intro:
+      fr: Face à l’obsolescence, aux exigences ESG et à des utilisateurs plus sélectifs, un actif garde sa valeur s’il sait se renouveler.
+      en: In the face of obsolescence, ESG requirements and more selective occupiers, an asset retains its value if it can renew itself.
+  equipe:
+    tagline:
+      fr: Notre équipe
+      en: Our team
+    titre:
+      fr: Une équipe d’experts au service de votre projet.
+      en: A team of experts dedicated to your project.
+    filtres:
+      direction:
+        fr: Direction
+        en: Management
+      architecture:
+        fr: Architecture
+        en: Architecture
+      technique:
+        fr: Technique, travaux et achats
+        en: Technical, construction and procurement
+    roles:
+      romain-ruby:
+        fr: Fondateur et directeur général Asgard Group et Jöro
+        en: Founder and CEO, Asgard Group and Jöro
+      clotilde-canon:
+        fr: Directrice générale Jöro Studio
+        en: Managing Director, Jöro Studio
+      andre-zina:
+        fr: Référent technique AMO grands projets
+        en: Technical lead, owner’s representative for major projects
+      benjamin-boubrit:
+        fr: Responsable travaux
+        en: Construction manager
+      imane-graffion:
+        fr: Responsable des achats
+        en: Head of procurement
+      leslie-triquet:
+        fr: Chef de projet, architecte d’intérieur, directrice artistique
+        en: Project manager, interior architect, art director
+      lucile-raousset:
+        fr: Chef de projet, architecte d’intérieur
+        en: Project manager, interior architect
+      eric-rabiller:
+        fr: Architecte d’intérieur
+        en: Interior architect
+      margerie-regnier:
+        fr: Architecte d’intérieur
+        en: Interior architect
+
+engagement:
+  header:
+    surtitre:
+      fr: Tenir ce qui a été promis.
+      en: Keeping our promises.
+    titre:
+      fr: Engagement
+      en: Commitment
+  intro:
+    onglet:
+      fr: La performance durable, dès l’amont
+      en: Sustainable performance, from the outset
+    titre:
+      fr: "Rénover pour consommer moins. Repenser sans effacer : parquets, bétons cirés et bois sont conservés, car élégance et performance ne s’opposent pas."
+      en: "Renovating to consume less. Rethinking without erasing: parquet floors, polished concrete and wood are preserved, because elegance and performance are not at odds."
+    texte:
+      fr: "L’usage d’abord : chaque décision de conception part de ceux qui vivront les lieux. L’exigence environnementale est intégrée dès la conception, pas ajoutée à la fin. Nous tenons les coûts, les délais et la qualité : un directeur de projet identifié et un suivi chaque semaine. La transparence guide chaque étape : les travaux supplémentaires sont validés par écrit avant toute intervention, et nous travaillons à livre ouvert, avec une maîtrise totale du budget et de la gestion des achats. Un interlocuteur unique vous accompagne de la première esquisse à l’exploitation. Enfin, nous défendons le savoir-faire artisanal : des artisans locaux, un mobilier made in France ou Europe, du sur-mesure."
+      en: "Use comes first: every design decision starts from the people who will live in the space. Environmental standards are built in from the design stage, not added at the end. We deliver on cost, schedule and quality: a dedicated project director and weekly progress reviews. Transparency guides every step: additional works are approved in writing before any intervention, and we work on an open-book basis, with full control of the budget and procurement. A single point of contact supports you from the first sketch to operation. Finally, we champion craftsmanship: local artisans, furniture made in France or Europe, bespoke pieces."
+    texte_perf:
+      fr: "Pour une performance durable, nous sécurisons la conformité (décret tertiaire, taxonomie européenne), visons la bonne certification (BREEAM, HQE, WELL) et choisissons concret : matériaux biosourcés, réemploi, circuit court."
+      en: "For lasting performance, we secure compliance (French tertiary decree, EU taxonomy), target the right certification (BREEAM, HQE, WELL) and make concrete choices: bio-based materials, reuse, short supply chains."
+  cta:
+    fr: Parlons de votre actif
+    en: Let’s talk about your asset
+
+actualites:
+  header:
+    gauche:
+      fr: Restez informé
+      en: Stay informed
+    droite:
+      fr: Inspiration et savoir-faire
+      en: Inspiration and expertise
+    titre:
+      fr: Dernières<br />actualités
+      en: Latest<br />news
+  journal:
+    tagline:
+      fr: Journal
+      en: Journal
+    titre:
+      fr: Suivez tout ce qui se passe au studio.
+      en: Follow everything happening at the studio.
+    tableau:
+      fr: Tableau
+      en: Board
+  # Gabarit de page d'article (app/actualites/[slug]/page.tsx).
+  article:
+    surtitre:
+      fr: Actualités
+      en: News
+    paragraphe1:
+      fr: "[Premier paragraphe de l’article.]"
+      en: "[First paragraph of the article.]"
+    paragraphe2:
+      fr: "[Deuxième paragraphe de l’article.]"
+      en: "[Second paragraph of the article.]"
+    retour:
+      fr: ← Retour aux actualités
+      en: ← Back to news
+  # Actualités de data/actualites.ts (clé = slug). Titres et premières phrases tirés des posts LinkedIn.
+  items:
+    taitbout:
+      title:
+        fr: AMO — 54 rue Taitbout, Paris 9
+        en: Owner’s representative — 54 rue Taitbout, Paris 9
+      excerpt:
+        fr: Restructuration de 1 450 m² de bureaux dans un immeuble bourgeois du XIXe siècle.
+        en: Restructuring of 1,450 m² of offices in a 19th-century bourgeois building.
+    opera:
+      title:
+        fr: 5 avenue de l’Opéra, Paris 1er
+        en: 5 avenue de l’Opéra, Paris 1er
+      excerpt:
+        fr: Trois espaces de bureaux exploités par JÖRO en attendant la restructuration de l’immeuble.
+        en: Three office spaces operated by JÖRO pending the building’s restructuring.
+    alexandrie:
+      title:
+        fr: Projet Alexandrie
+        en: Alexandrie project
+      excerpt:
+        fr: 1 300 m² de bureaux transformés en espaces de travail opérés et flexibles.
+        en: 1,300 m² of offices transformed into managed, flexible workspaces.
+    saint-georges:
+      title:
+        fr: Projet Saint-Georges
+        en: Saint-Georges project
+      excerpt:
+        fr: Conception et transformation d’un espace au 1 rue Saint-Georges, Paris 9, pour Taster.
+        en: Design and transformation of a space at 1 rue Saint-Georges, Paris 9, for Taster.
+    clotilde-canon:
+      title:
+        fr: Arrivée de Clotilde Canon
+        en: Clotilde Canon joins the team
+      excerpt:
+        fr: Nous sommes heureux d’accueillir Clotilde Canon au sein de Jöro Studio.
+        en: We are delighted to welcome Clotilde Canon to Jöro Studio.
+
+# Traduction juridique à faire relire.
+mentions:
+  titre:
+    fr: Mentions légales
+    en: Legal notice
+  intro:
+    fr: "Informations légales relatives au site <strong>joro-studio.fr</strong>. Pour la gestion des données personnelles et des cookies, consultez la <a href=\"/privacy\" class=\"text-taupe underline\">politique de confidentialité</a>."
+    en: "Legal information relating to the <strong>joro-studio.fr</strong> website. For information on how personal data and cookies are handled, please see the <a href=\"/privacy\" class=\"text-taupe underline\">privacy policy</a>."
+  editeur:
+    titre:
+      fr: 1. Éditeur du site
+      en: 1. Website publisher
+    texte:
+      fr: "Le site <strong>joro-studio.fr</strong> est édité par la société <strong>JÖRO Studio SAS</strong>, immatriculée au Registre du Commerce et des Sociétés de Paris."
+      en: "The <strong>joro-studio.fr</strong> website is published by <strong>JÖRO Studio SAS</strong>, registered with the Paris Trade and Companies Register (RCS)."
+    denomination:
+      fr: "Dénomination sociale :"
+      en: "Company name:"
+    forme:
+      fr: "Forme juridique :"
+      en: "Legal form:"
+    forme_valeur:
+      fr: société par actions simplifiée (SAS) au capital de 15 000 €
+      en: simplified joint-stock company (SAS) with share capital of €15,000
+    siren:
+      fr: "SIREN :"
+      en: "SIREN:"
+    immatriculation:
+      fr: "Immatriculation :"
+      en: "Registration:"
+    siege:
+      fr: "Siège social :"
+      en: "Registered office:"
+    directeur:
+      fr: "Directeur de publication :"
+      en: "Publication director:"
+    president:
+      fr: Président
+      en: President
+    email:
+      fr: "Email :"
+      en: "Email:"
+    telephone:
+      fr: "Téléphone :"
+      en: "Telephone:"
+  hebergeur:
+    titre:
+      fr: 2. Hébergeur
+      en: 2. Hosting provider
+    texte:
+      fr: "Le site est hébergé par <strong>Netlify, Inc.</strong>, 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis."
+      en: "The website is hosted by <strong>Netlify, Inc.</strong>, 512 2nd Street, Suite 200, San Francisco, CA 94107, United States."
+  propriete:
+    titre:
+      fr: 3. Propriété intellectuelle
+      en: 3. Intellectual property
+    texte:
+      fr: "L'ensemble du contenu de ce site (textes, images, graphismes, logo, icônes) est la propriété exclusive de JÖRO Studio ou fait l'objet d'une autorisation d'utilisation. Toute reproduction, même partielle, est interdite sans accord préalable écrit."
+      en: "All content on this website (text, images, graphics, logo, icons) is the exclusive property of JÖRO Studio or is used with permission. Any reproduction, even partial, is prohibited without prior written consent."
+  responsabilite:
+    titre:
+      fr: 4. Limitation de responsabilité
+      en: 4. Limitation of liability
+    texte:
+      fr: "JÖRO Studio s'efforce de maintenir les informations publiées sur ce site à jour et exactes, mais ne peut garantir leur exhaustivité. La société ne saurait être tenue responsable des erreurs, omissions ou résultats obtenus par mauvaise utilisation des informations publiées."
+      en: "JÖRO Studio endeavours to keep the information published on this website accurate and up to date, but cannot guarantee that it is complete. The company cannot be held liable for any errors, omissions or results arising from misuse of the information published."
+  droit:
+    titre:
+      fr: 5. Droit applicable
+      en: 5. Governing law
+    texte:
+      fr: "Les présentes mentions légales sont soumises au droit français. Tout litige relatif à l'utilisation du site relève de la compétence exclusive des tribunaux français."
+      en: "This legal notice is governed by French law. Any dispute relating to the use of this website falls under the exclusive jurisdiction of the French courts."
+
+# Traduction juridique à faire relire.
+privacy:
+  titre:
+    fr: Politique de confidentialité
+    en: Privacy policy
+  intro:
+    fr: "Les informations légales de l'éditeur et de l'hébergeur figurent dans les <a href=\"/mentions-legales\" class=\"text-taupe underline\">mentions légales</a>."
+    en: "Legal information about the publisher and the hosting provider can be found in the <a href=\"/mentions-legales\" class=\"text-taupe underline\">legal notice</a>."
+  rgpd:
+    titre:
+      fr: 1. Protection des données personnelles (RGPD)
+      en: 1. Personal data protection (GDPR)
+    p1:
+      fr: "Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi Informatique et Libertés, vous disposez des droits suivants concernant vos données personnelles : droit d'accès, de rectification, de suppression, d'opposition et de portabilité."
+      en: "In accordance with the General Data Protection Regulation (GDPR) and the French Data Protection Act (loi Informatique et Libertés), you have the following rights regarding your personal data: the right of access, rectification, erasure, objection and portability."
+    p2:
+      fr: Les données collectées via le formulaire de contact sont utilisées exclusivement pour traiter votre demande et ne sont pas transmises à des tiers sans votre consentement explicite.
+      en: Data collected through the contact form is used solely to process your enquiry and is not passed on to third parties without your explicit consent.
+    p3:
+      fr: "Pour exercer vos droits ou pour toute question relative à vos données personnelles, contactez-nous à :"
+      en: "To exercise your rights or for any question regarding your personal data, please contact us at:"
+  cookies:
+    titre:
+      fr: 2. Cookies
+      en: 2. Cookies
+    texte:
+      fr: "Ce site utilise uniquement des cookies techniques nécessaires à son bon fonctionnement. Aucun cookie publicitaire ou de tracking tiers n'est déposé sans votre consentement explicite. Vous pouvez configurer votre navigateur pour refuser les cookies, sans que cela n'affecte la navigation principale."
+      en: "This website only uses technical cookies that are necessary for it to function properly. No advertising or third-party tracking cookies are placed without your explicit consent. You can set your browser to refuse cookies without affecting the main browsing experience."

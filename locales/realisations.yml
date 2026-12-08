@@ -1,0 +1,257 @@
+# Textes de la page Réalisations, des fiches projet et des briques communes (components/rf/Rf.tsx).
+# Format : chaque texte a une version « fr » et une version « en ».
+# Les traductions anglaises ont été rédigées par Claude (déc. 2026) — À FAIRE VALIDER.
+# Si « en » est vide ou absent, le site affiche le français.
+# Espace « projets.<id>.<champ> » : textes de data/realisationsProjects.ts (les titres et lieux, noms propres, n'y sont pas).
+
+realisations:
+  header:
+    left:
+      fr: "Nos réalisations"
+      en: "Our projects"
+    right:
+      fr: "Vue d’ensemble"
+      en: "Overview"
+    title:
+      fr: "Portfolio"
+      en: "Portfolio"
+  liste:
+    tagline:
+      fr: "Nos projets"
+      en: "Our projects"
+    intro:
+      fr: "Un même savoir-faire, tous les usages"
+      en: "The same expertise, for every use"
+  # Usages (filtres de l'accueil et de la page Réalisations) : clé = libellé slugifié (slug() de components/rf/Rf.tsx).
+  usages:
+    bureaux:
+      fr: "Bureaux"
+      en: "Offices"
+    evenementiel:
+      fr: "Événementiel"
+      en: "Events"
+    residentiel:
+      fr: "Résidentiel"
+      en: "Residential"
+    lieux-hybrides:
+      fr: "Lieux hybrides"
+      en: "Hybrid spaces"
+  # Fiche projet (app/realisations/[slug]/page.tsx).
+  fiche:
+    fil:
+      fr: "Réalisations"
+      en: "Projects"
+    voir_tout:
+      fr: "Voir toutes les réalisations"
+      en: "See all projects"
+    suivant:
+      fr: "Projet suivant"
+      en: "Next project"
+    onglets:
+      intro:
+        fr: "Introduction"
+        en: "Introduction"
+      details:
+        fr: "Détails"
+        en: "Details"
+    details:
+      titre:
+        fr: "Détails du projet"
+        en: "Project details"
+      client:
+        fr: "Client"
+        en: "Client"
+      surface:
+        fr: "Surface"
+        en: "Floor area"
+      lieu:
+        fr: "Lieu"
+        en: "Location"
+      mission:
+        fr: "Mission"
+        en: "Scope"
+      programme:
+        fr: "Programme"
+        en: "Programme"
+      client_vide:
+        fr: "Nom du client (à compléter)"
+        en: "Client name (to be completed)"
+      surface_vide:
+        fr: "— m² (à compléter)"
+        en: "— m² (to be completed)"
+      a_completer:
+        fr: "À compléter"
+        en: "To be completed"
+    # ⚠ TEXTES PROVISOIRES (demande déc. 2026 : « invente des textes ») — rédigés pour la maquette, à remplacer
+    # par les vrais textes validés. Marqueurs {title} et {location} remplacés dans la page.
+    provisoire:
+      excerpt:
+        fr: "Un projet pensé pour ceux qui l’occupent au quotidien, entre lumière, matières et usages."
+        en: "A project designed for those who use it every day, combining light, materials and functionality."
+      intro:
+        fr: "À {location}, {title} a été repensé pour offrir des espaces lisibles, chaleureux et durables, au service des personnes qui y travaillent et y passent."
+        en: "In {location}, {title} has been redesigned to provide clear, welcoming and durable spaces for the people who work in or pass through it."
+      main:
+        fr: "Dès les premiers échanges, Jöro Studio a pris le temps d’écouter les usages et les contraintes du lieu. Le projet s’appuie sur l’existant : chaque volume est relu, chaque matériau choisi pour sa tenue dans le temps. L’aménagement organise des espaces de travail, d’échange et de pause, avec une circulation simple et une lumière naturelle préservée. Le mobilier et les finitions prolongent cette intention, dans un registre sobre et durable. Le chantier a été mené en site contraint, avec un calendrier tenu et un interlocuteur unique du début à la fin."
+        en: "From the very first discussions, Jöro Studio took the time to understand how the space is used and the constraints of the site. The project builds on the existing fabric: every volume is reconsidered, every material chosen for its longevity. The layout organises areas for work, exchange and rest, with simple circulation and preserved natural light. The furniture and finishes extend this intent, in a restrained and durable style. The works were carried out on a constrained site, on schedule and with a single point of contact from start to finish."
+      lead:
+        fr: "La lumière traverse désormais le plateau de part en part ; les matières naturelles, le bois et les tons clairs installent une atmosphère calme, où chacun trouve sa place."
+        en: "Light now flows right across the office floor; natural materials, wood and pale tones create a calm atmosphere in which everyone finds their place."
+      quote:
+        fr: "« Un accompagnement attentif à chaque étape : le lieu ressemble enfin à la manière dont nous travaillons. »"
+        en: "“Attentive support at every stage: the space finally reflects the way we work.”"
+
+# Briques communes (components/rf/Rf.tsx).
+rf:
+  filtres:
+    tout:
+      fr: "Tout"
+      en: "All"
+
+# Textes des projets (data/realisationsProjects.ts) : projets.<id>.<champ>.
+projets:
+  joro-house:
+    description:
+      fr: "Un ancien bâtiment devenu tiers-lieu, pensé comme un appartement parisien. Il vit à différents moments de la journée, pour des publics différents, avec une identité cohérente : 470 m² de bureaux (jusqu’à 35 postes), 200 m² d’événementiel (jusqu’à 70 personnes debout) et 80 m² de coffee shop (jusqu’à 40 personnes)."
+      en: "A former building turned into a third place, designed like a Parisian apartment. It comes alive at different times of day, for different audiences, with a consistent identity: 470 m² of offices (up to 35 workstations), 200 m² of event space (up to 70 people standing) and an 80 m² coffee shop (up to 40 people)."
+    tagLeft:
+      fr: "Tiers-Lieux"
+      en: "Third Places"
+    tagRight:
+      fr: "Bureaux, Events & Coffee-Shop"
+      en: "Offices, Events & Coffee Shop"
+    surface:
+      fr: "750 m²"
+      en: "750 m²"
+    mission:
+      fr: "Contractant général"
+      en: "General Contracting"
+  tournelles:
+    description:
+      fr: "Au 52 rue des Tournelles, Joro Studio réinterprète un ancien volume industriel en un lieu événementiel contemporain. La verrière monumentale, les structures métalliques d'origine et les matériaux chaleureux composent un espace lumineux, épuré et entièrement modulable. Pensé pour accueillir conférences, lancements, expositions ou réceptions, le lieu offre une expérience à la fois élégante et polyvalente."
+      en: "At 52 rue des Tournelles, Joro Studio reinterprets a former industrial space as a contemporary event venue. The monumental glass roof, original metal structures and warm materials create a bright, pared-back and fully flexible space. Designed to host conferences, launches, exhibitions or receptions, the venue offers an experience that is both elegant and versatile."
+    tagLeft:
+      fr: "Lieu Événementiel"
+      en: "Event Venue"
+    tagRight:
+      fr: "Espace Modulable"
+      en: "Flexible Space"
+  taitbout:
+    description:
+      fr: "La surface, initialement aménagée en plateau de bureaux, a été transformée en quatre appartements : trois studios de 35 m² et un trois-pièces de 68 m². Des agencements sur-mesure optimisent chaque espace pour offrir des lieux de vie fonctionnels et confortables. Le mobilier, soigneusement sélectionné, reflète une démarche responsable et répond aux attentes d'une clientèle attentive à la qualité."
+      en: "The space, originally fitted out as an office floor, has been converted into four apartments: three 35 m² studios and a 68 m² two-bedroom apartment. Bespoke joinery makes the most of every space to create functional and comfortable homes. The carefully selected furniture reflects a responsible approach and meets the expectations of quality-conscious residents."
+    tagLeft:
+      fr: "Habitat"
+      en: "Residential"
+    tagRight:
+      fr: "Appartements Meublés"
+      en: "Furnished Apartments"
+  rougemont:
+    description:
+      fr: "Au 8 rue de Rougemont, Jöro Studio signe un espace de bureaux contemporain, lumineux et accueillant. L'aménagement associe transparence,"
+      en: "At 8 rue de Rougemont, Jöro Studio has created a contemporary, bright and welcoming office space. The layout combines transparency,"
+    tagLeft:
+      fr: "Espaces de Travail"
+      en: "Workspaces"
+    tagRight:
+      fr: "Bureaux"
+      en: "Offices"
+    surface:
+      fr: "109 m²"
+      en: "109 m²"
+    mission:
+      fr: "Contractant général"
+      en: "General Contracting"
+  oberkampf-2:
+    description:
+      fr: "Situé au coeur de la Cité du Figuier, ce projet a été pensé pour offrir un espace de travail flexible et convivial, tout en respectant les principes de durabilité. Les bureaux, conçus par Jöro Studio, allient matériaux bruts et design fonctionnel, créant un environnement à la fois moderne et inspirant. L'accent a été mis sur l'indépendance des espaces, tout en garantissant une atmosphère chaleureuse et collaborative."
+      en: "Located at the heart of the Cité du Figuier, this project was designed to provide a flexible and convivial workspace while upholding the principles of sustainability. The offices, designed by Jöro Studio, combine raw materials with functional design, creating an environment that is both modern and inspiring. The emphasis was placed on the independence of each space, while ensuring a warm and collaborative atmosphere."
+    tagLeft:
+      fr: "Espaces de Travail"
+      en: "Workspaces"
+    tagRight:
+      fr: "Bureaux"
+      en: "Offices"
+    surface:
+      fr: "150 m²"
+      en: "150 m²"
+    mission:
+      fr: "MOE"
+      en: "Design & Construction Management"
+  54-taitbout:
+    surface:
+      fr: "1 427 m²"
+      en: "1,427 m²"
+    mission:
+      fr: "AMO, TCE & MOE – travaux preneurs"
+      en: "Owner’s representative, all trades & Design & Construction Management – tenant works"
+  taster:
+    surface:
+      fr: "500 m²"
+      en: "500 m²"
+    mission:
+      fr: "APS, APD, DCE & travaux"
+      en: "Outline design, detailed design, tender documents & works"
+  71-saint-martin:
+    surface:
+      fr: "1 988 m²"
+      en: "1,988 m²"
+    mission:
+      fr: "MOE"
+      en: "Design & Construction Management"
+  27-lucien-sampaix:
+    surface:
+      fr: "1 580 m²"
+      en: "1,580 m²"
+    mission:
+      fr: "Contractant général"
+      en: "General Contracting"
+  8-percier:
+    surface:
+      fr: "1 500 m²"
+      en: "1,500 m²"
+    mission:
+      fr: "Contractant général"
+      en: "General Contracting"
+  30-marceau:
+    surface:
+      fr: "277 m²"
+      en: "277 m²"
+    mission:
+      fr: "Contractant général"
+      en: "General Contracting"
+  30-londres:
+    surface:
+      fr: "1 100 m²"
+      en: "1,100 m²"
+    mission:
+      fr: "AMO"
+      en: "Owner’s representative"
+  25-mail:
+    surface:
+      fr: "337 m²"
+      en: "337 m²"
+    mission:
+      fr: "Contractant général"
+      en: "General Contracting"
+  elzevir:
+    surface:
+      fr: "210 m²"
+      en: "210 m²"
+    mission:
+      fr: "Contractant général"
+      en: "General Contracting"
+  162-haussmann:
+    surface:
+      fr: "225 m²"
+      en: "225 m²"
+    mission:
+      fr: "MOE"
+      en: "Design & Construction Management"
+  lempire:
+    surface:
+      fr: "300 m²"
+      en: "300 m²"
+    mission:
+      fr: "Contractant général"
+      en: "General Contracting"
