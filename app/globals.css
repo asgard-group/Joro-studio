@@ -841,6 +841,9 @@
   .joro-menu__left nav.joro-menu__grid { grid-template-columns: 1.6fr 1fr; gap: 32px; align-content: start; padding-top: 12vh; }
 }
 .joro-menu__col { display: flex; flex-direction: column; min-width: 0; }
+/* Anglais (déc. 2026) : intitulés des missions plus longs (« Design & Construction Management ») qui passaient sous la
+   colonne Studio ; ils vont à la ligne dans leur colonne au lieu de déborder. */
+html[data-lang="en"] .joro-menu__nav--big .joro-menu__nav-link { white-space: normal; text-wrap: balance; }
 .joro-menu__label {
   margin-bottom: 7px; /* comme la référence : même écart qu'entre deux liens */
   font-family: "GeneralSansHero", var(--font-general-sans), system-ui, sans-serif;

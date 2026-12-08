@@ -247,7 +247,9 @@ export default function ScrollCards({ id, eyebrow, title, intro, items, iconOffs
                 const name = bi(nameFr, en?.[0]);
                 const desc = bi(text, en?.[1]);
                 return (
-                  <li key={t} className="scs__item">
+                  // Clé stable (index) : avec une clé = texte, le passage en anglais (LogoCards traduit via useT) recréait
+                  // les cartes sans la classe « in » de l'apparition, et elles restaient invisibles (corrigé le 8 déc. 2026).
+                  <li key={i} className="scs__item">
                     <div className={`scs__card${layout === "default" ? "" : ` scs__card--${layout}`}`}>
                       {layout === "stack" && !list ? (
                         <>
