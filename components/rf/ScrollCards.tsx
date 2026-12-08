@@ -96,7 +96,32 @@ export default function ScrollCards({ id, eyebrow, title, intro, items, iconOffs
 
     // Comme la référence : course du rail = largeur du rail − largeur d'écran + 80 px ;
     // la section dure un écran + 0,845 × cette course. Sans débordement, la section reste statique.
+    // Ordinateur (≥ 1024 px, déc. 2026) : sur les écrans hauts, les cartes (taille fixe, calées en bas) laissaient un
+    // grand vide sous le titre. On les agrandit un peu (zoom ≤ 1,25, à partir de 1600 px), puis on remonte le reste de l'espace : les cartes
+    // se placent à GAP px sous le titre, le fond beige et le texte d'intro suivent (--scs-lift, rf.css).
+    const GAP = 80;
+    const fit = () => {
+      const track = rail.querySelector<HTMLElement>(".scs__track");
+      const card = rail.querySelector<HTMLElement>(".scs__card");
+      track?.style.removeProperty("zoom");
+      section.style.removeProperty("--scs-lift");
+      if (!track || !card || !window.matchMedia("(min-width: 1024px)").matches) return;
+      const stage = rail.parentElement!;
+      const padBottom = parseFloat(getComputedStyle(stage).paddingBottom) || 0;
+      const avail = stage.clientHeight - padBottom - GAP; // hauteur possible des cartes
+      const h = card.offsetHeight;
+      if (!h || avail <= h) return;
+      // Zoom réservé aux écrans de plus de 14 pouces (≥ 1600 px) : sur portable, seule la remontée s'applique.
+      const k = window.matchMedia("(min-width: 1600px)").matches ? Math.min(1.25, avail / h) : 1;
+      if (k > 1.02) track.style.zoom = k.toFixed(3);
+      // Écart réel titre → cartes (haut de la piste : les cartes elles-mêmes peuvent être en cours d'apparition).
+      const head = section.querySelector<HTMLElement>(".scs__head");
+      if (!head) return;
+      const lift = Math.round(track.getBoundingClientRect().top - head.getBoundingClientRect().bottom - GAP);
+      if (lift > 0) section.style.setProperty("--scs-lift", `${lift}px`);
+    };
     const measure = () => {
+      fit();
       rail.style.transform = "";
       // Course mesurée dans la zone visible (le bloc sombre est décalé de la gauche) : la dernière carte s'arrête
       // à 40 px du bord droit.

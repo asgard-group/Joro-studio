@@ -132,6 +132,7 @@ export default function Hero({ headingLines: frLines, headingKeys, image, video,
             },
             scrub: 1,
             refreshPriority: -1,
+            invalidateOnRefresh: true,
             onUpdate: (st) => {
               const p = st.progress > 0.2;
               if (p !== shown) {
@@ -142,11 +143,14 @@ export default function Hero({ headingLines: frLines, headingKeys, image, video,
             },
           },
         });
-        const half = card.offsetHeight / 2;
-        const rows = getComputedStyle(card).gridTemplateRows;
+        // Hauteurs recalculées à chaque rafraîchissement (redimensionnement de la fenêtre) : avant (déc. 2026), elles
+        // étaient figées en px au chargement, et les cartes ne remplissaient plus l'écran si la fenêtre grandissait
+        // ensuite (bande crème visible sur grand écran). 285 px = bloc couleur (globals.css, .hm-card).
+        const half = () => `${card.offsetHeight / 2}px ${card.offsetHeight / 2}px`;
+        const rows = () => `${Math.max(0, card.offsetHeight - 285)}px 285px`;
         if (i === 0) inner.fromTo(card, { filter: "brightness(0.5)" }, { filter: "brightness(1)", duration: 0.6, ease: "power2.out" }, "<");
         inner
-          .fromTo(card, { gridTemplateRows: `${half}px ${half}px` }, { gridTemplateRows: rows, duration: 1 }, "<")
+          .fromTo(card, { gridTemplateRows: half }, { gridTemplateRows: rows, duration: 1 }, "<")
           .fromTo(el.img, { scale: 1.3 }, { scale: 1, duration: 2 }, "-=1");
       });
     });

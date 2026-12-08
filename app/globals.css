@@ -1044,6 +1044,8 @@ html.loader-running [role="dialog"][aria-label="Cookies"] { opacity: 0; pointer-
 .hm-bg { position: absolute; inset: 0; z-index: -2; }
 .hm-overlay { position: absolute; inset: 0; z-index: 5; background: #000; opacity: 0; pointer-events: none; }
 .hm-detail { font-size: 14px; line-height: 1.35; }
+/* Écrans au-delà de 14 pouces (≥ 1600 px, déc. 2026) : libellés du hero en medium pour mieux se lire sur la photo. */
+@media (min-width: 1600px) { .hm-detail { font-weight: 500; } }
 .hm-detail--one { grid-area: 3 / 1; align-self: center; }
 .hm-detail--two { grid-area: 3 / 2; align-self: center; }
 .hm-detail--three {

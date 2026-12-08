@@ -262,7 +262,7 @@
 .rf .blockProjects__header--simple{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:15px}
 .rf .layoutFive{grid-column:2/-2;display:grid;grid-template-columns:subgrid;padding-bottom:50px}
 .rf .layoutFive--highlight{padding-bottom:0;margin-bottom:50px}
-.rf .layoutFive__image{grid-area:1/1/auto/-1;max-height:800px;aspect-ratio:16/9;overflow:hidden} /* hauteur réduite comme l'accueil (déc. 2026), avant : 1340/924, max 1000 px */
+.rf .layoutFive__image{grid-area:1/1/auto/-1;max-height:800px;aspect-ratio:16/9;overflow:hidden;width:100%} /* width : pleine largeur sur grand écran (8 déc. 2026), comme l’accueil */ /* hauteur réduite comme l'accueil (déc. 2026), avant : 1340/924, max 1000 px */
 /* Page Réalisations (variante --highlight) : même hauteur réduite que l'accueil (déc. 2026), avant : 1340/960, max 1000 px. */
 .rf .layoutFive__image .ph{transition:transform .8s var(--ease-img),scale 1.2s var(--ease-img)}
 .rf .layoutFive:hover .layoutFive__image .ph{transform:scale(1.02)}
@@ -719,12 +719,14 @@ html.js .rf .headerMarkets__label,html.js .rf .headerMarkets__subtitle,html.js .
   .rf .scs__cardTitle{font-size:28px}
   .rf .scs__icon{width:12rem;height:12rem}
 }
-/* Grand écran (déc. 2026) : les cartes gardaient leur taille fixe et paraissaient petites, calées en bas avec un grand
-   vide au-dessus. Au-delà de ~2200 × 1200 px, on les agrandit par paliers (zoom : tailles, textes et pictos ensemble ;
-   la course du défilement est mesurée après coup, donc inchangée). */
-@media(min-width:2200px) and (min-height:1200px){.rf .scs__track{zoom:1.2}}
-@media(min-width:2500px) and (min-height:1350px){.rf .scs__track{zoom:1.35}}
-@media(min-width:2900px) and (min-height:1600px){.rf .scs__track{zoom:1.6}}
+/* Écrans hauts (déc. 2026) : zoom des cartes et remontée (--scs-lift) calculés dans ScrollCards.tsx (fit) ; la marge
+   basse de la scène et le bas du fond beige augmentent d'autant, le texte d'intro reste à 40 px du bas du fond.
+   Remplace les paliers de zoom en CSS (≥ 2200 × 1200 px) du 8 déc. 2026. */
+@media(min-width:1024px){
+  .rf .scs{--scs-over:calc(240px + var(--scs-lift,0px))}
+  .rf .scs__stage{padding-bottom:calc(80px + var(--scs-lift,0px))}
+  .rf .scs__intro--desktop{margin-bottom:200px}
+}
 /* Mise en page « stack » des cartes (ScrollCards layout="stack", page À propos) : picto calé en haut à gauche, légèrement
    décalé à droite du bord du texte, intitulé et texte en gris clair regroupés en bas. Ordinateur : d'après la maquette
    fournie (déc. 2026) : carte 368 px de large, même hauteur que les cartes des pages missions (416 px ; avant 384 px),
@@ -1065,6 +1067,9 @@ html.js .rf .headerMarkets__label,html.js .rf .headerMarkets__subtitle,html.js .
 /* Marges du formulaire = marges du bandeau photo (titre « Rencontrons-nous »), y compris sur grand écran où le contenu
    reste dans 1810 px centrés (8 déc. 2026 ; avant : 48 px dans un bloc de 1920 px, décalé du titre au-delà de 1920 px). */
 @media(min-width:1280px){.rf.ctf .ctf__inner{max-width:none;padding-left:calc(max(40px,(100vw - 1810px) / 2) + 10px);padding-right:calc(max(40px,(100vw - 1810px) / 2) + 10px)}}
+/* Grand écran (8 déc. 2026, d'après la référence Vaulk) : le formulaire n'est plus bloqué à 920 px ; il prend ~2/3 de la
+   largeur et les coordonnées le tiers restant, sans grand vide à droite. */
+@media(min-width:1280px){.rf.ctf .ctf__form{max-width:none;flex:2 1 0}.rf.ctf .ctf__aside{flex:1 1 0}}
 .rf.ctf .headerPortfolio__title{grid-column:2/-5} /* colonne élargie pour tenir le titre sur une ligne */
 .rf.ctf .ctf__radio{font-size:18px}
 .rf.ctf .ctf__radio input{accent-color:var(--night)}
