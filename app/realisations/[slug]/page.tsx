@@ -72,7 +72,9 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
   const t = draft(p);
   // Photos du modèle, remplies dans l'ordre avec les photos supplémentaires du projet ; sinon carré gris.
   const g = p.gallery ?? [];
-  const img = (i: number, sizes = "(min-width: 992px) 60vw, 100vw") => <Ph src={g[i]} alt={g[i] ? p.title : ""} sizes={sizes} />;
+  // Galerie masquée (projet sans photos pour l'instant, ex. 30 Londres) : ni photos, ni phrase d'accroche, ni citation.
+  const showGallery = !p.hideGallery;
+  const img = (i: number, sizes = "(min-width: 992px) 60vw, 100vw") => <Ph src={g[i]} alt={g[i] ? p.title : ""} sizes={sizes} position={g[i] ? p.galleryPositions?.[g[i]] : undefined} />;
 
   return (
     <main className="rf projectPage">
@@ -119,31 +121,41 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       />
 
       <div data-navbar-theme="light">
-        <section className="mediaSplit g" style={style({ "--ar-small": "395/480" })}>
-          <figure className="mediaSplit__big" data-imageanimate>{img(0)}</figure>
-          <figure className="mediaSplit__small" data-imageanimate>{img(1, "(min-width: 992px) 30vw, 70vw")}</figure>
-        </section>
-        <div className="imageFull" style={style({ "--ar": "1440/809" })}>{img(2, "100vw")}</div>
-        <div className="mediaDouble mediaDouble--quote g" style={style({ "--ar-big": "732/1098", "--ar-small": "530/420", "--off": "260px" })}>
-          <figure className="mediaDouble__small" style={{ margin: 0 }} data-imageanimate>{img(3, "(min-width: 992px) 40vw, 100vw")}</figure>
-          <figure className="mediaDouble__big" style={{ marginInline: 0, marginBottom: 0 }} data-imageanimate>{img(4)}</figure>
-        </div>
-        <div className="imageFull" style={style({ "--ar": "1440/1002" })}>{img(5, "100vw")}</div>
-        <div className="blockWysiwyg blockWysiwyg--lead g">
-          <div className="blockWysiwyg__content">
-            <h3>{t.lead}</h3>
+        {showGallery && (
+          <>
+          <section className="mediaSplit g" style={style({ "--ar-small": "395/480" })}>
+            <figure className="mediaSplit__big" data-imageanimate>{img(0)}</figure>
+            <figure className="mediaSplit__small" data-imageanimate>{img(1, "(min-width: 992px) 30vw, 70vw")}</figure>
+          </section>
+          <div className="imageFull" style={style({ "--ar": "1440/809" })}>{img(2, "100vw")}</div>
+          <div className="mediaDouble mediaDouble--quote g" style={style({ "--ar-big": "732/1098", "--ar-small": "530/420", "--off": "260px" })}>
+            <figure className="mediaDouble__small" style={{ margin: 0 }} data-imageanimate>{img(3, "(min-width: 992px) 40vw, 100vw")}</figure>
+            <figure className="mediaDouble__big" style={{ marginInline: 0, marginBottom: 0 }} data-imageanimate>{img(4)}</figure>
           </div>
-        </div>
-        <section className="mediaSplit g" style={style({ "--ar-small": "395/351" })}>
-          <figure className="mediaSplit__big" data-imageanimate>{img(6)}</figure>
-          <figure className="mediaSplit__small" data-imageanimate>{img(7, "(min-width: 992px) 30vw, 70vw")}</figure>
-        </section>
-        <div className="mediaDouble mediaDouble--quote g" style={style({ "--ar-big": "732/627", "--ar-small": "530/353", "--off": "226px" })}>
-          <figure className="mediaDouble__small" style={{ margin: 0 }} data-imageanimate>{img(8, "(min-width: 992px) 40vw, 100vw")}</figure>
-          <figure className="mediaDouble__big" style={{ marginInline: 0, marginBottom: 0 }} data-imageanimate>{img(9)}</figure>
-          <blockquote className="mediaDouble__quote font-M" style={{ marginInline: 0 }}>{t.quote}</blockquote>
-        </div>
-        <div className="imageFull" style={style({ "--ar": "1440/960" })}>{img(10, "100vw")}</div>
+          <div className="imageFull" style={style({ "--ar": "1440/1002" })}>{img(5, "100vw")}</div>
+          </>
+        )}
+        {showGallery && (
+          <div className="blockWysiwyg blockWysiwyg--lead g">
+            <div className="blockWysiwyg__content">
+              <h3>{t.lead}</h3>
+            </div>
+          </div>
+        )}
+        {showGallery && (
+          <>
+          <section className="mediaSplit g" style={style({ "--ar-small": "395/351" })}>
+            <figure className="mediaSplit__big" data-imageanimate>{img(6)}</figure>
+            <figure className="mediaSplit__small" data-imageanimate>{img(7, "(min-width: 992px) 30vw, 70vw")}</figure>
+          </section>
+          <div className="mediaDouble mediaDouble--quote g" style={style({ "--ar-big": "732/627", "--ar-small": "530/353", "--off": "226px" })}>
+            <figure className="mediaDouble__small" style={{ margin: 0 }} data-imageanimate>{img(8, "(min-width: 992px) 40vw, 100vw")}</figure>
+            <figure className="mediaDouble__big" style={{ marginInline: 0, marginBottom: 0 }} data-imageanimate>{img(9)}</figure>
+            <blockquote className="mediaDouble__quote font-M" style={{ marginInline: 0 }}>{t.quote}</blockquote>
+          </div>
+          <div className="imageFull" style={style({ "--ar": "1440/960" })}>{img(10, "100vw")}</div>
+          </>
+        )}
         <section className="projectDetailsSection g">
           <div className="projectDetails projectDetails--section">
             <Details p={p} section />

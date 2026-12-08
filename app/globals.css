@@ -1393,6 +1393,15 @@ html.loader-running [role="dialog"][aria-label="Cookies"] { opacity: 0; pointer-
   .bp__layout--two .bp__small { grid-column: 1 / span 10; }
 }
 
+/* Accueil — 2 projets côte à côte sous les compositions (déc. 2026) : empilés sur mobile, deux moitiés dès 768 px. */
+.bp__layout--duo > .bp__slot { grid-column: 1 / -1; }
+.bp__layout--duo > .bp__slot + .bp__slot { margin-top: 50px; }
+@media (min-width: 768px) {
+  .bp__layout--duo > .bp__slot { grid-column: span 6; }
+  .bp__layout--duo > .bp__slot + .bp__slot { margin-top: 0; }
+}
+@media (min-width: 1280px) { .bp__layout--duo > .bp__slot { grid-column: span 10; } }
+
 /* Projets — essai de disposition : paires « carré à gauche + rectangle à droite » (cf. FeaturedWork.tsx). */
 .bp__pair { grid-column: 2 / -2; display: grid; grid-template-columns: 1fr; gap: 50px 20px; align-items: start; padding-bottom: 50px; }
 .bp__pair:last-of-type { padding-bottom: 0; }
@@ -1726,18 +1735,6 @@ html.js .bp [data-imageanimate].in .bp__img { scale: 1; }
   .ft { position: sticky; bottom: 0; z-index: 0; }
 }
 
-/* Équipe (cf. TeamIntro.tsx) : portraits en noir et blanc, en couleur au survol comme la page À propos
-   (grayscale + léger zoom), et en couleur pour la personne dont la citation est affichée. */
-.team-portrait img { filter: grayscale(100%); transform: scale(1.02); transition: transform .3s, filter .3s; }
-.team-portrait[aria-pressed="true"] img { filter: grayscale(0); transform: scale(1); }
-/* Réservé à la souris (déc. 2026) : sur écran tactile, l'effet restait « bloqué » après un toucher. */
-@media (hover: hover) and (pointer: fine) { .team-portrait:hover img { filter: grayscale(0); transform: scale(1); } }
-.team-portrait:focus-visible { outline: 2px solid #1C1A18; outline-offset: 4px; }
-/* Changement de citation : fondu. */
-.team-quote { animation: team-quote-in .5s ease both; }
-@keyframes team-quote-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .team-quote { animation: none; } }
-
 /* Menu ouvert — mise en page d'après la maquette (déc. 2026) : photo à 45 % de la largeur, panneau sombre à 55 %,
    colonne « Studio » plus à droite, « Fr / En » en casse normale, bouton « Fermer » en pastille claire,
    adresse sur une ligne. */
@@ -1775,23 +1772,27 @@ html.js .bp [data-imageanimate].in .bp__img { scale: 1; }
 
 /* Bouton « Menu » / « Fermer » (MenuButton.tsx, d'après menu-button-lpas.html). Reste en place quand le menu
    s'ouvre (la navbar passe au-dessus du panneau) et se change en croix sur fond clair. */
-.buttonMenu {
-  display: flex; align-items: center; justify-content: center; height: 30px; padding: 0 7px 0 3px;
-  border: 0; border-radius: 6px; background-color: rgba(14, 14, 14, 0.6);
-  -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
-  color: #fff; cursor: pointer; transition: background-color 0.3s, color 0.3s;
+/* UI revue (déc. 2026, d'après la référence « Prendre RDV ») : deux blocs séparés à angles droits — libellé sur fond
+   charcoal, traits dans un carré gris translucide. Avant : une pastille arrondie (6 px) contenant les deux, voir l'historique git. */
+.buttonMenu { display: flex; align-items: stretch; gap: 6px; height: 34px; }
+.buttonMenu__text, .buttonMenu__icon {
+  display: flex; align-items: center; justify-content: center; height: 100%; margin: 0; padding: 0;
+  border: 0; border-radius: 0; color: #fff; cursor: pointer;
   font-family: "GeneralSansHero", var(--font-general-sans), system-ui, sans-serif;
 }
-.buttonMenu[aria-expanded="true"] { background-color: #fff; color: #000; }
-.buttonMenu__text {
-  display: flex; align-items: center; justify-content: center; height: 24px; margin-right: 2px; padding: 0 7px;
-  border-radius: 4px; background-color: #262626; color: #fff; font-size: 12px; line-height: 1;
-  display: grid; justify-items: center;
+.buttonMenu__text { padding: 0 14px; background-color: #1c1a18; font-size: 14px; line-height: 1; white-space: nowrap; text-decoration: none; }
+.buttonMenu__icon {
+  width: 44px; background-color: rgba(14, 14, 14, 0.6); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+  transition: background-color 0.3s, color 0.3s;
 }
-.buttonMenu__label { grid-area: 1 / 1; transition: opacity 0.2s; }
-.buttonMenu[aria-expanded="true"] .buttonMenu__label:first-child,
-.buttonMenu[aria-expanded="false"] .buttonMenu__label:last-child { opacity: 0; }
-.buttonMenu svg { display: block; width: 30px; height: 30px; overflow: hidden; }
+.buttonMenu__icon svg { display: block; width: 30px; height: 30px; overflow: hidden; }
+.buttonMenu[data-open="true"] .buttonMenu__icon { background-color: #fff; color: #000; }
+/* Option A (déc. 2026) : « Prendre RDV » en pastille arrondie, menu / croix dans un cercle — même famille que les flèches
+   rondes du site (« Tous les projets »). Sur fond clair, le cercle est gris clair (#d6d6d6, comme .intro-link__a). */
+.buttonMenu__text { border-radius: 17px; padding: 0 16px; }
+.buttonMenu__icon { width: 48px; border-radius: 17px; } /* pastille allongée (déc. 2026) ; avant : cercle de 34 px */
+.buttonMenu__icon svg { width: 26px; height: 26px; }
+.buttonMenu[data-light="true"] .buttonMenu__icon { background-color: #d6d6d6; color: #1c1a18; -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* Croix « fermer » des fiches projet (Header.tsx), à gauche du bouton Menu. */
 .navClose {
   display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-right: 10px;
@@ -1892,60 +1893,6 @@ html.js .bp .bp__slot--full [data-imageanimate], html.js .bp .bp__slot--full [da
    sur le haut des autres. */
 .logoCards__zone { aspect-ratio: 3 / var(--rows); } /* 1 ligne de logos : zone d'une ligne, centrée dans la carte */
 
-/* Section « À propos » de l'accueil (AboutQuote.tsx, test déc. 2026) : lien sans soulignement, comme « Tous les projets ». */
-.aboutQuote__link .intro-link__t { border-bottom: 0; }
-/* Grille de .introDouble (page Engagement) ; marges verticales de l'accueil (80 / 120 px) au lieu de 50 / 60 px. */
-.rf.aboutQ .introDouble { margin: 0; padding: 80px 0; }
-@media (min-width: 992px) { .rf.aboutQ .introDouble { padding: 120px 0; } }
-.aboutQ__by { margin-top: 20px; }
-.aboutQ__photos { grid-column: 1 / -1; display: flex; gap: 10px; margin-top: 50px; }
-.rf.aboutQ .aboutQ__main p { margin: 0 0 1.4em; break-inside: avoid; }
-.aboutQ__main .intro-link { break-inside: avoid; }
-@media (max-width: 767px) { .rf.aboutQ .aboutQ__main p { font-size: 16px !important; } } /* annule la règle mobile p = 14 px */
-@media (min-width: 992px) {
-  .aboutQ__photos { grid-area: 2 / 1 / auto / 4; margin-top: 60px; align-self: start; } /* 1 colonne vide avant le texte */
-  .rf.aboutQ .aboutQ__main { grid-row: 2; }
-}
-@media (min-width: 1280px) { .aboutQ__photos { grid-area: 2 / 1 / auto / 7; padding-right: 40px; } .rf.aboutQ .aboutQ__main { grid-column: 8 / -2; } } /* portraits agrandis ; texte décalé d'une colonne vers la droite */
-@media (min-width: 992px) { .aboutQ__photos .team-portrait { min-height: 209px; } } /* desktop : portraits d'au moins 209 px de haut */
-/* « Découvrir ASGARD GROUP » : juste sous le 2e paragraphe (n'est plus calé sur le bas des portraits, trop isolé). */
-.aboutQ__main .intro-link { margin-top: 40px; }
-/* Citation plus large que .introDouble__intro (1/-6) pour tenir sur 3 lignes à 50 px. */
-@media (min-width: 992px) { .rf.aboutQ .introDouble__intro { grid-column: 1 / -1; } }
-/* Plus d'espace entre la citation et le contenu (portraits + texte) : 60 → 75 px en desktop. */
-@media (min-width: 992px) { .rf.aboutQ .aboutQ__photos, .rf.aboutQ .aboutQ__main { margin-top: 75px; } }
-
-/* Section « À propos » en deux moitiés (AboutSplit.tsx, test déc. 2026, d'après la référence « Recognised on two world
-   stages »), avec l'UI du site : marges et libellé des autres sections, citation en italique, texte 16 px, lien
-   .intro-link, photo à angles droits, légende dans l'encart sombre flouté de la grande carte « Réalisations ». */
-.asp { background: #F3F2ED; color: #111; padding: 80px 16px; }
-@media (min-width: 835px) { .asp { padding-inline: 32px; } }
-@media (min-width: 992px) { .asp { padding-block: 120px; } }
-@media (min-width: 1280px) { .asp { padding-inline: 48px; } }
-.asp__card { max-width: 1824px; margin-inline: auto; display: grid; gap: 48px; }
-@media (min-width: 992px) { .asp__card { grid-template-columns: 1fr 1fr; gap: 80px; min-height: 640px; } }
-.asp__left { display: flex; flex-direction: column; align-items: flex-start; }
-.asp__quote { margin: 24px 0 0; font-size: clamp(28px, -6.2857px + 4.46429vw, 38px); font-style: italic; font-weight: 450; line-height: 1.15; letter-spacing: -0.01em; }
-.asp__by { margin-top: 20px; font-size: 16px; }
-.asp__text { display: flex; flex-direction: column; gap: 16px; max-width: 560px; margin-top: 48px; font-size: 16px; font-weight: 450; line-height: 1.4; color: #111; }
-.asp__link { margin-top: 40px; }
-@media (min-width: 992px) { .asp__link { margin-top: auto; } .asp__text { margin-bottom: 40px; } }
-.asp__right { position: relative; min-height: 520px; overflow: hidden; background: #1C1A18; }
-.asp__photo { position: absolute; inset: 0; }
-.asp__photo img { object-position: 50% 20%; }
-.asp__overlay { position: absolute; left: 24px; bottom: 24px; z-index: 1; width: fit-content; max-width: calc(100% - 48px); padding: 20px 24px 20px 20px; background: rgba(14, 14, 14, 0.6); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-@media (min-width: 992px) { .asp__overlay { left: 50px; bottom: 50px; max-width: calc(100% - 100px); } }
-.asp__thumbs { display: flex; gap: 10px; margin-bottom: 16px; }
-.asp__thumb { position: relative; width: 56px; aspect-ratio: 5 / 7; overflow: hidden; padding: 0; border: 0; background: transparent; cursor: pointer; opacity: .55; transition: opacity .3s; }
-.asp__thumb img { filter: grayscale(100%); transition: filter .3s; }
-.asp__thumb[aria-pressed="true"] { opacity: 1; }
-.asp__thumb[aria-pressed="true"] img { filter: none; }
-/* Réservé à la souris (déc. 2026) : sur écran tactile, l'effet restait « bloqué » après un toucher. */
-@media (hover: hover) and (pointer: fine) { .asp__thumb:hover { opacity: 1; } .asp__thumb:hover img { filter: none; } }
-.asp__thumb:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.asp .asp__name { color: #fff; }
-.asp .asp__role { margin-top: 4px; color: #a3a3a3; }
-
 /* Section « À propos » en accordéon (AboutAccordion.tsx, test déc. 2026, d'après la référence « Why choose us ») :
    grande photo à gauche, accordéon à droite, UI du site. */
 .aac { background: #F3F2ED; color: #111; }
@@ -2027,7 +1974,9 @@ html.js .bp .bp__slot--full [data-imageanimate], html.js .bp .bp__slot--full [da
    Avant : intro 50/60 px en haut et en bas, « Notre processus » 80 px (120 en bas ≥ 992), projets 100 px en haut et
    en bas. Valeurs impaires : compensent les marges internes (libellés, ombre des cartes…). */
 .rf.missionPage .introDouble { margin-top: 40px; margin-bottom: 100px; }
-.rf.missionPage .nw--process { padding-top: 53px; padding-bottom: 0; }
+.rf.missionPage .nw--process { padding-top: 53px; padding-bottom: 160px; }
+/* Bas de « Notre processus » (déc. 2026, section projets retirée) : même vide que l'accueil sous « Dernières actualités »
+   avant le bloc de bas de page (~200 px, 240 px dès 992 px) ; valeurs = vide − marge basse de la carte (40 / 60 px). */
 .rf.missionPage .scs + .blockProjects { margin-top: 53px; }
 .rf.missionPage .nw--process + .blockProjects { margin-top: 100px; }
 .rf.missionPage .blockProjects { margin-bottom: 205px; }
@@ -2038,10 +1987,16 @@ html.js .bp .bp__slot--full [data-imageanimate], html.js .bp .bp__slot--full [da
 }
 @media (min-width: 992px) {
   .rf.missionPage .introDouble { margin-top: 50px; }
-  .rf.missionPage .nw--process { padding-top: 42px; }
+  .rf.missionPage .nw--process { padding-top: 42px; padding-bottom: 200px; }
   .rf.missionPage .scs + .blockProjects { margin-top: 42px; }
   .rf.missionPage .blockProjects { margin-bottom: 225px; }
 }
+@media (min-width: 1024px) {
+  .rf.missionPage .nw--process { padding-bottom: 180px; }
+}
+/* Missions sans « Notre processus » : les cartes (.scs) finissent la page ; même vide que l'accueil avant le bas de page
+   (déc. 2026). À 1440 px, 80 px de vide existaient déjà sous les cartes : 80 + 160 = 240. */
+.rf.missionPage .scs:last-child { margin-bottom: 160px; }
 
 /* Footer : adresse sur une ligne seulement là où les colonnes ont la place (cf. Footer.tsx). */
 @media (min-width: 992px) { .ft__street { white-space: nowrap; } }
@@ -2063,3 +2018,127 @@ html.js .bp .bp__slot--full [data-imageanimate], html.js .bp .bp__slot--full [da
 
 /* Monogramme mobile du pied de page : masqué dès 768 px (cf. règle sous 767 px). */
 @media (min-width: 768px) { .ft__monoMobile { display: none; } }
+
+/* Accueil — phrase des usages à la place des filtres (déc. 2026) : même place et même taille que les filtres. */
+.bp__usages { margin: 0; color: #262626; }
+/* Même ligne que « Tous les projets » (comme « See our focus cases » de la référence). */
+@media (min-width: 992px) { .bp__usages { align-self: end; } }
+
+/* TEST (déc. 2026) : tous les libellés du site en majuscules. Pour revenir en arrière, supprimer ce bloc.
+   Libellés de section, du bandeau de bas de page, du pied de page et du menu ; pas les champs du formulaire, les
+   légendes de chiffres ni les étiquettes des cartes. */
+.bi__label, .secLabel, .scs__eyebrow, .introDouble__tab, .filterApi__tagline, .headerMarkets__label,
+.cta2__label, .joro-menu__label, .pst__tag,
+.headerMarkets__subtitle, .headerPortfolio__left, .headerPortfolio__right, .headerGeneral__highlight > span {
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+/* En majuscules, « Inspiration et savoir-faire » passait sur deux lignes : libellés d'en-tête sur une ligne (déc. 2026). */
+.rf .headerPortfolio__left, .rf .headerPortfolio__right { white-space: nowrap; }
+
+/* ===== « Le groupe Asgard » (accueil, déc. 2026), version retenue — AboutEcosystem.tsx ===== */
+.ecoD { position: relative; background: #F3F2ED; color: #111; }
+.ecoD__inner { position: relative; max-width: 1920px; margin-inline: auto; padding: 80px 16px; }
+@media (min-width: 835px) { .ecoD__inner { padding-inline: 32px; } }
+@media (min-width: 992px) { .ecoD__inner { padding-block: 120px; } }
+@media (min-width: 1280px) { .ecoD__inner { padding-inline: 48px; } }
+/* 2. Grands noms centrés */
+.ecoD2__stage { text-align: center; }
+.ecoD2__label { margin: 0 0 16px; font-weight: 400; }
+.ecoD2__list { list-style: none; margin: 0; padding: 0; }
+.ecoD2__item { position: relative; }
+.ecoD2__row { display: inline-flex; align-items: flex-start; gap: 12px; padding: 4px 0; background: none; border: 0; color: rgba(17, 17, 17, .22); cursor: pointer; transition: color .3s ease; }
+.ecoD2__item[data-on] .ecoD2__row { color: #111; }
+.ecoD2__name { font-size: clamp(40px, 7vw, 120px); line-height: 1.05; font-weight: 450; letter-spacing: -.01em; }
+.ecoD2__thumb { display: none; }
+@media (min-width: 992px) and (pointer: fine) {
+  .ecoD2__thumb { display: block; position: absolute; top: 50%; right: 6%; width: 200px; aspect-ratio: 4 / 5; overflow: hidden; pointer-events: none; opacity: 0; transform: translateY(-50%) scale(.92) rotate(-2deg); transition: opacity .35s ease, transform .5s cubic-bezier(0, 0, .13, .99); z-index: 1; }
+  .ecoD2__item[data-on] .ecoD2__thumb { opacity: 1; transform: translateY(-50%) scale(1) rotate(0); }
+}
+.ecoD2__text { max-width: 26em; min-height: 2.6em; margin: 40px auto 0; font-size: clamp(18px, 1.4vw, 24px); line-height: 1.3; }
+
+
+/* ===== « Le groupe Asgard », défilement (accueil, déc. 2026) — AboutScroll.tsx, d'après « our-services.html » =====
+   Ordinateur (≥ 1200 px) : noms épinglés au centre, cartes alternées gauche / droite (100vh chacune).
+   En dessous : grille simple, sans épinglage. Angles droits sur les photos (comme les autres visuels du site). */
+.svc { --u: .520833vw; --ease: cubic-bezier(.215, .61, .355, 1); position: relative; background: #F3F2ED; color: #111; }
+.svc__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; z-index: 2; pointer-events: none; }
+.svc__center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; display: flex; flex-direction: column; align-items: center; }
+.svc__eyebrow { margin: 0; }
+.svc__list { display: flex; flex-direction: column; align-items: center; gap: calc(1.6 * var(--u)); padding-top: calc(5 * var(--u)); }
+.svc__row { display: grid; justify-items: center; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; pointer-events: auto; }
+/* Pas de changement de gris au survol des noms (retiré à la demande, déc. 2026) ; le curseur main suffit. */
+.svc__row:focus-visible { outline: 2px solid #111; outline-offset: 6px; }
+.svc__title { grid-area: 1 / 1; margin: 0; font-size: calc(12 * var(--u)); /* agrandi (déc. 2026), avant : 9,6u */ line-height: 1.1; font-weight: 450; letter-spacing: -.01em; white-space: nowrap; }
+.svc__title--ghost { color: rgba(17, 17, 17, .1); }
+.svc__title--on { color: #111; }
+/* Animation retenue : fondu, le nom actif passe du gris au charbon (rideau et glisse écartés, déc. 2026). */
+.svc__title--on { opacity: 0; transition: opacity .6s var(--ease); }
+.svc__row.is-current .svc__title--on { opacity: 1; }
+
+.svc__item { height: 100vh; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.0416667vw; padding: 0 2.0833333vw; }
+.svc__card { height: max-content; }
+.is-left > .svc__card { grid-column: 1 / span 3; margin-top: calc(30 * var(--u)); }
+.is-right > .svc__card { grid-column: 10 / -1; align-self: end; margin-bottom: calc(30 * var(--u)); }
+.svc__media { position: relative; aspect-ratio: 447 / 305; overflow: hidden; margin-bottom: calc(3.2 * var(--u)); background: #1C1A18; }
+.svc__zoom { position: absolute; inset: 0; transform: scale(1.6); transition: transform 1.2s var(--ease); }
+.svc__card.is-active .svc__zoom { transform: scale(1); }
+.svc__cardTitle { display: none; }
+.svc__desc { margin: 0; font-size: 16px; line-height: 1.45; color: rgba(17, 17, 17, .6); }
+.svc__spacer { height: 100vh; }
+
+@media (max-width: 1199px) {
+  .svc { --u: .976562vw; display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; padding: 80px 32px 40px; }
+  .svc__pin { position: static; height: auto; grid-column: 1 / -1; margin-bottom: 40px; overflow: visible; }
+  .svc__center { position: static; transform: none; align-items: flex-start; }
+  .svc__list, .svc__spacer { display: none; }
+  .svc__item { height: auto; display: block; padding: 0; margin-bottom: 48px; }
+  .is-left > .svc__card, .is-right > .svc__card { margin: 0; }
+  .svc__zoom { transform: none; }
+  .svc__media { margin-bottom: 16px; }
+  .svc__cardTitle { display: block; margin: 0 0 8px; font-size: 24px; line-height: 1.2; font-weight: 450; }
+}
+@media (max-width: 767px) {
+  .svc { grid-template-columns: 1fr; padding: 80px 16px 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc__title--on, .svc__zoom { transition: none !important; }
+}
+
+/* ===== TEST « Le groupe Asgard » défilement horizontal (accueil, déc. 2026) — AboutHorizontal.tsx =====
+   D'après « section-services.html », passée en version claire (fond crème, texte charbon, filets gris). */
+.ahz { --col-left: 50vw; --col-width: 25vw; --pitch: 30vw; --title-size: 3.5vw; --ahz-line: rgba(17, 17, 17, .12); position: relative; background: #F3F2ED; color: #111; }
+@media (max-width: 760px) { .ahz { --col-left: 12vw; --col-width: 76vw; --pitch: 82vw; --title-size: 10vw; } }
+.ahz__view { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.ahz__line { position: absolute; background: var(--ahz-line); pointer-events: none; }
+.ahz__line--h { left: 0; right: 0; top: 50%; height: 1px; }
+/* Traits verticaux : de haut en bas de la section (déc. 2026). */
+.ahz__line--v { top: 0; bottom: 0; width: 1px; left: var(--col-left); }
+.ahz__line--v2 { left: calc(var(--col-left) + var(--col-width)); }
+.ahz__label { position: absolute; top: 96px; left: 2vw; margin: 0; z-index: 2; }
+/* Noms : une couche estompée + une couche nette découpée sur la colonne. */
+.ahz__titles { position: absolute; inset: 0 0 50% 0; }
+.ahz__titles--dim { opacity: .14; clip-path: polygon(0 0, var(--col-left) 0, var(--col-left) 100%, 0 100%, 0 0, calc(var(--col-left) + var(--col-width)) 0, 100% 0, 100% 100%, calc(var(--col-left) + var(--col-width)) 100%, calc(var(--col-left) + var(--col-width)) 0); }
+.ahz__titles--lit { clip-path: inset(0 calc(100% - var(--col-left) - var(--col-width)) 0 var(--col-left)); }
+.ahz__title { position: absolute; left: 0; bottom: 4vh; margin: 0; padding-left: .5vw; font-size: var(--title-size); line-height: 1.1; font-weight: 450; letter-spacing: -.025em; white-space: nowrap; will-change: transform; }
+/* Fenêtre photo. */
+.ahz__media { position: absolute; top: 50%; bottom: 0; left: var(--col-left); width: var(--col-width); overflow: hidden; will-change: transform; background: #1C1A18; }
+.ahz__slide { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
+.ahz__img { position: absolute; inset: 0; will-change: transform; }
+.ahz__desc { position: absolute; top: calc(50% + 2vh); left: 2vw; width: min(34ch, 40vw); margin: 0; font-size: clamp(15px, 1.15vw, 22px); line-height: 1.35; transition: opacity .25s, transform .35s; }
+.ahz__desc.is-out { opacity: 0; transform: translateY(8px); }
+.ahz__count { position: absolute; right: 2vw; bottom: 2vh; display: flex; align-items: center; gap: 1.2em; font-size: 13px; color: #595656; z-index: 2; }
+/* Slider (à la place des numéros) : barre grise en 4 portions cliquables, curseur charbon qui glisse. */
+.ahz__track { position: relative; display: flex; width: 120px; height: 16px; }
+.ahz__track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(17, 17, 17, .2); }
+.ahz__thumb { position: absolute; left: 0; top: calc(50% - 1px); width: 25%; height: 3px; background: #111; will-change: transform; pointer-events: none; }
+.ahz__seg { position: relative; flex: 1; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.ahz__seg:focus-visible { outline: 1px solid #111; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .ahz__desc { top: auto; bottom: 7vh; left: 12vw; width: 76vw; z-index: 2; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+  .ahz__label { top: 88px; left: 12vw; }
+  /* Compteur au-dessus de la photo (sinon posé dessus, en bas à droite). */
+  .ahz__count { top: 88px; bottom: auto; right: 12vw; font-size: 12px; line-height: 1.4; }
+  .ahz__track { width: 72px; }
+  .ahz__name { display: none; } /* place limitée à côté du libellé */
+}

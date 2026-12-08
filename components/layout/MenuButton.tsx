@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 
 // Bouton « Menu » / « Fermer » d'après la référence fournie (menu-button-lpas.html) : pastille sombre translucide
 // avec deux traits ; menu ouvert, il passe en clair (fond blanc, texte noir) et les traits se changent en croix.
@@ -9,7 +10,10 @@ import { useEffect, useRef } from "react";
 const OPEN = { dur: 450, ease: (t: number) => 1 - Math.pow(1 - t, 3) };
 const CLOSE = { dur: 300, ease: (t: number) => 1 - Math.cos((t * Math.PI) / 2) };
 
-export default function MenuButton({ open, onClick }: { open: boolean; onClick: () => void }) {
+// closeHref (fiches projet, déc. 2026) : le carré du menu est remplacé par une croix fixe qui ferme le projet et ramène
+// à cette page (le menu ne s'ouvre pas depuis une fiche projet).
+// light : la navbar est sur un fond clair (cercle gris clair, traits foncés) ; sinon sur photo / fond sombre.
+export default function MenuButton({ open, onClick, closeHref, light }: { open: boolean; onClick: () => void; closeHref?: string; light?: boolean }) {
   const svgRef = useRef<SVGSVGElement>(null);
   const p = useRef(0);
 
@@ -24,10 +28,13 @@ export default function MenuButton({ open, onClick }: { open: boolean; onClick: 
       one.setAttribute("d", `M4 11H${(25 - 14 * v).toFixed(2)}`);
       three.setAttribute("d", `M${(4 + 14 * v).toFixed(2)} 11H25`);
       three.style.opacity = String(v);
-      two.setAttribute("transform", `translate(0 ${4 * v}) rotate(${-45 * v} 4 18)`);
-      group.setAttribute("transform", `translate(0 ${-4 * v}) rotate(${45 * v} 4 11)`);
+      // Décalage horizontal de 3,08 (× v) : la croix pivote autour de x = 4 et finissait centrée sur x ≈ 11,4 au lieu de 14,5
+      // (milieu du viewBox de 29) ; elle est maintenant centrée dans le carré (déc. 2026).
+      const dx = (3.075 * v).toFixed(3);
+      two.setAttribute("transform", `translate(${dx} ${4 * v}) rotate(${-45 * v} 4 18)`);
+      group.setAttribute("transform", `translate(${dx} ${-4 * v}) rotate(${45 * v} 4 11)`);
     };
-    const target = open ? 1 : 0;
+    const target = open || closeHref ? 1 : 0;
     const cfg = open ? OPEN : CLOSE;
     const from = p.current;
     if (from === target) {
@@ -44,32 +51,36 @@ export default function MenuButton({ open, onClick }: { open: boolean; onClick: 
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [open]);
+  }, [open, closeHref]);
 
+  const icon = (
+    <svg ref={svgRef} viewBox="0 0 29 29" fill="none" aria-hidden="true">
+      <path className="ml2" d="M4 18H25" stroke="currentColor" strokeLinecap="round" />
+      <g className="mlg" stroke="currentColor" strokeLinecap="round">
+        <path className="ml1" d="M4 11H25" />
+        <path className="ml3" d="M4 11H25" style={{ opacity: 0 }} />
+      </g>
+    </svg>
+  );
+  const label = open ? "Fermer le menu" : "Ouvrir le menu";
+
+  // Deux blocs séparés (UI déc. 2026) : « Prendre RDV » (lien vers /contact ; ferme le menu s'il est ouvert) et carré
+  // qui ouvre / ferme le menu (traits ↔ croix). Avant : libellé « Menu » / « Fermer » qui ouvrait le menu ; sur les fiches
+  // projet, voir closeHref.
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-      aria-expanded={open}
-      className="buttonMenu"
-    >
-      {/* Les deux libellés occupent la même case (largeur du plus long) : le bouton garde sa taille, rien ne saute. */}
-      <span className="buttonMenu__text">
-        <span className="buttonMenu__label" aria-hidden={open}>
-          Menu
-        </span>
-        <span className="buttonMenu__label" aria-hidden={!open}>
-          Fermer
-        </span>
-      </span>
-      <svg ref={svgRef} viewBox="0 0 29 29" fill="none" aria-hidden="true">
-        <path className="ml2" d="M4 18H25" stroke="currentColor" strokeLinecap="round" />
-        <g className="mlg" stroke="currentColor" strokeLinecap="round">
-          <path className="ml1" d="M4 11H25" />
-          <path className="ml3" d="M4 11H25" style={{ opacity: 0 }} />
-        </g>
-      </svg>
-    </button>
+    <div className="buttonMenu" data-open={open ? "true" : "false"} data-light={light && !open ? "true" : undefined}>
+      <Link href="/contact" onClick={() => open && onClick()} className="buttonMenu__text">
+        Prendre RDV
+      </Link>
+      {closeHref ? (
+        <Link href={closeHref} className="buttonMenu__icon" aria-label="Fermer le projet et revenir aux réalisations">
+          {icon}
+        </Link>
+      ) : (
+        <button type="button" onClick={onClick} aria-label={label} aria-expanded={open} className="buttonMenu__icon">
+          {icon}
+        </button>
+      )}
+    </div>
   );
 }

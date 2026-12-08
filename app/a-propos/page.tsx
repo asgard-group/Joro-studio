@@ -3,6 +3,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { Filters, Ph, ScrollDown } from "@/components/rf/Rf";
 import RfEffects from "@/components/rf/RfEffects";
 import ScrollCards from "@/components/rf/ScrollCards";
+import EightSteps from "@/components/rf/EightSteps";
 import { valueWays } from "@/data/missions";
 
 export const metadata: Metadata = buildMetadata({
@@ -106,6 +107,9 @@ export default function AProposPage() {
         // Picto en haut à gauche, intitulé et texte en bas (version retenue en déc. 2026 parmi 3 essais).
         layout="stack"
       />
+
+      {/* « Huit étapes, un seul interlocuteur » (plaquette p. 16), animé au scroll (déc. 2026). */}
+      <EightSteps />
 
       <section className="team g" id="equipe" data-filter-scope style={{ scrollMarginTop: 100 }}>
         <div className="filterApi">

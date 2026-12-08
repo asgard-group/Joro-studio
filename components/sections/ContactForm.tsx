@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowSvg } from "@/components/rf/Rf";
 
 // Formulaire de la page Contact (maquette « Contact.dc.html », déc. 2026).
 // ENVOI NON BRANCHÉ : le bouton vérifie les champs mais n'envoie encore rien
@@ -62,7 +63,13 @@ export default function ContactForm() {
         <Link href="/privacy">politique de confidentialité</Link>.
       </div>
 
-      <button type="submit" className="ctf__submit">Envoyer</button>
+      <button type="submit" className="buttonArrow ctf__submit">
+        <span className="t">Envoyer</span>
+        <span className="a" aria-hidden="true">
+          {ArrowSvg}
+          {ArrowSvg}
+        </span>
+      </button>
     </form>
   );
 }

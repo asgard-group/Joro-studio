@@ -10,8 +10,7 @@ export const metadata: Metadata = buildMetadata({
   alternates: { canonical: "/actualites" },
 });
 
-// Formats des vignettes : la première en rectangle horizontal (327/184), toutes les autres carrées.
-const ratio = (i: number) => (i === 0 ? "327/184" : "1");
+// Vignettes toutes carrées, même hauteur (déc. 2026 ; avant, la première en rectangle horizontal 327/184).
 
 const NAMES: Record<Network, string> = { instagram: "Instagram", linkedin: "LinkedIn", pinterest: "Pinterest" };
 
@@ -78,9 +77,9 @@ export default function ActualitesPage() {
           />
         </div>
         <div className="postGrid">
-          {socialPosts.map((p, i) => (
+          {socialPosts.map((p) => (
             <a key={p.href} className="postCard" data-cat={p.network} href={p.href} target="_blank" rel="noopener noreferrer">
-              <span className="postCard__image" style={{ ["--ar" as string]: ratio(i) }}>
+              <span className="postCard__image" style={{ ["--ar" as string]: "1" }}>
                 <Ph src={p.image} slot={NAMES[p.network]} />
               </span>
               <span className="postCard__label">

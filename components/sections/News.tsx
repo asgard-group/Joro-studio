@@ -22,7 +22,7 @@ export default function News() {
 
   return (
     <section ref={sectionRef} data-navbar-theme="light" className="nw" id="actualites">
-      <p className="secLabel nw__label">Journal</p>
+      {/* Label « Journal » retiré (déc. 2026). */}
       <h2 className="secTitle nw__title">Dernières actualités</h2>
       <div ref={hoverRef} className="nw__hover" aria-hidden="true" />
       <ul className="nw__list">

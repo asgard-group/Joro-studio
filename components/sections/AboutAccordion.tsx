@@ -10,7 +10,7 @@ import Image from "next/image";
 // site en nov. 2026). Photo : l'équipe (chantier des Tournelles), 2e version au survol (aucune image propre à Asgard REIM, Jöro ou Atelier Vidar dans le projet).
 // Version précédente de cet accordéon (Romain Ruby, Clotilde Canon, Asgard Group) : voir l'historique de la conversation ;
 // autres versions gardées : AboutSplit.tsx, AboutQuote.tsx, TeamIntro.tsx.
-const items: { title: string; lines: string[]; extra?: string }[] = [
+export const items: { title: string; lines: string[]; extra?: string }[] = [
   {
     title: "Asgard Group",
     // Texte fourni par l'utilisatrice (reprend le chapô de la plaquette p. 4).

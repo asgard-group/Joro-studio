@@ -42,6 +42,12 @@ export default function RealisationsPage() {
       {/* collection--static : projets sans animation d'apparition (déc. 2026), voir rf.css et RfEffects. */}
       <section className="collection collection--static g" data-filter-scope data-navbar-theme="light" style={{ paddingBottom: 100 }}>
         <div className="filterApi">
+          {/* En-tête comme Actualités (déc. 2026). Titre repris de la plaquette (p. 14) ; libellé « Nos projets » À FAIRE VALIDER.
+              Avant : « Bureaux, événementiel, hôtellerie, résidentiel ou lieux hybrides. » */}
+          <div className="filterApi__header">
+            <div className="filterApi__tagline font-XS">Nos projets</div>
+            <h2 className="filterApi__intro font-L">Un même savoir-faire, tous les usages</h2>
+          </div>
           <Filters items={filters} />
         </div>
         <ProjectLayouts projects={realisationsProjects} />

@@ -5,8 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { makeSticky, observeImageAnimate } from "@/lib/reveal";
 import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
-import { realisationsProjects, usages, type RealisationProject } from "@/data/realisationsProjects";
-import { slug } from "@/components/rf/Rf";
+import { realisationsProjects, type RealisationProject } from "@/data/realisationsProjects";
+
 
 // Filtres par usage (déc. 2026, d'après la référence) : chaque filtre renvoie vers /realisations?filtre=…, page déjà
 // filtrée. Liste et correspondance dans data/realisationsProjects.ts (usages).
@@ -68,15 +68,19 @@ export default function FeaturedWork() {
   }, []);
 
   // Disposition reprise de « Projets à la une » (pages missions, .blockProjects) : 1 grand + 2 petits, 1 pleine
-  // largeur, puis 2 petits + 1 grand (7 projets). Textes des cartes inchangés (.bp__text).
+  // largeur, puis 2 petits + 1 grand (7 projets), puis 2 projets côte à côte (162 Haussmann, Lempire ; ajoutés en déc. 2026).
+  // Textes des cartes inchangés (.bp__text).
   // Ancienne version (paires carré / rectangle, .bp__pair) : voir l'historique git.
   const [p0, p1, p2, p3, p4, p5, p6] = projects;
+  const extra = ["162-haussmann", "lempire"]
+    .map((id) => projects.find((p) => p.id === id))
+    .filter((p): p is RealisationProject => Boolean(p));
 
   return (
     <section ref={ref} data-navbar-theme="light" className="bp" id="nos-realisations">
       <div className="bp__header">
         <div className="bp__headerTitle">
-          <p className="secLabel">Réalisations</p>
+          {/* Label « Réalisations » retiré (déc. 2026). */}
           <h2 className="secTitle">Sélection de nos projets</h2>
         </div>
         <Link href="/realisations" className="intro-link bp__all">
@@ -90,26 +94,9 @@ export default function FeaturedWork() {
             </svg>
           </span>
         </Link>
-        <nav className="bp__filter" aria-label="Réalisations par usage">
-          {/* Libellé comme « See our focus cases » de la référence : la sélection affichée = les projets phares. */}
-          <span className="bp__filterTitle">Nos projets phares</span>
-          <div className="bp__filterItems">
-            {usages.map((u) => {
-              const count = u.tag ? realisationsProjects.filter((p) => p.tagLeft === u.tag).length : 0;
-              return count && u.tag ? (
-                <Link key={u.label} href={`/realisations?filtre=${slug(u.tag)}`} className="bp__filterItem">
-                  {u.label}
-                  <sup>{count}</sup>
-                </Link>
-              ) : (
-                <span key={u.label} className="bp__filterItem is-empty" aria-disabled="true">
-                  {u.label}
-                  <sup>0</sup>
-                </span>
-              );
-            })}
-          </div>
-        </nav>
+        {/* Phrase des usages (déc. 2026), texte simple sans lien, à la place des filtres « Nos projets phares · Bureaux² · … »
+            (voir l'historique git). */}
+        <p className="bp__filter bp__usages">Bureaux, événementiel, hôtellerie, résidentiel ou lieux hybrides</p>
       </div>
 
       <div className="bp__layout">
@@ -142,6 +129,14 @@ export default function FeaturedWork() {
         <div className="bp__slot bp__slot--large">
           <Card project={p6} large />
         </div>
+      </div>
+      {/* Deux projets côte à côte, même largeur (déc. 2026). */}
+      <div className="bp__layout bp__layout--duo">
+        {extra.map((p) => (
+          <div key={p.id} className="bp__slot">
+            <Card project={p} />
+          </div>
+        ))}
       </div>
     </section>
   );
