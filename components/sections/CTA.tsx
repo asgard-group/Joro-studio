@@ -20,7 +20,8 @@ interface Item {
   image: string;
 }
 
-const DEFAULT_IMAGE = "/images/joro-house.webp";
+// Photo de départ sur tous les écrans (table, magazine et verre), déc. 2026 ; avant : Jöro House avec souris.
+const DEFAULT_IMAGE = "/images/missions-conseil.webp";
 // Mobile : photo de fond fixe (table, magazine et verre), demandée en déc. 2026.
 const MOBILE_IMAGE = "/images/missions-conseil.webp";
 
@@ -51,7 +52,9 @@ const CONTACT_IMAGE = "/images/contact.webp";
 export default function CTA() {
   const pathname = usePathname();
   if (/^\/realisations\/[^/]+/.test(pathname ?? "")) return null;
-  return <CTABlock />;
+  // key = page : le bloc repart de la photo de départ à chaque changement de page (sinon la dernière photo survolée
+  // restait affichée sur la page suivante), déc. 2026.
+  return <CTABlock key={pathname} />;
 }
 
 function CTABlock() {

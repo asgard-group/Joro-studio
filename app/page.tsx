@@ -52,8 +52,10 @@ export default function HomePage() {
 
       <FeaturedWork />
 
-      {/* Test maquette « À propos - version corrigée » (déc. 2026). Version précédente : <TeamIntro /> */}
-      {/* Test accordéon (déc. 2026). Versions précédentes gardées : <AboutSplit /> (deux moitiés), <AboutQuote />, <TeamIntro /> */}
+      {/* « Le groupe Asgard » (déc. 2026) : grands noms centrés, photo au survol. Anciennes versions supprimées. */}
+      {/* « Le groupe Asgard » (déc. 2026) d'après « our-services.html », animation « fondu », noms cliquables. Version précédente : <AboutEcosystem /> (gardée). */}
+      {/* TEST (déc. 2026) : défilement horizontal d'après « section-services.html », version claire. Version gardée en mémoire : <AboutScroll /> (fichier gardé). */}
+      {/* COMPARAISON (déc. 2026) : accordéon remis à la place de <AboutHorizontal /> (fichier gardé, à remettre ici). */}
       <AboutAccordion />
 
       {/* Actualités : lignes vers des pages d'article ou des liens externes (LinkedIn) */}

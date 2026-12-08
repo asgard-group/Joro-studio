@@ -3,11 +3,10 @@ import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/metadata";
 import { missions, missionColors } from "@/data/missions";
-import { realisationsProjects } from "@/data/realisationsProjects";
-import { ButtonArrow, ImageCard, LayoutFive, Ph, ScrollDown } from "@/components/rf/Rf";
+import { Ph, ScrollDown } from "@/components/rf/Rf";
 import RfEffects from "@/components/rf/RfEffects";
 import ScrollCards from "@/components/rf/ScrollCards";
-import ProcessList from "@/components/rf/ProcessList";
+import ProcessStack from "@/components/rf/ProcessStack";
 
 // Page mission — mise en page « domaine » de la référence : en-tête coloré + image, double intro,
 // missions et livrables en cartes défilantes (essai), Méthode (Conseil uniquement), puis projets.
@@ -96,46 +95,11 @@ export default function MissionPage({ params }: { params: { slug: string } }) {
           titre, puis une ligne par phase (intitulé, description, livrable à droite).
           Ancienne version : section .blockSplit (tagline « Méthode · De l’audit à la mise en exploitation », titre
           « Notre processus », liste n° · titre / texte / livrable en gris). */}
-      {m.slug === "conseil" && <ProcessList />}
+      {/* Cartes empilées (déc. 2026, ProcessStack). Version précédente : <ProcessList /> (liste « Dernières actualités »). */}
+      {m.slug === "conseil" && <ProcessStack />}
 
-      <section className="blockProjects g" data-navbar-theme="light">
-        <div className="blockProjects__header blockProjects__header--simple" style={{ display: "flex" }}>
-          <h2 className="font-L">Projets à la une</h2>
-          <ButtonArrow href="/realisations">Toutes les réalisations</ButtonArrow>
-        </div>
-        {/* Comme la référence : 7 projets (1 grand + 2 petits, 1 pleine largeur, 2 petits + 1 grand) et bloc de fin
-            « Parlons de votre actif » (lien Contact) en bas à gauche. */}
-        {(() => {
-          const [p0, p1, p2, p3, p4, p5, p6] = realisationsProjects;
-          return (
-            <>
-              <div className="blockProjects__layout blockProjects__layout--one">
-                <ImageCard project={p0} large href="/realisations" />
-                <div className="blockProjects__small">
-                  <ImageCard project={p1} href="/realisations" />
-                  <ImageCard project={p2} href="/realisations" />
-                </div>
-              </div>
-              <LayoutFive project={p3} href="/realisations" highlight={false} />
-              <div className="blockProjects__layout blockProjects__layout--three">
-                <div className="blockProjects__small">
-                  <ImageCard project={p4} href="/realisations" />
-                  <ImageCard project={p5} href="/realisations" />
-                </div>
-                <ImageCard project={p6} large href="/realisations" />
-                <div className="blockProjects__closing">
-                  <span className="font-L">
-                    Parlons de
-                    <br />
-                    votre actif
-                  </span>
-                  <ButtonArrow href="/contact">Contact</ButtonArrow>
-                </div>
-              </div>
-            </>
-          );
-        })()}
-      </section>
+      {/* Section « Projets à la une » (7 projets + « Parlons de votre actif ») retirée des pages missions (déc. 2026) :
+          voir l'historique git. */}
     </main>
   );
 }

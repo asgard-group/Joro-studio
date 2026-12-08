@@ -32,7 +32,7 @@ function NavContent({ dark, menuOpen, onToggleMenu }: NavContentProps) {
     <div className="flex items-center justify-between pt-[24px] pb-[24px] px-[16px] min-[835px]:px-[32px]" style={{ color }}>
       <Link href="/" aria-label={headerStrings.logoAriaLabel} className="joro-nav__hide joro-nav__logo justify-self-start" tabIndex={menuOpen ? -1 : undefined}>
         {/* Logo recadré : la baseline « conseil · architecture · travaux » (sous y=227 sur 330) est masquée. */}
-        <div className="relative aspect-[1395/227] w-[150px] overflow-hidden min-[835px]:w-[185px]">
+        <div className="relative hidden aspect-[1395/227] w-[150px] overflow-hidden md:block min-[835px]:w-[185px]">
           <Image
             src="/images/logos/joro-studio-conseil-architecture-travaux.webp"
             alt={headerStrings.logoAlt}
@@ -43,22 +43,25 @@ function NavContent({ dark, menuOpen, onToggleMenu }: NavContentProps) {
             style={{ filter: iconFilter(dark) }}
           />
         </div>
+        {/* Mobile (< 768 px, déc. 2026) : monogramme « JS. » à la place du logo, même hauteur que le bouton Menu (34 px). */}
+        <Image
+          src="/images/logos/monograme.svg"
+          alt={headerStrings.logoAlt}
+          width={177}
+          height={113}
+          priority
+          className="block h-[34px] w-auto md:hidden"
+          style={{ filter: iconFilter(dark) }}
+        />
       </Link>
 
       <div className="flex items-center">
       <div className="joro-nav__hide">
         <MissionsMenu dark={dark} />
       </div>
-      {/* Fiches projet : croix à gauche du bouton Menu, retour aux réalisations (comme .navClose du modèle « site 3 »). */}
-      {isProject && (
-        <Link href="/realisations" className="joro-nav__hide navClose" aria-label="Fermer et revenir aux réalisations" tabIndex={menuOpen ? -1 : undefined}>
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
-            <path d="M5 5l10 10M15 5L5 15" />
-          </svg>
-        </Link>
-      )}
-      {/* Reste en place à l'ouverture du menu et devient « Fermer » (croix animée). */}
-      <MenuButton open={menuOpen} onClick={onToggleMenu} />
+      {/* « Prendre RDV » + carré du menu (déc. 2026). Fiches projet : le carré devient la croix qui ferme le projet
+          et ramène aux réalisations. */}
+      <MenuButton open={menuOpen} onClick={onToggleMenu} closeHref={isProject ? "/realisations" : undefined} light={!dark} />
       </div>
     </div>
   );
